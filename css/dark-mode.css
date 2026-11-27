@@ -1,0 +1,386 @@
+/* =============================================================
+   mhasmic — dark-mode.css
+   Dark / Espresso Mode — toggled via .lamp-on on <body>
+   ============================================================= */
+
+/* ─── Body Transition ─────────────────────────────────────── */
+body {
+  transition:
+    background-color 1.2s ease,
+    color 1.2s ease;
+}
+
+/* ─── Root Overrides ──────────────────────────────────────── */
+.lamp-on {
+  background-color: var(--espresso, #3A2E2A);
+  color: var(--ivory, #FBF9F6);
+}
+
+/* ─── Navigation ──────────────────────────────────────────── */
+.lamp-on .nav,
+.lamp-on #site-nav {
+  background: rgba(46, 36, 33, 0.95) !important;
+  border-bottom-color: rgba(194, 155, 122, 0.3);
+  transition:
+    background 1.2s ease,
+    border-color 1.2s ease;
+}
+
+.lamp-on .nav-logo,
+.lamp-on .nav__logo,
+.lamp-on .nav__logo-text {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .nav-links a,
+.lamp-on .nav__link {
+  color: var(--caramel, #C29B7A) !important;
+}
+
+.lamp-on .nav-links a:hover,
+.lamp-on .nav__link:hover {
+  color: var(--amber, #D97532) !important;
+}
+
+.lamp-on .lamp-toggle {
+  border-color: var(--amber) !important;
+  color: var(--ivory) !important;
+  background: rgba(217, 117, 50, 0.15) !important;
+}
+
+.lamp-on .nav__cart-toggle {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .nav__cart-toggle:hover {
+  color: var(--amber, #D97532) !important;
+}
+
+/* ─── Global Secondary Outlined Buttons in Dark Mode ──────── */
+.lamp-on .btn-secondary {
+  color: var(--ivory, #FBF9F6) !important;
+  border-color: rgba(194, 155, 122, 0.55) !important;
+  background-color: transparent !important;
+}
+
+.lamp-on .btn-secondary:hover {
+  color: var(--amber, #D97532) !important;
+  border-color: var(--amber, #D97532) !important;
+  background-color: rgba(217, 117, 50, 0.1) !important;
+}
+
+/* Preserve dark text inside light Client Portal modal */
+.lamp-on .portal-modal .btn-secondary {
+  color: var(--espresso, #3A2E2A) !important;
+  border-color: var(--caramel, #C29B7A) !important;
+}
+
+.lamp-on .portal-modal .btn-secondary:hover {
+  color: var(--amber, #D97532) !important;
+  border-color: var(--amber, #D97532) !important;
+}
+
+/* ─── Hero ────────────────────────────────────────────────── */
+.lamp-on .hero,
+.lamp-on #hero {
+  background: var(--espresso, #3A2E2A) !important;
+  transition: background 1.2s ease;
+}
+
+.lamp-on .hero-title,
+.lamp-on .hero__headline {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .hero__subtext {
+  color: #DDD4CE !important;
+}
+
+/* ─── Product Cards & Featured ───────────────────────────── */
+.lamp-on .product-card,
+.lamp-on .featured-card {
+  border-color: rgba(194, 155, 122, 0.3) !important;
+  background-color: #2E2421 !important;
+  transition:
+    border-color var(--transition-slow, 0.6s ease),
+    background-color 1.2s ease;
+}
+
+.lamp-on .product-card:hover,
+.lamp-on .featured-card:hover {
+  border-color: var(--caramel, #C29B7A) !important;
+}
+
+.lamp-on .product-title,
+.lamp-on .product-card__name,
+.lamp-on .featured-card__name,
+.lamp-on #featured-heading,
+.lamp-on #collection-heading,
+.lamp-on #craft-heading {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .featured-card__desc,
+.lamp-on .featured-card__material,
+.lamp-on .product-card__material {
+  color: #DDD4CE !important;
+}
+
+.lamp-on .spec-row dt {
+  color: var(--caramel) !important;
+}
+
+.lamp-on .spec-row dd {
+  color: var(--ivory) !important;
+}
+
+.lamp-on .craft-block__heading {
+  color: var(--ivory) !important;
+}
+
+.lamp-on .craft-block__body {
+  color: #DDD4CE !important;
+}
+
+.lamp-on .btn-acquire {
+  background: var(--amber, #D97532);
+  color: var(--ivory, #FBF9F6);
+  border-color: var(--amber, #D97532);
+}
+
+.lamp-on .btn-acquire:hover {
+  background: #c4692c;
+  border-color: #c4692c;
+}
+
+/* ─── Sections ────────────────────────────────────────────── */
+.lamp-on .craftsmanship {
+  background: var(--espresso, #3A2E2A);
+  transition: background 1.2s ease;
+}
+
+.lamp-on .craft-text h2 {
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .craft-text p {
+  color: rgba(251, 249, 246, 0.65);
+}
+
+.lamp-on .craft-features li {
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .waitlist {
+  background: linear-gradient(
+    180deg,
+    rgba(58, 46, 42, 1) 0%,
+    rgba(50, 38, 34, 1) 100%
+  );
+  transition: background 1.2s ease;
+}
+
+.lamp-on .waitlist h2 {
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .waitlist-input {
+  color: var(--ivory, #FBF9F6);
+  border-bottom-color: rgba(194, 155, 122, 0.5);
+}
+
+.lamp-on .waitlist-input::placeholder {
+  color: rgba(251, 249, 246, 0.3);
+}
+
+.lamp-on .waitlist-input:focus {
+  border-bottom-color: var(--amber, #D97532);
+}
+
+/* ─── Cart Drawer ─────────────────────────────────────────── */
+.lamp-on .cart-drawer {
+  background: #2E2420;
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .cart-header-title,
+.lamp-on .cart-drawer__title {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .cart-header,
+.lamp-on .cart-drawer__header {
+  border-bottom-color: rgba(194, 155, 122, 0.3);
+}
+
+.lamp-on .cart-item-title,
+.lamp-on .cart-drawer__total {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .cart-footer,
+.lamp-on .cart-drawer__footer {
+  background: #2E2420;
+  border-top-color: rgba(194, 155, 122, 0.3);
+}
+
+.lamp-on .cart-total-value {
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .cart-close,
+.lamp-on .cart-drawer__close {
+  color: var(--caramel, #C29B7A) !important;
+}
+
+.lamp-on .cart-close:hover,
+.lamp-on .cart-drawer__close:hover {
+  color: var(--amber, #D97532) !important;
+}
+
+/* ─── Collection & Featured Sections ─────────────────────── */
+.lamp-on #featured,
+.lamp-on #collection,
+.lamp-on .section-collection-full,
+.lamp-on .page-hero {
+  background: var(--espresso, #3A2E2A) !important;
+  color: var(--ivory, #FBF9F6) !important;
+  transition: background 1.2s ease, color 1.2s ease;
+}
+
+.lamp-on .page-hero__heading {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .filter-bar {
+  background-color: rgba(46, 36, 33, 0.94) !important;
+  border-bottom-color: rgba(194, 155, 122, 0.25) !important;
+}
+
+.lamp-on .filter-bar__btn {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .product-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(217, 117, 50, 0.16) 0%, rgba(26, 19, 16, 0.96) 72%) !important;
+  border-color: rgba(194, 155, 122, 0.28) !important;
+}
+
+.lamp-on .section-product-detail {
+  background: var(--espresso, #3A2E2A) !important;
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .section-related-editions {
+  background: #312622 !important;
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .section-related-editions h2 {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .product-breadcrumb__current,
+.lamp-on .product-details__title,
+.lamp-on .current-color-name,
+.lamp-on .material-item__val,
+.lamp-on #product-price-val {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on #product-description {
+  color: #DDD4CE !important;
+}
+
+.lamp-on .trust-signal span {
+  color: #DDD4CE !important;
+}
+
+.lamp-on .stage-overlay-hint {
+  background: rgba(24, 18, 16, 0.82) !important;
+  color: var(--caramel, #C29B7A) !important;
+  border: 1px solid rgba(194, 155, 122, 0.25);
+}
+
+.lamp-on .stage-thumb {
+  background: #2A211E !important;
+  border-color: rgba(194, 155, 122, 0.25) !important;
+}
+
+.lamp-on .stage-thumb span {
+  color: var(--caramel, #C29B7A) !important;
+}
+
+.lamp-on .stage-thumb.is-active {
+  background: #3A2C27 !important;
+  border-color: var(--amber, #D97532) !important;
+}
+
+.lamp-on .stage-thumb.is-active span {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .spectrum-panel,
+.lamp-on .material-item {
+  background: rgba(28, 21, 19, 0.55) !important;
+  border-color: rgba(194, 155, 122, 0.22) !important;
+}
+
+.lamp-on .product-details h1,
+.lamp-on .product-details span[style*="var(--espresso)"],
+.lamp-on .product-card h2 a,
+.lamp-on .product-card h2,
+.lamp-on .product-card h3 a,
+.lamp-on .product-card h3 {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .product-card p {
+  color: #DDD4CE !important;
+}
+
+.lamp-on .product-card span[style*="var(--espresso)"] {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .product-card {
+  background: #2A211E !important;
+  border-color: rgba(194, 155, 122, 0.28) !important;
+}
+
+.lamp-on .product-card__content p {
+  color: #DDD4CE !important;
+}
+
+.lamp-on .product-card__content span[style*="var(--espresso)"] {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .product-card__availability--closed,
+.lamp-on .product-card__closed-label {
+  color: var(--caramel, #C29B7A) !important;
+}
+
+/* ─── Edition Badge Adaptation ────────────────────────────── */
+.lamp-on .edition-badge {
+  background: var(--amber, #D97532);
+  color: var(--ivory, #FBF9F6);
+}
+
+/* ─── Footer (already dark, subtle tweak) ────────────────── */
+.lamp-on .footer {
+  background: #1F1917;
+}
+
+/* ─── Scrollbar in dark mode ──────────────────────────────── */
+.lamp-on ::-webkit-scrollbar-track {
+  background: #2E2420;
+}
+
+.lamp-on ::-webkit-scrollbar-thumb {
+  background: rgba(194, 155, 122, 0.4);
+}
+
+.lamp-on ::-webkit-scrollbar-thumb:hover {
+  background: var(--caramel, #C29B7A);
+}

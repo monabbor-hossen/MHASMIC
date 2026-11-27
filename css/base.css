@@ -1,0 +1,599 @@
+/* =============================================================
+   base.css — mhasmic luxury artisan lighting
+   CSS Custom Properties · Reset · Typography · Utilities
+   ============================================================= */
+
+/* ───────────────────────────────────────────────
+   1. CUSTOM PROPERTIES (Design Tokens)
+─────────────────────────────────────────────── */
+:root {
+  /* ── Color Palette ── */
+  --ivory:    #FAF8F4;   /* 60% — warmer, creamier paper-white       */
+  --espresso: #2C2118;   /* 30% — deeper, richer dark brown — Hermès */
+  --amber:    #C8692A;   /* 10% — refined amber, slightly more muted  */
+  --caramel:  #B8956A;   /* borders, dividers, secondary — warmer     */
+
+  /* ── Extended Palette ── */
+  --gold:       #B8902A;   /* true antique gold for special accents  */
+  --parchment:  #EDE8DF;   /* mid-tone between ivory and caramel     */
+  --ink:        #1A1410;   /* near-black for strong contrast moments */
+  --warm-white: #FEFCF9;   /* pure bright surface for card highlights */
+
+  /* ── Color Semantic Aliases ── */
+  --color-bg:          var(--ivory);
+  --color-text:        var(--espresso);
+  --color-accent:      var(--amber);
+  --color-border:      var(--caramel);
+  --color-surface:     #F3EFE9;      /* deeper cream for card surfaces       */
+  --color-dark-bg:     var(--espresso);
+  --color-dark-text:   var(--ivory);
+  --color-muted:       #7A6A5F;      /* slightly warmer muted text            */
+  --color-amber-hover: #A8571F;      /* darker, more restrained hover         */
+  --color-overlay:     rgba(44, 33, 24, 0.55);
+
+  /* ── Typography ── */
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;  /* hero display text */
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body:    "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono:    "Courier New", Courier, monospace;  /* for edition numbers */
+
+  /* ── Type Scale ── */
+  --text-xs:   0.75rem;    /*  12px */
+  --text-sm:   0.875rem;   /*  14px */
+  --text-base: 1rem;       /*  16px */
+  --text-md:   1.125rem;   /*  18px */
+  --text-lg:   1.25rem;    /*  20px */
+  --text-xl:   1.5rem;     /*  24px */
+  --text-2xl:  2rem;       /*  32px */
+  --text-3xl:  2.625rem;   /*  42px */
+  --text-4xl:  3.25rem;    /*  52px */
+  --text-5xl:  4.375rem;   /*  70px */
+  --text-6xl:  5rem;       /*  80px */
+  --text-7xl:  6rem;       /*  96px — hero display   */
+  --text-8xl:  7.5rem;     /* 120px — cinematic display */
+
+  /* ── Heading Sizes (responsive via clamp) ── */
+  --h1-size: clamp(3.5rem, 7.5vw, 5.5rem);       /* slightly larger          */
+  --h2-size: clamp(2.5rem, 5vw, 3.75rem);         /* more generous            */
+  --h3-size: clamp(1.75rem, 2.75vw, 2.25rem);     /* refined                  */
+  --h4-size: 1.25rem;
+  --h5-size: 1rem;
+
+  /* ── Letter Spacing ── */
+  --tracking-tight:     -0.03em;
+  --tracking-normal:     0em;
+  --tracking-wide:       0.06em;
+  --tracking-widest:     0.18em;
+  --tracking-luxury:     0.25em;    /* ultra-spaced for brand moments    */
+  --tracking-editorial:  0.08em;   /* editorial spacing for section labels */
+
+  /* ── Line Height ── */
+  --leading-none:    1;
+  --leading-tight:   1.2;
+  --leading-snug:    1.4;
+  --leading-normal:  1.65;
+  --leading-relaxed: 1.75;
+  --leading-loose:   2;
+
+  /* ── Spacing Scale (8-point grid) ── */
+  --space-1:   0.25rem;   /*   4px */
+  --space-2:   0.5rem;    /*   8px */
+  --space-3:   0.75rem;   /*  12px */
+  --space-4:   1rem;      /*  16px */
+  --space-5:   1.25rem;   /*  20px */
+  --space-6:   1.5rem;    /*  24px */
+  --space-8:   2rem;      /*  32px */
+  --space-10:  2.5rem;    /*  40px */
+  --space-12:  3rem;      /*  48px */
+  --space-16:  4rem;      /*  64px */
+  --space-20:  5rem;      /*  80px */
+  --space-24:  6rem;      /*  96px */
+  --space-32:  8rem;      /* 128px */
+  --space-40: 10rem;      /* 160px */
+  --space-48: 12rem;      /* 192px */
+  --space-64: 16rem;      /* 256px */
+
+  /* ── Section Padding ── */
+  --section-pad: clamp(6rem, 10vw, 10rem);   /* generous editorial breathing room */
+
+  /* ── Border Radius — editorial sharpness ── */
+  --radius-sm:   1px;      /* almost none — editorial sharpness */
+  --radius-md:   2px;      /* barely there                      */
+  --radius-lg:   4px;      /* rare use                          */
+  --radius-xl:   8px;      /* modal / overlay only              */
+  --radius-full: 9999px;
+
+  /* ── Transitions — slow, ceremonial ── */
+  --ease-out-expo:    cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-out-sine:    cubic-bezier(0.61, 1, 0.88, 1);
+  --ease-circ:        cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-luxury:      cubic-bezier(0.25, 0.46, 0.45, 0.94);  /* Hermès-like    */
+  --ease-reveal:      cubic-bezier(0.16, 1, 0.3, 1);          /* smooth reveal  */
+
+  --duration-instant: 0.15s;
+  --duration-fast:    0.3s;    /* slightly slower — more deliberate  */
+  --duration-base:    0.6s;    /* more ceremonial                    */
+  --duration-slow:    1.0s;
+  --duration-xslow:   1.6s;
+  --duration-reveal:  2.0s;    /* for hero reveals                   */
+
+  --transition-base:  var(--duration-base) var(--ease-out-expo);
+  --transition-slow:  var(--duration-slow) var(--ease-out-expo);
+  --transition-color: var(--duration-fast) ease;
+
+  /* ── Z-Index Scale ── */
+  --z-below:   -1;
+  --z-base:     0;
+  --z-raised:   10;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-nav:      500;
+  --z-overlay:  800;
+  --z-drawer:   900;
+  --z-modal:    1000;
+  --z-toast:    1100;
+  --z-loader:   9999;
+  --z-tooltip:  500;
+
+  /* ── Shadows — soft, warm, layered ── */
+  --shadow-whisper: 0 2px 8px rgba(44, 33, 24, 0.04);
+  --shadow-soft:    0 4px 24px rgba(44, 33, 24, 0.07), 0 1px 4px rgba(44, 33, 24, 0.04);
+  --shadow-card:    0 8px 40px rgba(44, 33, 24, 0.09), 0 2px 8px rgba(44, 33, 24, 0.05);
+  --shadow-float:   0 20px 60px rgba(44, 33, 24, 0.14), 0 4px 16px rgba(44, 33, 24, 0.07);
+  --shadow-modal:   0 32px 80px rgba(44, 33, 24, 0.22), 0 8px 24px rgba(44, 33, 24, 0.10);
+  --shadow-amber:   0 8px 32px rgba(200, 105, 42, 0.25);
+
+  /* ── Legacy shadow aliases (preserved for compatibility) ── */
+  --shadow-sm:  var(--shadow-whisper);
+  --shadow-md:  var(--shadow-soft);
+  --shadow-lg:  var(--shadow-float);
+  --shadow-xl:  var(--shadow-modal);
+
+  /* ── Component Sizes ── */
+  --nav-height:        64px;
+  --cart-drawer-width: 420px;
+  --container-max:     1280px;
+  --container-pad:     clamp(1.5rem, 5vw, 4rem);
+}
+
+
+/* ───────────────────────────────────────────────
+   2. CSS RESET
+─────────────────────────────────────────────── */
+
+/*  Box-sizing  */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/*  Root  */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  overflow-x: hidden;
+}
+
+/*  Lists  */
+ul,
+ol {
+  list-style: none;
+}
+
+/*  Links  */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/*  Media  */
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/*  Form elements  */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/*  Tables  */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/*  Hidden  */
+[hidden] {
+  display: none !important;
+}
+
+
+/* ───────────────────────────────────────────────
+   3. TYPOGRAPHY
+─────────────────────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+}
+
+h1 {
+  font-size: var(--h1-size);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: var(--h2-size);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: var(--h3-size);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+h4 {
+  font-size: var(--h4-size);
+  letter-spacing: 0;
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+h5 {
+  font-size: var(--h5-size);
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+p {
+  line-height: var(--leading-relaxed);
+  color: var(--color-text);
+}
+
+strong { font-weight: 600; }
+em     { font-style: italic; }
+
+/*  Section overlines / labels  */
+.section-overline {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-luxury);
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: var(--space-4);
+}
+
+.section-overline--light {
+  color: var(--caramel);
+}
+
+/*  Small / secondary text  */
+small {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+
+/* ───────────────────────────────────────────────
+   4. SELECTION & SCROLLBAR
+─────────────────────────────────────────────── */
+
+::selection {
+  background: rgba(200, 105, 42, 0.18);
+  color: var(--espresso);
+}
+
+::-moz-selection {
+  background: rgba(200, 105, 42, 0.18);
+  color: var(--espresso);
+}
+
+/*  Scrollbar — hairline, warm  */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--caramel);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--espresso);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--caramel) var(--ivory);
+}
+
+
+/* ───────────────────────────────────────────────
+   5. BUTTONS
+─────────────────────────────────────────────── */
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);   /* 1px — almost sharp, editorial */
+  transition:
+    background-color var(--transition-base),
+    color            var(--transition-base),
+    border-color     var(--transition-base),
+    letter-spacing   var(--duration-base) var(--ease-luxury),
+    transform        var(--duration-slow) var(--ease-out-expo),
+    box-shadow       var(--transition-base);
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/*  Primary — Amber fill, sophisticated  */
+.btn-primary {
+  padding: 0.9em 2.4em;
+  background-color: var(--amber);
+  color: var(--ivory);
+  border: 1px solid var(--amber);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-amber-hover);
+  border-color: var(--color-amber-hover);
+  letter-spacing: 0.22em;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-amber);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/*  Secondary — Outlined, restrained  */
+.btn-secondary {
+  padding: 0.9em 2.4em;
+  background-color: transparent;
+  color: var(--espresso);
+  border: 1px solid var(--caramel);
+  letter-spacing: 0.15em;
+}
+
+.btn-secondary:hover {
+  border-color: var(--espresso);
+  color: var(--espresso);
+  letter-spacing: 0.18em;
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--caramel);
+  outline-offset: 3px;
+}
+
+/*  Light variant (on dark backgrounds)  */
+.btn-secondary.btn--light {
+  color: var(--ivory);
+  border-color: rgba(250, 248, 244, 0.4);
+}
+
+.btn-secondary.btn--light:hover {
+  border-color: var(--ivory);
+  color: var(--ivory);
+}
+
+/*  Small size modifier  */
+.btn--small {
+  padding: 0.65em 1.6em;
+  font-size: var(--text-xs);
+}
+
+
+/* ───────────────────────────────────────────────
+   6. UTILITY CLASSES
+─────────────────────────────────────────────── */
+
+/*  Container  */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/*  Text alignment  */
+.text-center  { text-align: center; }
+.text-left    { text-align: left; }
+.text-right   { text-align: right; }
+
+/*  Visibility  */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.visually-hidden { @extend .sr-only; }
+
+/*  Fade-in animation base states  */
+.fade-in-up,
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity  var(--duration-slow) var(--ease-out-expo),
+    transform var(--duration-slow) var(--ease-out-expo);
+}
+
+.fade-in-up.is-visible,
+.fade-in-up.in-view,
+.fade-up.is-visible,
+.fade-up.in-view {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Ensure hero sections are immediately visible on initial page load */
+.hero .fade-in-up,
+.hero .fade-up,
+.page-hero .fade-in-up,
+.page-hero .fade-up,
+.product-details .fade-in-up,
+.product-details .fade-up {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.fade-in {
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out-expo);
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+}
+
+/*  Stagger delays  */
+.fade-in-up:nth-child(1) { transition-delay: 0.05s; }
+.fade-in-up:nth-child(2) { transition-delay: 0.15s; }
+.fade-in-up:nth-child(3) { transition-delay: 0.25s; }
+.fade-in-up:nth-child(4) { transition-delay: 0.35s; }
+.fade-in-up:nth-child(5) { transition-delay: 0.45s; }
+
+/*  Loading body state  */
+body.is-loading {
+  overflow: hidden;
+}
+
+/*  Dividers  */
+.divider {
+  width: 40px;
+  height: 1px;
+  background: var(--caramel);
+  margin: var(--space-6) auto;
+}
+
+.divider--full {
+  width: 100%;
+}
+
+/*  Image placeholder (while real images load)  */
+.featured-card__image-placeholder,
+.product-card__image-placeholder,
+.craft-block__image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    var(--color-surface) 0%,
+    rgba(184, 149, 106, 0.15) 50%,
+    var(--color-surface) 100%
+  );
+  background-size: 200% 200%;
+  animation: shimmer 2.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/*  Scarcity badge  */
+.scarcity-badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--ivory);
+  background-color: var(--espresso);
+  padding: 0.5em 1.2em;
+}
+
+/*  Focus visible (accessibility)  */
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/*  Smooth image rendering  */
+img {
+  image-rendering: -webkit-optimize-contrast;
+}

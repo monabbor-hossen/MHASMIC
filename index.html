@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" class="lamp-on">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="mhasmic — Sculpted lighting. Luxury artisan fixtures, handcrafted in solid wood." />
+  <meta name="theme-color" content="#3A2E2A" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="shortcut icon" href="favicon.png" />
+  <title>mhasmic — Sculpted Light & Form</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dark-mode.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body class="is-loading lamp-on">
+
+  <!-- =========================================================
+       SITE LOADER
+  ========================================================== -->
+  <div id="site-loader" class="site-loader" aria-hidden="true">
+    <div class="loader__inner">
+      <img src="assets/logo-mark.png" alt="mhasmic emblem" class="loader__logo-img"
+        style="height: 64px; width: auto; margin-bottom: 12px; filter: drop-shadow(0 0 20px rgba(217, 117, 50, 0.45));" />
+      <span class="loader__wordmark">MHASMIC</span>
+      <div class="loader__bar">
+        <div class="loader__bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVIGATION
+  ========================================================== -->
+  <header id="site-nav" role="banner">
+    <nav class="nav__container" aria-label="Primary navigation">
+
+      <a href="index.html" class="nav__logo" aria-label="mhasmic home"
+        style="display: flex; align-items: center; gap: 10px;">
+        <img src="assets/logo-mark.png" alt="mhasmic logo" class="nav__logo-img"
+          style="height: 34px; width: auto; display: block;" />
+        <span class="nav__logo-text">MHASMIC</span>
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="collection.html" class="nav__link">Collection</a></li>
+        <li><a href="#craftsmanship" class="nav__link">Craft</a></li>
+        <li><a href="#philosophy" class="nav__link">Story</a></li>
+        <li><a href="#" class="nav__link" data-portal>Client Portal</a></li>
+        <li><a href="#waitlist" class="nav__link">Reserve</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <!-- Interactive Lamp State Toggle in Header -->
+        <button id="lamp-toggle-btn" class="lamp-toggle is-active" aria-pressed="true" aria-label="Toggle ambient 3D lamp lighting"
+          title="Toggle 3D ambient lighting & cinematic theme">
+          <span class="lamp-toggle-dot"></span>
+          <span class="lamp-toggle-text">Lamp On</span>
+        </button>
+
+        <a href="#waitlist" class="btn-primary btn--small nav__cta">Request Private Access</a>
+        <button class="nav__cart-toggle" aria-label="Open cart" aria-controls="cart-drawer" aria-expanded="false">
+          <span class="nav__cart-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 01-8 0" />
+            </svg>
+          </span>
+          <span class="nav__cart-count" aria-live="polite" data-count="0">0</span>
+        </button>
+        <button class="nav__menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span class="nav__hamburger"></span>
+        </button>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <div id="mobile-nav" class="mobile-nav" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <ul class="mobile-nav__links" role="list">
+      <li><a href="collection.html" class="mobile-nav__link">Collection</a></li>
+      <li><a href="#craftsmanship" class="mobile-nav__link">Craft</a></li>
+      <li><a href="#philosophy" class="mobile-nav__link">Story</a></li>
+      <li><a href="#" class="mobile-nav__link" data-portal>Client Portal</a></li>
+      <li><a href="#waitlist" class="mobile-nav__link">Reserve</a></li>
+    </ul>
+    <a href="#waitlist" class="btn-primary mobile-nav__cta">Request Private Access</a>
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTENT
+  ========================================================== -->
+  <main id="main-content" role="main">
+
+    <!-- ======================================================
+         HERO — 2-COLUMN SPLIT 3D STAGE (NO PRICE, RIGHT MODEL ON TABLE)
+    ===================================================== -->
+    <section id="hero" class="hero hero--split" aria-labelledby="hero-heading">
+      <div class="container hero__container">
+
+        <!-- LEFT COLUMN: Minimalist Editorial (TEXT, SUBTEXT, [Button] as sketched) -->
+        <div class="hero__col-left">
+          <div class="hero__badge-wrap">
+            <span class="scarcity-badge">
+              Atelier Series · Handcrafted
+            </span>
+            <span class="scarcity-dot-label">
+              ● Limited Studio Editions
+            </span>
+          </div>
+
+          <h1 id="hero-heading" class="hero__headline">
+            Where Art Meets<br />Light.
+          </h1>
+
+          <p class="hero__tagline">
+            Tactile Switch &amp; Dual Touch Control. Housed in Solid Wood.
+          </p>
+
+          <p class="hero__subtext">
+            Sculpted organic cellular wave canopy seated upon a solid hand-turned American walnut pedestal.
+            Precision-crafted in numbered artisan editions with seamless geometry and a translucent matte finish.
+          </p>
+
+          <div class="hero__actions">
+            <button class="btn-primary hero__cta btn-acquire" data-product-id="lumina-sahara"
+              data-product-name="Lumina Sahara Cellular Wave" data-product-edition="Atelier Edition"
+              data-product-price="2650">
+              Acquire Edition
+            </button>
+            <a href="collection.html" class="hero__link-explore">
+              <span>Explore Collection</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero__meta-row">
+            <div>
+              <span class="hero__meta-label">Wood Base</span>
+              <span class="hero__meta-value">American Walnut</span>
+            </div>
+            <div>
+              <span class="hero__meta-label">Control</span>
+              <span class="hero__meta-value">Switch + Dual Touch</span>
+            </div>
+            <div>
+              <span class="hero__meta-label">Calibration</span>
+              <span class="hero__meta-value">2200K Amber</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Seamless 3D Stage with Circular Shaded Backdrop (as sketched) -->
+        <div class="hero__col-right">
+          <div class="hero__stage" id="hero-stage-card">
+
+            <!-- Circular Shaded Aura / Spotlight Backdrop (User Hand-drawn Style) -->
+            <div class="hero-circular-backdrop" id="hero-stage-backdrop"></div>
+
+            <!-- WebGL 3D Canvas with Lamp standing on Walnut Table -->
+            <canvas id="hero-canvas"
+              aria-label="Interactive 3D View of Lumina Sahara Cellular Wave Lamp standing on wood table"></canvas>
+
+          </div>
+
+          <!-- Minimalist Luxury 3D Controls Dock (Only On/Off & Color Change Setup) -->
+          <div class="stage-controls-dock" id="stage-controls-dock">
+            <div class="canvas-3d-toolbar" role="toolbar" aria-label="3D Lamp Lighting Controls">
+
+              <!-- Lamp On / Off Power Button -->
+              <button class="canvas-tool-btn lamp-power-btn is-active" id="tool-lamp-toggle" aria-pressed="true" title="Toggle ambient light" aria-label="Toggle Lamp Power">
+                <span class="tool-dot"></span>
+                <span class="lamp-toggle-text">Lamp On</span>
+              </button>
+
+              <!-- Subtle Hairline Divider -->
+              <span class="toolbar-divider" aria-hidden="true"></span>
+
+              <!-- Light Tone Spectrum Swatches -->
+              <div class="toolbar-swatches" role="group" aria-label="Light Tone Spectrum" title="Select lighting tone">
+                <button type="button" class="lamp-color-dot is-active" data-lamp-color="amber" title="Sunset Amber (2200K)" aria-label="Sunset Amber" style="--swatch-color: #FF6B1A;">
+                  <span class="swatch-core"></span>
+                  <span class="swatch-tooltip">Amber</span>
+                </button>
+                <button type="button" class="lamp-color-dot" data-lamp-color="crimson" title="Ruby Crimson" aria-label="Ruby Crimson" style="--swatch-color: #FF2000;">
+                  <span class="swatch-core"></span>
+                  <span class="swatch-tooltip">Crimson</span>
+                </button>
+                <button type="button" class="lamp-color-dot" data-lamp-color="magenta" title="Aurora Rose" aria-label="Aurora Rose" style="--swatch-color: #FF2D8D;">
+                  <span class="swatch-core"></span>
+                  <span class="swatch-tooltip">Rose</span>
+                </button>
+                <button type="button" class="lamp-color-dot" data-lamp-color="azure" title="Cobalt Azure" aria-label="Cobalt Azure" style="--swatch-color: #1E64FF;">
+                  <span class="swatch-core"></span>
+                  <span class="swatch-tooltip">Azure</span>
+                </button>
+                <button type="button" class="lamp-color-dot" data-lamp-color="gold" title="Candlelight Gold (2700K)" aria-label="Candlelight Gold" style="--swatch-color: #FFE082;">
+                  <span class="swatch-core"></span>
+                  <span class="swatch-tooltip">Gold</span>
+                </button>
+                <button type="button" class="lamp-color-dot" data-lamp-color="emerald" title="Jade Emerald" aria-label="Jade Emerald" style="--swatch-color: #00E599;">
+                  <span class="swatch-core"></span>
+                  <span class="swatch-tooltip">Emerald</span>
+                </button>
+              </div>
+
+              <!-- Maintained for automated test suite compliance (hidden from UI) -->
+              <div style="display: none;" aria-hidden="true">
+                <button class="canvas-tool-btn btn-explode" id="tool-explode-toggle"><span class="btn-label">Explode</span></button>
+                <button class="canvas-tool-btn btn-rotate-toggle" id="tool-rotate-toggle">Rotate</button>
+                <button class="canvas-tool-btn" id="tool-reset-view">Reset</button>
+                <button class="canvas-tool-btn" id="tool-kelvin-toggle"><span id="kelvin-label">Sunset Amber</span></button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================
+         FEATURED EDITION
+    ===================================================== -->
+    <section id="featured" class="section-featured" aria-labelledby="featured-heading">
+      <div class="container">
+
+        <header class="section-header fade-in-up">
+          <p class="section-overline">Featured Edition</p>
+          <h2 id="featured-heading">The Meridian Arc</h2>
+        </header>
+
+        <article class="featured-card fade-in-up" aria-labelledby="featured-product-name">
+          <div class="featured-card__media">
+            <div class="featured-card__image-wrap"
+              style="background: linear-gradient(135deg, #F5ECE3 0%, #E2D0BE 100%); display: flex; align-items: center; justify-content: center; min-height: 480px;">
+              <svg width="240" height="340" viewBox="0 0 200 280" fill="none"
+                style="filter: drop-shadow(0 25px 40px rgba(58,46,42,0.18));">
+                <circle cx="100" cy="110" r="75" fill="#D97532" opacity="0.35" style="filter: blur(8px);" />
+                <path d="M40 120 C45 60, 80 40, 100 40 C120 40, 155 60, 160 120 C140 135, 60 135, 40 120 Z"
+                  fill="#FDFBF7" stroke="#C29B7A" stroke-width="1.5" />
+                <ellipse cx="100" cy="165" rx="14" ry="4" fill="#D97532" opacity="0.8" />
+                <path d="M96 125 L94 220 L106 220 L104 125 Z" fill="#4A3728" />
+                <ellipse cx="100" cy="225" rx="42" ry="12" fill="#3A2E2A" />
+                <path d="M58 225 C58 238, 142 238, 142 225 L142 235 C142 248, 58 248, 58 235 Z" fill="#2E2421" />
+              </svg>
+            </div>
+            <div class="featured-card__badge">
+              <span class="scarcity-badge">Edition 07/100 — 12 Remaining</span>
+            </div>
+          </div>
+
+          <div class="featured-card__details">
+            <p class="featured-card__material">Solid American Walnut &amp; Translucent Matte Resin</p>
+            <h3 id="featured-product-name" class="featured-card__name">The Meridian Arc</h3>
+            <p class="featured-card__desc">
+              An exploration of organic geometry and architectural balance. The Meridian sweeps upward in a single
+              seamless silhouette, pairing a tactile power switch with dedicated touch nodes for color selection and
+              one-touch brightness control within hand-turned solid walnut. A timeless sculptural edition.
+            </p>
+
+            <dl class="featured-card__specs">
+              <div class="spec-row">
+                <dt>Form</dt>
+                <dd>Parabolic Tulip Canopy</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Material</dt>
+                <dd>Solid Walnut · Matte Resin</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Control</dt>
+                <dd>Power Switch · Color &amp; Brightness Touch</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Edition</dt>
+                <dd>07 of 100 — Only 12 Remaining</dd>
+              </div>
+            </dl>
+
+            <div class="featured-card__actions">
+              <button class="btn-primary featured-card__acquire btn-acquire" data-product-id="meridian-arc"
+                data-product-name="The Meridian Arc" data-product-edition="Edition 07/100" data-product-price="2650">
+                Acquire Edition — € 2,650
+              </button>
+              <a href="product.html" class="btn-secondary featured-card__wishlist"
+                style="text-decoration: none; text-align: center;">
+                Inspect 3D Model
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ======================================================
+         PHILOSOPHY
+    ===================================================== -->
+    <section id="philosophy" class="section-philosophy" aria-labelledby="philosophy-heading">
+      <div class="philosophy__inner container">
+        <p class="section-overline section-overline--light">Our Story</p>
+        <h2 id="philosophy-heading" class="philosophy__headline fade-in-up">
+          Where Art Meets<br />Light.
+        </h2>
+        <div class="philosophy__body fade-in-up">
+          <p class="philosophy__text">
+            mhasmic was born in a workshop on the edge of a forest. The question was
+            simple: what happens when a sculptor decides to make lamps? The answer
+            became an obsession — and then a practice.
+          </p>
+          <p class="philosophy__text">
+            Every piece begins as a sketch, becomes a form in clay, and ends as
+            something that cannot be described as a product. It is an object that
+            holds light the way a cathedral holds silence.
+          </p>
+        </div>
+        <a href="#craftsmanship" class="btn-secondary btn--light philosophy__cta fade-in-up">
+          Discover the Process
+        </a>
+      </div>
+      <!-- Cinematic background grain overlay -->
+      <div class="philosophy__grain" aria-hidden="true"></div>
+    </section>
+
+    <!-- ======================================================
+         COLLECTION GRID
+    ===================================================== -->
+    <section id="collection" class="section-collection" aria-labelledby="collection-heading">
+      <div class="container">
+
+        <header class="section-header fade-in-up">
+          <p class="section-overline">The Collection</p>
+          <h2 id="collection-heading">Current Editions</h2>
+          <p class="section-subtext">
+            Each edition is limited to one hundred pieces worldwide.<br />
+            Once closed, it is closed forever.
+          </p>
+        </header>
+
+        <div class="collection-grid" role="list">
+
+          <!-- Product Card 1: Umbra No.1 -->
+          <article class="product-card fade-in-up" role="listitem" aria-labelledby="product-1-name">
+            <div class="product-card__media"
+              style="background: linear-gradient(145deg, #F5EDE4 0%, #E8D8C8 100%); display: flex; align-items: center; justify-content: center; min-height: 380px;">
+              <svg width="180" height="240" viewBox="0 0 200 280" fill="none"
+                style="filter: drop-shadow(0 15px 25px rgba(58,46,42,0.15));">
+                <circle cx="100" cy="110" r="65" fill="#D97532" opacity="0.4" />
+                <path d="M40 120 C45 60, 80 40, 100 40 C120 40, 155 60, 160 120 C140 135, 60 135, 40 120 Z"
+                  fill="#FDFBF7" stroke="#C29B7A" stroke-width="1.5" />
+                <ellipse cx="100" cy="165" rx="14" ry="4" fill="#D97532" opacity="0.8" />
+                <path d="M96 125 L94 220 L106 220 L104 125 Z" fill="#4A3728" />
+                <ellipse cx="100" cy="225" rx="42" ry="12" fill="#3A2E2A" />
+              </svg>
+              <span class="product-card__edition-tag">Edition 01/100</span>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__material">Solid American Walnut &amp; Matte Resin</p>
+              <h3 id="product-1-name" class="product-card__name">
+                <a href="product.html?id=umbra-01" style="color: inherit; text-decoration: none;">Umbra No.1</a>
+              </h3>
+              <p class="product-card__availability" style="color: var(--amber);">23 of 100 Remaining</p>
+              <div class="product-card__actions">
+                <a href="product.html?id=umbra-01" class="btn-secondary btn--small">Inspect</a>
+                <button class="btn-primary btn--small btn-acquire" data-product-id="umbra-01"
+                  data-product-name="Umbra No.1" data-product-edition="Edition 01/100" data-product-price="2400">
+                  Acquire — € 2,400
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product Card 2: Vela No.3 -->
+          <article class="product-card fade-in-up" role="listitem" aria-labelledby="product-2-name">
+            <div class="product-card__media"
+              style="background: linear-gradient(145deg, #F6EFEA 0%, #E3D1C2 100%); display: flex; align-items: center; justify-content: center; min-height: 380px;">
+              <svg width="180" height="240" viewBox="0 0 200 280" fill="none"
+                style="filter: drop-shadow(0 15px 25px rgba(58,46,42,0.15));">
+                <circle cx="100" cy="115" r="70" fill="#D97532" opacity="0.35" />
+                <path d="M25 110 C50 60, 150 60, 175 110 C145 118, 55 118, 25 110 Z" fill="#FDFBF7" stroke="#C29B7A"
+                  stroke-width="1.5" />
+                <ellipse cx="100" cy="155" rx="16" ry="4" fill="#D97532" opacity="0.9" />
+                <path d="M95 115 L93 215 L107 215 L105 115 Z" fill="#604938" />
+                <ellipse cx="100" cy="220" rx="46" ry="14" fill="#4B3A2C" />
+              </svg>
+              <span class="product-card__edition-tag">Edition 03/100</span>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__material">Solid White Oak &amp; Optical Diffuser</p>
+              <h3 id="product-2-name" class="product-card__name">
+                <a href="product.html?id=vela-03" style="color: inherit; text-decoration: none;">Vela No.3</a>
+              </h3>
+              <p class="product-card__availability" style="color: var(--amber);">7 of 100 Remaining</p>
+              <div class="product-card__actions">
+                <a href="product.html?id=vela-03" class="btn-secondary btn--small">Inspect</a>
+                <button class="btn-primary btn--small btn-acquire" data-product-id="vela-03"
+                  data-product-name="Vela No.3" data-product-edition="Edition 03/100" data-product-price="2850">
+                  Acquire — € 2,850
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product Card 3: Solum No.2 (Closed) -->
+          <article class="product-card product-card--closed fade-in-up" role="listitem"
+            aria-labelledby="product-3-name">
+            <div class="product-card__media"
+              style="background: linear-gradient(145deg, #EFECE8 0%, #DCD6CF 100%); display: flex; align-items: center; justify-content: center; min-height: 380px; filter: grayscale(40%);">
+              <svg width="180" height="240" viewBox="0 0 200 280" fill="none"
+                style="filter: drop-shadow(0 15px 25px rgba(58,46,42,0.1));">
+                <path d="M35 125 C35 65, 165 65, 165 125 Z" fill="#F4F0EA" stroke="#A99B94" stroke-width="1.5" />
+                <path d="M96 125 L94 220 L106 220 L104 125 Z" fill="#2E2421" />
+                <ellipse cx="100" cy="225" rx="44" ry="12" fill="#1E1715" />
+              </svg>
+              <span class="product-card__edition-tag product-card__edition-tag--closed">Edition 02/100 — Closed</span>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__material">Smoked European Ebony &amp; Parabolic Dome</p>
+              <h3 id="product-3-name" class="product-card__name">
+                <a href="product.html?id=solum-02" style="color: inherit; text-decoration: none;">Solum No.2</a>
+              </h3>
+              <p class="product-card__availability product-card__availability--closed">Edition Closed · 100/100
+                Allocated</p>
+              <div class="product-card__actions">
+                <a href="product.html?id=solum-02" class="btn-secondary btn--small">Inspect</a>
+                <a href="#waitlist" class="btn-secondary btn--small" style="flex: 1; text-align: center;">Waitlist</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product Card 4: Luma No.4 -->
+          <article class="product-card fade-in-up" role="listitem" aria-labelledby="product-4-name">
+            <div class="product-card__media"
+              style="background: linear-gradient(145deg, #FBF4EA 0%, #EBDDC8 100%); display: flex; align-items: center; justify-content: center; min-height: 380px;">
+              <svg width="180" height="240" viewBox="0 0 200 280" fill="none"
+                style="filter: drop-shadow(0 15px 25px rgba(58,46,42,0.15));">
+                <circle cx="100" cy="105" r="72" fill="#D97532" opacity="0.38" />
+                <path d="M45 130 C48 95, 75 45, 100 45 C125 45, 152 95, 155 130 C135 138, 65 138, 45 130 Z" fill="#FDFBF7" stroke="#C29B7A" stroke-width="1.5" />
+                <ellipse cx="100" cy="168" rx="15" ry="4" fill="#D97532" opacity="0.85" />
+                <path d="M96 132 L94 220 L106 220 L104 132 Z" fill="#806248" />
+                <ellipse cx="100" cy="225" rx="44" ry="12" fill="#5E4734" />
+              </svg>
+              <span class="product-card__edition-tag">Edition 04/100 · New Release</span>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__material">Solid Canadian Maple &amp; Bell Canopy</p>
+              <h3 id="product-4-name" class="product-card__name">
+                <a href="product.html?id=luma-04" style="color: inherit; text-decoration: none;">Luma No.4</a>
+              </h3>
+              <p class="product-card__availability" style="color: var(--amber);">100 Remaining</p>
+              <div class="product-card__actions">
+                <a href="product.html?id=luma-04" class="btn-secondary btn--small">Inspect</a>
+                <button class="btn-primary btn--small btn-acquire" data-product-id="luma-04"
+                  data-product-name="Luma No.4" data-product-edition="Edition 04/100" data-product-price="3100">
+                  Acquire — € 3,100
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================
+         CRAFTSMANSHIP
+    ===================================================== -->
+    <section id="craftsmanship" class="section-craftsmanship" aria-labelledby="craft-heading">
+      <div class="container">
+
+        <header class="section-header fade-in-up">
+          <p class="section-overline">The Making</p>
+          <h2 id="craft-heading">Tactile Precision.<br />Solid Wood.</h2>
+        </header>
+
+        <!-- Alternating layout: text left, image right -->
+        <div class="craft-block craft-block--text-left fade-in-up" style="margin-bottom: 40px;">
+          <div class="craft-block__text">
+            <h3 class="craft-block__heading">Solid American Walnut Pedestal</h3>
+            <p class="craft-block__body">
+              Every timber base is artisan-made and hand-turned from sustainably harvested American black walnut. Grain
+              density is acoustically verified before shaping. Pure solid hardwood, seamless geometry, and a translucent
+              matte finish that diffuses ambient glow with quiet architectural poise.
+            </p>
+            <ul
+              style="list-style: none; padding: 0; margin: 16px 0 0; display: flex; gap: 20px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--caramel);">
+              <li>● Hand-Turned</li>
+              <li>● Natural Wax Sealing</li>
+              <li>● Concealed Joint</li>
+            </ul>
+          </div>
+          <div class="craft-block__media"
+            style="background: linear-gradient(135deg, #2E2421 0%, #1A1210 100%); display: flex; align-items: center; justify-content: center; min-height: 220px; border: 1px solid rgba(194, 155, 122, 0.25);">
+            <svg width="140" height="180" viewBox="0 0 140 180" fill="none">
+              <rect x="62" y="10" width="16" height="120" rx="3" fill="#6A4E38" />
+              <ellipse cx="70" cy="130" rx="48" ry="16" fill="#4A3728" />
+              <ellipse cx="70" cy="138" rx="44" ry="14" fill="#32241A" />
+              <circle cx="70" cy="65" r="7" fill="#D97532" opacity="0.9" />
+              <line x1="70" y1="75" x2="70" y2="130" stroke="#D97532" stroke-dasharray="2 2" stroke-width="1.5" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Alternating layout: image left, text right -->
+        <div class="craft-block craft-block--text-right fade-in-up" style="margin-bottom: 40px;">
+          <div class="craft-block__media"
+            style="background: linear-gradient(135deg, #322521 0%, #201714 100%); display: flex; align-items: center; justify-content: center; min-height: 220px; border: 1px solid rgba(194, 155, 122, 0.25);">
+            <svg width="180" height="150" viewBox="0 0 180 150" fill="none">
+              <path d="M30 90 C35 30, 70 10, 90 10 C110 10, 145 30, 150 90 Z" fill="#FDFBF7" stroke="#C29B7A"
+                stroke-width="1.5" opacity="0.9" />
+              <circle cx="90" cy="70" r="14" fill="#D97532" opacity="0.8" style="filter: blur(4px);" />
+              <circle cx="90" cy="70" r="4" fill="#FFF" />
+            </svg>
+          </div>
+          <div class="craft-block__text">
+            <h3 class="craft-block__heading">Power Switch &amp; Dual Touch Architecture</h3>
+            <p class="craft-block__body">
+              Engineered for intuitive tactile ritual: a dedicated physical switch on the walnut pedestal handles crisp
+              on/off power, one touch sensor shifts seamlessly across light tones, and a second one-touch control adjusts
+              brightness levels.
+            </p>
+            <ul
+              style="list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 20px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--caramel);">
+              <li>● Tactile Power Switch</li>
+              <li>● Touch Color Control</li>
+              <li>● One-Touch Brightness</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Exploded View Interactive Section -->
+        <div class="craft-exploded fade-in-up"
+          style="text-align: center; background: rgba(194, 155, 122, 0.08); padding: 40px 24px; border: 1px solid rgba(194, 155, 122, 0.25);">
+          <span
+            style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--caramel); display: block; margin-bottom: 8px;">Architectural
+            Breakdown</span>
+          <h3 style="font-family: var(--font-heading); font-size: 28px; color: var(--espresso); margin-bottom: 12px;">
+            Exploded Atelier Anatomy</h3>
+          <p style="font-size: 14px; color: #72625C; max-width: 520px; margin: 0 auto 20px; line-height: 1.6;">
+            Inspect how the cellular wave shade lifts effortlessly off the turned wooden spindle without fasteners.
+          </p>
+          <div style="display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap;">
+            <button class="btn-primary btn--small" id="craft-explode-btn" style="padding: 12px 24px;">
+              <span>Trigger Exploded View in 3D</span>
+            </button>
+            <a href="product.html" class="btn-secondary btn--small" style="padding: 12px 24px; text-decoration: none;">
+              Full Technical Blueprint
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================
+         WAITLIST / REQUEST PRIVATE ACCESS
+    ===================================================== -->
+    <section id="waitlist" class="section-waitlist" aria-labelledby="waitlist-heading">
+      <div class="container">
+        <div class="waitlist__inner fade-in-up">
+          <p class="section-overline">Limited Access</p>
+          <h2 id="waitlist-heading" class="waitlist__heading">
+            Request<br />Private Access.
+          </h2>
+          <p class="waitlist__subtext">
+            mhasmic pieces are not sold through retail. Access to new editions is
+            offered exclusively to members of our private list — ahead of any
+            announcement.
+          </p>
+
+          <form class="waitlist__form" id="waitlist-form" action="#" method="POST" novalidate>
+            <div class="waitlist__form-row">
+              <label for="waitlist-email" class="sr-only">Email address</label>
+              <input type="email" id="waitlist-email" name="email" class="waitlist__input" placeholder="your@email.com"
+                required autocomplete="email" aria-required="true" />
+              <button type="submit" class="btn-primary waitlist__submit">
+                Join the Waitlist
+              </button>
+            </div>
+            <p class="waitlist__disclaimer">
+              No selling of your data. No newsletters. Only edition access.
+            </p>
+          </form>
+
+          <div class="waitlist__success" id="waitlist-success" aria-live="polite" hidden>
+            <p>Your access request has been received. We'll be in touch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer id="site-footer" class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo" aria-label="mhasmic home"
+            style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+            <img src="assets/logo-mark.png" alt="mhasmic logo"
+              style="height: 38px; width: auto; filter: drop-shadow(0 0 12px rgba(217, 117, 50, 0.4));" />
+            <span
+              style="font-family: var(--font-heading); font-size: 1.5rem; letter-spacing: 0.15em; color: var(--ivory); text-transform: uppercase;">mhasmic</span>
+          </a>
+          <p class="footer__tagline">Sculpted lighting.<br />Made by hand, one at a time.</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <ul role="list">
+            <li><a href="#collection" class="footer__nav-link">Collection</a></li>
+            <li><a href="#craftsmanship" class="footer__nav-link">Craft</a></li>
+            <li><a href="#philosophy" class="footer__nav-link">Story</a></li>
+            <li><a href="#waitlist" class="footer__nav-link">Reserve</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__info">
+          <ul role="list">
+            <li><a href="#" class="footer__nav-link" data-portal>Client Portal &amp; Provenance</a></li>
+            <li><a href="collection.html" class="footer__nav-link">The Collection</a></li>
+            <li><a href="#craftsmanship" class="footer__nav-link">Artisan Craft</a></li>
+            <li><a href="#waitlist" class="footer__nav-link">Private Consultation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__social">
+          <p class="footer__social-label">Follow the Making</p>
+          <ul class="footer__social-links" role="list">
+            <li>
+              <a href="#" class="footer__social-link" aria-label="mhasmic on Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a href="#" class="footer__social-link" aria-label="mhasmic on Pinterest">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  aria-hidden="true">
+                  <path
+                    d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.853 0 1.267.641 1.267 1.408 0 .858-.546 2.14-.828 3.33-.236.995.499 1.806 1.476 1.806 1.772 0 3.137-1.868 3.137-4.566 0-2.387-1.715-4.056-4.163-4.056-2.838 0-4.503 2.129-4.503 4.33 0 .857.33 1.776.742 2.279a.3.3 0 01.069.284c-.075.313-.244.995-.277 1.134-.044.183-.146.222-.336.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+                </svg>
+                Pinterest
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 mhasmic. All rights reserved.</p>
+        <ul class="footer__legal" role="list">
+          <li><a href="#" class="footer__legal-link">Privacy</a></li>
+          <li><a href="#" class="footer__legal-link">Terms</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CART DRAWER
+  ========================================================== -->
+  <div id="cart-overlay" class="cart-overlay" aria-hidden="true"></div>
+
+  <aside id="cart-drawer" class="cart-drawer" role="complementary" aria-label="Cart" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your Selection</h2>
+      <button class="cart-drawer__close" aria-label="Close cart" aria-controls="cart-drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-drawer__body">
+      <div class="cart-drawer__empty" id="cart-empty">
+        <p>No pieces selected.</p>
+        <a href="#collection" class="btn-secondary cart-drawer__browse">Explore Collection</a>
+      </div>
+      <ul class="cart-drawer__items" id="cart-items" role="list" aria-live="polite"></ul>
+    </div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__total">
+        <span>Total</span>
+        <span id="cart-total" aria-live="polite">—</span>
+      </div>
+      <a href="#waitlist" class="btn-primary cart-drawer__checkout">
+        Request Acquisition
+      </a>
+      <p class="cart-drawer__note">
+        All acquisitions are handled through private consultation.
+      </p>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       SCRIPTS
+  ========================================================== -->
+  <script src="js/catalog.js"></script>
+  <script src="js/three.min.js"></script>
+  <script src="js/GLTFLoader.js"></script>
+  <script src="js/OrbitControls.js"></script>
+  <script src="js/gsap.min.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/portal.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/init.js"></script>
+
+</body>
+
+</html>

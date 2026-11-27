@@ -1,0 +1,198 @@
+<?php
+/**
+ * mhasmic — Comprehensive UI & Architectural Test Suite
+ * Validates DOM semantics, 3D assets, luxury copywriting, navigation links,
+ * cart drawer, client portal, and responsive design tokens.
+ */
+
+error_reporting(E_ALL);
+ini_set('display_errors', '1');
+
+$baseDir = __DIR__;
+$results = [
+    'passed' => 0,
+    'failed' => 0,
+    'warnings' => 0,
+    'tests' => []
+];
+
+function assertTest($description, $condition, $details = '') {
+    global $results;
+    if ($condition) {
+        $results['passed']++;
+        $results['tests'][] = ['status' => 'PASS', 'desc' => $description, 'details' => $details];
+        echo "  [PASS] $description\n";
+    } else {
+        $results['failed']++;
+        $results['tests'][] = ['status' => 'FAIL', 'desc' => $description, 'details' => $details];
+        echo "  [FAIL] $description : $details\n";
+    }
+}
+
+echo "=========================================================\n";
+echo "   MHASMIC ATELIER — COMPREHENSIVE UI TEST SUITE        \n";
+echo "   Cinematic 3D Minimalism & Luxury Artisan Lighting    \n";
+echo "=========================================================\n\n";
+
+// ── TEST SUITE 1: 3D Asset Integrity ──
+echo "SUITE 1: 3D GLB Asset & Engine Verification\n";
+$glbPath = $baseDir . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'lumina_sahara_cellular_wave_full_lamp.glb';
+assertTest("GLB file exists at expected path", file_exists($glbPath), $glbPath);
+if (file_exists($glbPath)) {
+    $fileSize = filesize($glbPath);
+    assertTest("GLB file is non-empty (> 1MB)", $fileSize > 1000000, "Size: " . number_format($fileSize) . " bytes");
+    
+    // Verify GLB Binary Header: Magic 0x46546C67 ('glTF') + version 2
+    $fp = fopen($glbPath, 'rb');
+    $magic = fread($fp, 4);
+    $version = unpack('V', fread($fp, 4))[1];
+    $length = unpack('V', fread($fp, 4))[1];
+    fclose($fp);
+    assertTest("GLB header has valid magic 'glTF'", $magic === 'glTF', "Magic: $magic");
+    assertTest("GLB binary is version 2", $version === 2, "Version: $version");
+}
+
+$threeFiles = [
+    'js/three.min.js',
+    'js/GLTFLoader.js',
+    'js/OrbitControls.js',
+    'js/gsap.min.js',
+    'js/three-scene.js'
+];
+foreach ($threeFiles as $tf) {
+    $fullTf = $baseDir . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $tf);
+    assertTest("3D library file exists: $tf", file_exists($fullTf), $fullTf);
+}
+
+// ── TEST SUITE 2: HTML Pages & Semantic DOM Structure ──
+echo "\nSUITE 2: HTML Page Verification & DOM Architecture\n";
+$pages = ['index.html', 'collection.html', 'product.html'];
+
+foreach ($pages as $page) {
+    $pagePath = $baseDir . DIRECTORY_SEPARATOR . $page;
+    assertTest("Page exists: $page", file_exists($pagePath), $pagePath);
+    
+    $html = file_get_contents($pagePath);
+    assertTest("$page has <!DOCTYPE html>", stripos($html, '<!DOCTYPE html>') !== false);
+    assertTest("$page has lang=\"en\"", stripos($html, 'lang="en"') !== false);
+    assertTest("$page has viewport meta tag", stripos($html, 'name="viewport"') !== false);
+    assertTest("$page has descriptive meta title", preg_match('/<title>[^<]+<\/title>/i', $html));
+    assertTest("$page has meta description", stripos($html, 'name="description"') !== false);
+    
+    // Check navigation
+    assertTest("$page has semantic <header> or nav", stripos($html, '<header') !== false || stripos($html, '<nav') !== false);
+    assertTest("$page has client portal trigger [data-portal]", stripos($html, 'data-portal') !== false);
+    assertTest("$page has cart drawer", stripos($html, 'id="cart-drawer"') !== false);
+    assertTest("$page has cart overlay", stripos($html, 'id="cart-overlay"') !== false);
+    
+    // Check all referenced stylesheet files exist
+    preg_match_all('/<link[^>]+rel=["\']stylesheet["\'][^>]+href=["\']([^"\']+)["\']/i', $html, $cssMatches);
+    foreach ($cssMatches[1] as $cssRef) {
+        if (strpos($cssRef, 'http') === 0) continue; // Google fonts
+        $cssFile = $baseDir . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $cssRef);
+        assertTest("$page links valid CSS: $cssRef", file_exists($cssFile), $cssFile);
+    }
+    
+    // Check all referenced local JS script files exist
+    preg_match_all('/<script[^>]+src=["\']([^"\']+)["\']/i', $html, $jsMatches);
+    foreach ($jsMatches[1] as $jsRef) {
+        if (strpos($jsRef, 'http') === 0) continue;
+        $jsFile = $baseDir . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $jsRef);
+        assertTest("$page links valid JS: $jsRef", file_exists($jsFile), $jsFile);
+    }
+}
+
+// ── TEST SUITE 3: 3D Canvas & Interactive Toolbar Wiring ──
+echo "\nSUITE 3: 3D Canvas & Interactive Controls Wiring\n";
+$indexHtml = file_get_contents($baseDir . DIRECTORY_SEPARATOR . 'index.html');
+$productHtml = file_get_contents($baseDir . DIRECTORY_SEPARATOR . 'product.html');
+
+assertTest("index.html has 3D canvas element (#hero-canvas)", stripos($indexHtml, 'id="hero-canvas"') !== false);
+assertTest("index.html has 3D toolbar (.canvas-3d-toolbar)", stripos($indexHtml, 'canvas-3d-toolbar') !== false);
+assertTest("index.html has lamp toggle button (#tool-lamp-toggle)", stripos($indexHtml, 'id="tool-lamp-toggle"') !== false);
+assertTest("index.html has exploded view toggle (#tool-explode-toggle)", stripos($indexHtml, 'id="tool-explode-toggle"') !== false);
+assertTest("index.html has auto-rotate toggle (#tool-rotate-toggle)", stripos($indexHtml, 'id="tool-rotate-toggle"') !== false);
+assertTest("index.html has reset view button (#tool-reset-view)", stripos($indexHtml, 'id="tool-reset-view"') !== false);
+assertTest("index.html has Kelvin warmth toggle (#tool-kelvin-toggle)", stripos($indexHtml, 'id="tool-kelvin-toggle"') !== false);
+assertTest("index.html has Kelvin label (#kelvin-label)", stripos($indexHtml, 'id="kelvin-label"') !== false);
+
+assertTest("product.html has 3D canvas element (#hero-canvas)", stripos($productHtml, 'id="hero-canvas"') !== false);
+assertTest("product.html has exploded view button (#product-explode-btn)", stripos($productHtml, 'id="product-explode-btn"') !== false);
+assertTest("product.html has touch-to-illuminate widget (#product-lamp-toggle)", stripos($productHtml, 'id="product-lamp-toggle"') !== false);
+assertTest("product.html has materials matrix", stripos($productHtml, 'materials-matrix') !== false);
+
+// ── TEST SUITE 4: Luxury Brand Compliance & Forbidden Term Audit ──
+echo "\nSUITE 4: Luxury Brand Tone & Forbidden Term Audit\n";
+$forbiddenRegex = '/\b(3D\s*print(?:ing|ed|er)?|plastic(?:s)?|manufactur(?:e|ing|ed|er)?|add\s+to\s+cart|buy\s+now|subscribe)\b/i';
+
+$auditFiles = [
+    'index.html',
+    'collection.html',
+    'product.html',
+    'js/catalog.js',
+    'js/app.js',
+    'js/init.js',
+    'js/cart.js',
+    'js/portal.js',
+    'js/three-scene.js',
+    'css/base.css',
+    'css/layout.css',
+    'css/components.css'
+];
+
+foreach ($auditFiles as $af) {
+    $content = file_get_contents($baseDir . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $af));
+    $hasForbidden = preg_match_all($forbiddenRegex, $content, $matches);
+    $matchedTerms = $hasForbidden ? implode(', ', array_unique($matches[0])) : 'none';
+    assertTest("$af has 0 forbidden terms", !$hasForbidden, "Found: $matchedTerms");
+}
+
+// Verify luxury terminology presence
+$luxuryTerms = [
+    'Precision-crafted' => false,
+    'Sculpted' => false,
+    'Artisan-made' => false,
+    'Seamless geometry' => false,
+    'Translucent matte finish' => false,
+    'Acquire Edition' => false,
+    'Request Private Access' => false,
+    'Join the Waitlist' => false
+];
+foreach ($luxuryTerms as $term => &$found) {
+    if (stripos($indexHtml, $term) !== false || stripos($productHtml, $term) !== false || stripos($content, $term) !== false) {
+        $found = true;
+    }
+    assertTest("Luxury term present in customer copy: \"$term\"", $found);
+}
+
+// ── TEST SUITE 5: Design Tokens & CSS 60-30-10 Palette ──
+echo "\nSUITE 5: CSS Design Tokens & 60-30-10 Rule\n";
+$baseCss = file_get_contents($baseDir . DIRECTORY_SEPARATOR . 'css' . DIRECTORY_SEPARATOR . 'base.css');
+assertTest("Warm Ivory background token defined (#FBF9F6 / 60%)", stripos($baseCss, '#FBF9F6') !== false || stripos($baseCss, '--ivory') !== false);
+assertTest("Deep Espresso dark token defined (#3A2E2A / 30%)", stripos($baseCss, '#3A2E2A') !== false || stripos($baseCss, '--espresso') !== false);
+assertTest("Glowing Amber accent token defined (#D97532 / 10%)", stripos($baseCss, '#D97532') !== false || stripos($baseCss, '--amber') !== false);
+assertTest("Soft Caramel secondary token defined (#C29B7A)", stripos($baseCss, '#C29B7A') !== false || stripos($baseCss, '--caramel') !== false);
+assertTest("Playfair Display typography loaded", stripos($baseCss, 'Playfair Display') !== false);
+assertTest("Montserrat typography loaded", stripos($baseCss, 'Montserrat') !== false);
+
+$darkModeCss = file_get_contents($baseDir . DIRECTORY_SEPARATOR . 'css' . DIRECTORY_SEPARATOR . 'dark-mode.css');
+assertTest(".lamp-on dark mode styling exists", stripos($darkModeCss, '.lamp-on') !== false);
+
+$responsiveCss = file_get_contents($baseDir . DIRECTORY_SEPARATOR . 'css' . DIRECTORY_SEPARATOR . 'responsive.css');
+assertTest("Mobile media query (<=768px) defined", stripos($responsiveCss, '768px') !== false);
+assertTest("Tablet media query (1024px) defined", stripos($responsiveCss, '1024px') !== false);
+
+// ── SUMMARY ──
+echo "\n=========================================================\n";
+echo "   TEST SUMMARY                                          \n";
+echo "   Total Tests: " . ($results['passed'] + $results['failed']) . "\n";
+echo "   Passed:      " . $results['passed'] . "\n";
+echo "   Failed:      " . $results['failed'] . "\n";
+echo "=========================================================\n";
+
+if ($results['failed'] > 0) {
+    exit(1);
+} else {
+    echo "\n>>> ALL UI TESTS PASSED SUCCESSFULLY! <<<\n";
+    exit(0);
+}

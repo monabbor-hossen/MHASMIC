@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" class="lamp-on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="mhasmic Collection — Limited-edition sculptural lamps precision-crafted in solid wood. Explore available numbered editions." />
+  <meta name="theme-color" content="#3A2E2A" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="shortcut icon" href="favicon.png" />
+  <title>The Collection — mhasmic | Sculpted Light & Form</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dark-mode.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="collection-page lamp-on">
+
+  <!-- =========================================================
+       NAVIGATION
+  ========================================================== -->
+  <header id="site-nav" role="banner">
+    <nav class="nav__container" aria-label="Primary navigation">
+      <a href="index.html" class="nav__logo" aria-label="mhasmic home" style="display: flex; align-items: center; gap: 10px;">
+        <img src="assets/logo-mark.png" alt="mhasmic logo" class="nav__logo-img" style="height: 34px; width: auto; display: block;" />
+        <span class="nav__logo-text">mhasmic</span>
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="collection.html" class="nav__link active">Collection</a></li>
+        <li><a href="index.html#craftsmanship" class="nav__link">Craft</a></li>
+        <li><a href="index.html#philosophy" class="nav__link">Story</a></li>
+        <li><a href="#" class="nav__link" data-portal>Client Portal</a></li>
+        <li><a href="#waitlist" class="nav__link">Reserve</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <!-- Interactive Lamp State Toggle in Header -->
+        <button id="lamp-toggle-btn" class="lamp-toggle is-active" aria-pressed="true" aria-label="Toggle ambient 3D lamp lighting" title="Toggle 3D ambient lighting & cinematic theme">
+          <span class="lamp-toggle-dot"></span>
+          <span class="lamp-toggle-text">Lamp On</span>
+        </button>
+
+        <a href="#waitlist" class="btn-primary btn--small nav__cta">Request Private Access</a>
+        <button class="nav__cart-toggle" aria-label="Open cart" aria-controls="cart-drawer" aria-expanded="false">
+          <span class="nav__cart-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 01-8 0"/>
+            </svg>
+          </span>
+          <span class="nav__cart-count" aria-live="polite" data-count="0">0</span>
+        </button>
+        <button class="nav__menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span class="nav__hamburger"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <div id="mobile-nav" class="mobile-nav" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <ul class="mobile-nav__links" role="list">
+      <li><a href="collection.html" class="mobile-nav__link">Collection</a></li>
+      <li><a href="index.html#craftsmanship" class="mobile-nav__link">Craft</a></li>
+      <li><a href="index.html#philosophy" class="mobile-nav__link">Story</a></li>
+      <li><a href="#" class="mobile-nav__link" data-portal>Client Portal</a></li>
+      <li><a href="#waitlist" class="mobile-nav__link">Reserve</a></li>
+    </ul>
+    <a href="#waitlist" class="btn-primary mobile-nav__cta">Request Private Access</a>
+  </div>
+
+  <main id="main-content">
+    <!-- =========================================================
+         COLLECTION HERO
+    ========================================================== -->
+    <section class="page-hero">
+      <span class="page-hero__overline">Limited Editions & Provenance</span>
+      <h1 class="page-hero__heading">The Collection</h1>
+      <p class="page-hero__subtext">
+        Each edition is strictly limited to 50–100 pieces worldwide. Once an edition closes, its molds and blueprints are sealed in the archival vault.
+      </p>
+    </section>
+
+    <!-- =========================================================
+         FILTER BAR
+    ========================================================== -->
+    <nav class="filter-bar" aria-label="Filter Collection">
+      <button class="filter-bar__btn active" data-filter="all">All Editions (6)</button>
+      <button class="filter-bar__btn" data-filter="available">Available (4)</button>
+      <button class="filter-bar__btn" data-filter="sold-out">Closed Editions (1)</button>
+      <button class="filter-bar__btn" data-filter="upcoming">Studio Previews (1)</button>
+    </nav>
+
+    <!-- =========================================================
+         COLLECTION GRID
+    ========================================================== -->
+    <section class="section-collection-full" style="padding: 100px 0 140px;">
+      <div class="container">
+        <div class="collection-grid">
+
+          <!-- PRODUCT 1: Lumina Sahara (Cellular Wave) -->
+          <article class="product-card fade-up in-view" data-status="available" style="background: var(--ivory); padding: 28px; border: 1px solid rgba(194, 155, 122, 0.25); transition: all 0.4s ease;">
+            <div class="product-card__media" style="position: relative; aspect-ratio: 4/5; overflow: hidden; background: linear-gradient(145deg, #F5EDE4 0%, #E8D8C8 100%); display: flex; align-items: center; justify-content: center;">
+              <!-- Visual representation of cellular wave lamp -->
+              <svg width="220" height="300" viewBox="0 0 200 280" fill="none" style="filter: drop-shadow(0 20px 30px rgba(58,46,42,0.18)); transition: transform 0.6s ease;" class="lamp-svg">
+                <circle cx="100" cy="110" r="70" fill="url(#halo-amber)" opacity="0.4" />
+                <path d="M40 120 C45 60, 80 40, 100 40 C120 40, 155 60, 160 120 C140 135, 60 135, 40 120 Z" fill="#FDFBF7" stroke="#C29B7A" stroke-width="1.5" />
+                <ellipse cx="100" cy="165" rx="14" ry="4" fill="#D97532" opacity="0.8" />
+                <path d="M96 125 L94 220 L106 220 L104 125 Z" fill="#4A3728" />
+                <ellipse cx="100" cy="225" rx="42" ry="12" fill="#3A2E2A" />
+                <path d="M58 225 C58 238, 142 238, 142 225 L142 235 C142 248, 58 248, 58 235 Z" fill="#2E2421" />
+                <defs>
+                  <radialGradient id="halo-amber" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#D97532" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#FBF9F6" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+              </svg>
+              <div class="product-card__badge" style="position: absolute; top: 16px; left: 16px;">
+                <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 5px 12px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 01/100 · Debut Masterpiece</span>
+              </div>
+              <div class="product-card__status" style="position: absolute; top: 16px; right: 16px;">
+                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--amber); font-weight: 600; text-transform: uppercase;">● 12 Remaining</span>
+              </div>
+            </div>
+
+            <div class="product-card__content" style="padding-top: 24px;">
+              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Cellular Wave Silhouette</span>
+              <h2 style="font-family: var(--font-heading); font-size: 28px; color: var(--espresso); margin: 6px 0 10px;">
+                <a href="product.html?id=lumina-sahara" style="color: inherit; text-decoration: none;">Lumina Sahara</a>
+              </h2>
+              <p style="font-family: var(--font-body); font-size: 13px; color: #72625C; line-height: 1.6; margin-bottom: 20px;">
+                Sculpted biomimetic cellular wave canopy seated upon hand-turned solid American walnut. Tactile power switch with dual touch nodes for color and brightness control.
+              </p>
+              <div style="display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid rgba(194, 155, 122, 0.25); padding-top: 16px;">
+                <span style="font-family: var(--font-heading); font-size: 24px; color: var(--espresso);">€ 2,650</span>
+                <div style="display: flex; gap: 10px;">
+                  <a href="product.html?id=lumina-sahara" class="btn-secondary btn--small" style="padding: 10px 16px;">Inspect 3D</a>
+                  <button class="btn-primary btn--small btn-acquire" 
+                          data-product-id="lumina-sahara" 
+                          data-product-name="Lumina Sahara" 
+                          data-product-edition="Edition 01/100" 
+                          data-product-price="2650">
+                    Acquire Edition
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 2: Umbra No.1 -->
+          <article class="product-card fade-up in-view" data-status="available" style="background: var(--ivory); padding: 28px; border: 1px solid rgba(194, 155, 122, 0.25); transition: all 0.4s ease;">
+            <div class="product-card__media" style="position: relative; aspect-ratio: 4/5; overflow: hidden; background: linear-gradient(145deg, #F6EFE9 0%, #E6D7C8 100%); display: flex; align-items: center; justify-content: center;">
+              <svg width="200" height="280" viewBox="0 0 200 280" fill="none" style="filter: drop-shadow(0 20px 30px rgba(58,46,42,0.16));" class="lamp-svg">
+                <circle cx="100" cy="110" r="65" fill="#D97532" opacity="0.38" />
+                <path d="M40 120 C45 60, 80 40, 100 40 C120 40, 155 60, 160 120 C140 135, 60 135, 40 120 Z" fill="#FDFBF7" stroke="#C29B7A" stroke-width="1.5" />
+                <ellipse cx="100" cy="165" rx="14" ry="4" fill="#D97532" opacity="0.8" />
+                <path d="M96 125 L94 220 L106 220 L104 125 Z" fill="#4A3728" />
+                <ellipse cx="100" cy="225" rx="42" ry="12" fill="#3A2E2A" />
+              </svg>
+              <div class="product-card__badge" style="position: absolute; top: 16px; left: 16px;">
+                <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 5px 12px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 02/100</span>
+              </div>
+              <div class="product-card__status" style="position: absolute; top: 16px; right: 16px;">
+                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--amber); font-weight: 600; text-transform: uppercase;">● 23 Remaining</span>
+              </div>
+            </div>
+
+            <div class="product-card__content" style="padding-top: 24px;">
+              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Parabolic Tulip Silhouette</span>
+              <h2 style="font-family: var(--font-heading); font-size: 28px; color: var(--espresso); margin: 6px 0 10px;">
+                <a href="product.html?id=umbra-01" style="color: inherit; text-decoration: none;">Umbra No.1</a>
+              </h2>
+              <p style="font-family: var(--font-body); font-size: 13px; color: #72625C; line-height: 1.6; margin-bottom: 20px;">
+                Upward floral parabolic contour casting soft indirect light. Solid Appalachian walnut turned pedestal.
+              </p>
+              <div style="display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid rgba(194, 155, 122, 0.25); padding-top: 16px;">
+                <span style="font-family: var(--font-heading); font-size: 24px; color: var(--espresso);">€ 2,400</span>
+                <div style="display: flex; gap: 10px;">
+                  <a href="product.html?id=umbra-01" class="btn-secondary btn--small" style="padding: 10px 16px;">Inspect 3D</a>
+                  <button class="btn-primary btn--small btn-acquire" 
+                          data-product-id="umbra-01" 
+                          data-product-name="Umbra No.1" 
+                          data-product-edition="Edition 02/100" 
+                          data-product-price="2400">
+                    Acquire Edition
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 3: Vela No.3 -->
+          <article class="product-card fade-up in-view" data-status="available" style="background: var(--ivory); padding: 32px; border: 1px solid rgba(194, 155, 122, 0.2); transition: all 0.5s ease;">
+            <div class="product-card__media" style="position: relative; aspect-ratio: 4/5; overflow: hidden; background: linear-gradient(145deg, #F6EFEA 0%, #E3D1C2 100%); display: flex; align-items: center; justify-content: center;">
+              <svg width="220" height="300" viewBox="0 0 200 280" fill="none" style="filter: drop-shadow(0 20px 30px rgba(58,46,42,0.15)); transition: transform 0.6s ease;" class="lamp-svg">
+                <circle cx="100" cy="115" r="75" fill="url(#halo-amber-2)" opacity="0.35" />
+                <!-- Umbrella form shade -->
+                <path d="M25 110 C50 60, 150 60, 175 110 C145 118, 55 118, 25 110 Z" fill="#FDFBF7" stroke="#C29B7A" stroke-width="1.5" />
+                <ellipse cx="100" cy="155" rx="16" ry="4" fill="#D97532" opacity="0.9" />
+                <path d="M95 115 L93 215 L107 215 L105 115 Z" fill="#604938" />
+                <!-- White Oak Base -->
+                <ellipse cx="100" cy="220" rx="46" ry="14" fill="#4B3A2C" />
+                <path d="M54 220 C54 235, 146 235, 146 220 L146 232 C146 247, 54 247, 54 232 Z" fill="#3B2E23" />
+                <defs>
+                  <radialGradient id="halo-amber-2" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#D97532" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#FBF9F6" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+              </svg>
+              <div class="product-card__badge" style="position: absolute; top: 20px; left: 20px;">
+                <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 6px 14px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 03/100</span>
+              </div>
+              <div class="product-card__status" style="position: absolute; top: 20px; right: 20px;">
+                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--amber); font-weight: 600; text-transform: uppercase;">● Only 7 Remaining</span>
+              </div>
+            </div>
+
+            <div class="product-card__content" style="padding-top: 28px;">
+              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Sculpted Umbrella Silhouette</span>
+              <h2 style="font-family: var(--font-heading); font-size: 32px; color: var(--espresso); margin: 6px 0 10px;">
+                <a href="product.html?id=vela-03" style="color: inherit; text-decoration: none;">Vela No.3</a>
+              </h2>
+              <p style="font-family: var(--font-body); font-size: 14px; color: #72625C; line-height: 1.6; margin-bottom: 20px;">
+                Sculpted wide umbrella canopy dispersing downward luminescent rays over solid quarter-sawn white oak. Optical grade diffuser.
+              </p>
+              <div style="display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid rgba(194, 155, 122, 0.25); padding-top: 20px;">
+                <span style="font-family: var(--font-heading); font-size: 26px; color: var(--espresso);">€ 2,850</span>
+                <div style="display: flex; gap: 12px;">
+                  <a href="product.html?id=vela-03" class="btn-secondary btn--small" style="padding: 12px 20px;">Inspect 3D</a>
+                  <button class="btn-primary btn--small btn-acquire" 
+                          data-product-id="vela-03" 
+                          data-product-name="Vela No.3" 
+                          data-product-edition="Edition 03/100" 
+                          data-product-price="2850">
+                    Acquire Edition
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 4: Solum No.2 (CLOSED) -->
+          <article class="product-card fade-up in-view is-sold-out" data-status="sold-out" style="background: var(--ivory); padding: 32px; border: 1px solid rgba(194, 155, 122, 0.15); opacity: 0.85;">
+            <div class="product-card__media" style="position: relative; aspect-ratio: 4/5; overflow: hidden; background: linear-gradient(145deg, #EFECE8 0%, #DCD6CF 100%); display: flex; align-items: center; justify-content: center; filter: grayscale(30%);">
+              <svg width="220" height="300" viewBox="0 0 200 280" fill="none" style="filter: drop-shadow(0 20px 30px rgba(58,46,42,0.1));" class="lamp-svg">
+                <!-- Dome shade -->
+                <path d="M35 125 C35 65, 165 65, 165 125 Z" fill="#F4F0EA" stroke="#A99B94" stroke-width="1.5" />
+                <path d="M96 125 L94 220 L106 220 L104 125 Z" fill="#2E2421" />
+                <!-- Smoked Ebony base -->
+                <ellipse cx="100" cy="225" rx="44" ry="12" fill="#1E1715" />
+                <path d="M56 225 C56 238, 144 238, 144 225 L144 235 C144 248, 56 248, 56 235 Z" fill="#15100E" />
+              </svg>
+              <div class="product-card__badge" style="position: absolute; top: 20px; left: 20px;">
+                <span class="scarcity-badge" style="background: #6B5E59; color: var(--ivory); padding: 6px 14px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 02/100</span>
+              </div>
+              <div class="product-card__status" style="position: absolute; top: 20px; right: 20px;">
+                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: #8A7A72; font-weight: 600; text-transform: uppercase;">Closed Edition</span>
+              </div>
+            </div>
+
+            <div class="product-card__content" style="padding-top: 28px;">
+              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #8A7A72;">Flared Dome Silhouette</span>
+              <h2 style="font-family: var(--font-heading); font-size: 32px; color: var(--espresso); margin: 6px 0 10px;">
+                <a href="product.html?id=solum-02" style="color: inherit; text-decoration: none;">Solum No.2</a>
+              </h2>
+              <p style="font-family: var(--font-body); font-size: 14px; color: #8A7A72; line-height: 1.6; margin-bottom: 20px;">
+                Deep smoked ebony turned base with an architectural parabolic dome canopy. All 100 editions held in private provenance.
+              </p>
+              <div style="display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid rgba(194, 155, 122, 0.2); padding-top: 20px;">
+                <span style="font-family: var(--font-heading); font-size: 26px; color: #8A7A72;">€ 2,200</span>
+                <div style="display: flex; gap: 10px;">
+                  <a href="product.html?id=solum-02" class="btn-secondary btn--small" style="padding: 12px 18px; border-color: #8A7A72; color: #8A7A72;">Inspect 3D</a>
+                  <a href="#waitlist" class="btn-secondary btn--small" style="padding: 12px 18px; border-color: #8A7A72; color: #8A7A72;">
+                    Join the Waitlist
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 5: Luma No.4 -->
+          <article class="product-card fade-up in-view" data-status="available" style="background: var(--ivory); padding: 32px; border: 1px solid rgba(194, 155, 122, 0.2); transition: all 0.5s ease;">
+            <div class="product-card__media" style="position: relative; aspect-ratio: 4/5; overflow: hidden; background: linear-gradient(145deg, #FBF4EA 0%, #EBDDC8 100%); display: flex; align-items: center; justify-content: center;">
+              <svg width="220" height="300" viewBox="0 0 200 280" fill="none" style="filter: drop-shadow(0 20px 30px rgba(58,46,42,0.15)); transition: transform 0.6s ease;" class="lamp-svg">
+                <circle cx="100" cy="105" r="72" fill="url(#halo-amber-3)" opacity="0.38" />
+                <!-- Bell shade -->
+                <path d="M45 130 C48 95, 75 45, 100 45 C125 45, 152 95, 155 130 C135 138, 65 138, 45 130 Z" fill="#FDFBF7" stroke="#C29B7A" stroke-width="1.5" />
+                <ellipse cx="100" cy="168" rx="15" ry="4" fill="#D97532" opacity="0.85" />
+                <path d="M96 132 L94 220 L106 220 L104 132 Z" fill="#806248" />
+                <!-- Maple Base -->
+                <ellipse cx="100" cy="225" rx="44" ry="12" fill="#5E4734" />
+                <path d="M56 225 C56 238, 144 238, 144 225 L144 235 C144 248, 56 248, 56 235 Z" fill="#4B3929" />
+                <defs>
+                  <radialGradient id="halo-amber-3" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#D97532" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#FBF9F6" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+              </svg>
+              <div class="product-card__badge" style="position: absolute; top: 20px; left: 20px;">
+                <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 6px 14px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 04/100 · New Release</span>
+              </div>
+              <div class="product-card__status" style="position: absolute; top: 20px; right: 20px;">
+                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--amber); font-weight: 600; text-transform: uppercase;">● 100 Remaining</span>
+              </div>
+            </div>
+
+            <div class="product-card__content" style="padding-top: 28px;">
+              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Precision Bell Silhouette</span>
+              <h2 style="font-family: var(--font-heading); font-size: 32px; color: var(--espresso); margin: 6px 0 10px;">
+                <a href="product.html?id=luma-04" style="color: inherit; text-decoration: none;">Luma No.4</a>
+              </h2>
+              <p style="font-family: var(--font-body); font-size: 14px; color: #72625C; line-height: 1.6; margin-bottom: 20px;">
+                Precision-sculpted bell silhouette seated upon sustainably sourced Canadian Sugar Maple. Adjustable kelvin warmth calibration.
+              </p>
+              <div style="display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid rgba(194, 155, 122, 0.25); padding-top: 20px;">
+                <span style="font-family: var(--font-heading); font-size: 26px; color: var(--espresso);">€ 3,100</span>
+                <div style="display: flex; gap: 12px;">
+                  <a href="product.html?id=luma-04" class="btn-secondary btn--small" style="padding: 12px 20px;">Inspect 3D</a>
+                  <button class="btn-primary btn--small btn-acquire" 
+                          data-product-id="luma-04" 
+                          data-product-name="Luma No.4" 
+                          data-product-edition="Edition 04/100" 
+                          data-product-price="3100">
+                    Acquire Edition
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODUCT 6: Aethel No.5 (UPCOMING STUDIO CONCEPT) -->
+          <article class="product-card fade-up in-view" data-status="upcoming" style="background: var(--ivory); padding: 32px; border: 1px dashed rgba(194, 155, 122, 0.4); transition: all 0.5s ease;">
+            <div class="product-card__media" style="position: relative; aspect-ratio: 4/5; overflow: hidden; background: linear-gradient(145deg, #F3ECE6 0%, #DFCEC0 100%); display: flex; align-items: center; justify-content: center;">
+              <svg width="220" height="300" viewBox="0 0 200 280" fill="none" style="filter: drop-shadow(0 20px 30px rgba(58,46,42,0.14));" class="lamp-svg">
+                <circle cx="110" cy="100" r="76" fill="#D97532" opacity="0.32" />
+                <path d="M30 115 C60 50, 160 70, 180 120 C140 135, 60 145, 30 115 Z" fill="#FDFBF7" stroke="#C29B7A" stroke-width="1.5" />
+                <path d="M85 125 L92 220 L104 220 L110 125 Z" fill="#423328" />
+                <ellipse cx="98" cy="225" rx="46" ry="12" fill="#2E2219" />
+              </svg>
+              <div class="product-card__badge" style="position: absolute; top: 20px; left: 20px;">
+                <span class="scarcity-badge" style="background: var(--amber); color: var(--ivory); padding: 6px 14px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 05/100 · Studio Concept</span>
+              </div>
+              <div class="product-card__status" style="position: absolute; top: 20px; right: 20px;">
+                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--caramel); font-weight: 600; text-transform: uppercase;">Allocations Opening Soon</span>
+              </div>
+            </div>
+
+            <div class="product-card__content" style="padding-top: 28px;">
+              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Cantilever Wave Silhouette</span>
+              <h2 style="font-family: var(--font-heading); font-size: 32px; color: var(--espresso); margin: 6px 0 10px;">
+                <a href="product.html?id=aethel-05" style="color: inherit; text-decoration: none;">Aethel No.5</a>
+              </h2>
+              <p style="font-family: var(--font-body); font-size: 14px; color: #72625C; line-height: 1.6; margin-bottom: 20px;">
+                Upcoming atelier exploration challenging gravitational balance. Asymmetric wave hovering above torrefied ash.
+              </p>
+              <div style="display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid rgba(194, 155, 122, 0.25); padding-top: 20px;">
+                <span style="font-family: var(--font-heading); font-size: 26px; color: var(--espresso);">€ 3,450</span>
+                <div style="display: flex; gap: 12px;">
+                  <a href="product.html?id=aethel-05" class="btn-secondary btn--small" style="padding: 12px 20px;">Inspect 3D</a>
+                  <a href="#waitlist" class="btn-primary btn--small" style="padding: 12px 20px; text-decoration: none; display: inline-flex; align-items: center;">
+                    Request Private Access
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WAITLIST / PRIVATE ACCESS
+    ========================================================== -->
+    <section id="waitlist" class="section-waitlist" style="background: var(--espresso); color: var(--ivory); padding: 140px 0; text-align: center;">
+      <div class="container container--narrow" style="max-width: 680px; margin: auto;">
+        <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--caramel);">Private Allocation</span>
+        <h2 style="font-family: var(--font-heading); font-size: clamp(36px, 5vw, 56px); margin: 16px 0 24px; color: var(--ivory);">Request Private Access</h2>
+        <p style="font-family: var(--font-body); font-size: 15px; color: #B3A59E; line-height: 1.8; margin-bottom: 40px;">
+          Be privately notified 48 hours prior to public edition drops. Reserved exclusively for architectural collectors, galleries, and private patrons.
+        </p>
+        <form class="waitlist-form" data-waitlist style="display: flex; gap: 12px; max-width: 500px; margin: auto;">
+          <input type="email" class="waitlist-input" placeholder="Enter your private email" required 
+                 style="flex: 1; padding: 16px 20px; background: rgba(251, 249, 246, 0.08); border: 1px solid rgba(194, 155, 122, 0.4); color: var(--ivory); outline: none;" />
+          <button type="submit" class="btn-primary btn-waitlist" style="padding: 16px 32px; white-space: nowrap;">
+            Join the Waitlist
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer id="site-footer" class="footer" style="background: #2E2421; color: var(--ivory); padding: 80px 0 40px; border-top: 1px solid rgba(194, 155, 122, 0.2);">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px;">
+        <div>
+          <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; margin-bottom: 16px;">
+            <img src="assets/logo-mark.png" alt="mhasmic logo" style="height: 38px; width: auto; filter: drop-shadow(0 0 12px rgba(217, 117, 50, 0.4));" />
+            <span style="font-family: var(--font-heading); font-size: 24px; letter-spacing: 4px; color: var(--ivory); text-transform: uppercase;">mhasmic</span>
+          </a>
+          <p style="font-family: var(--font-body); font-size: 13px; color: var(--caramel); max-width: 300px; line-height: 1.7;">
+            Sculpted Light &amp; Form. Where Art Meets Light. Handcrafted in solid wood with tactile switch and dual touch controls.
+          </p>
+        </div>
+        <div>
+          <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); display: block; margin-bottom: 16px;">Collection</span>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 2.2; font-size: 13px;">
+            <li><a href="product.html" style="color: #DDD4CE; text-decoration: none;">Umbra No.1</a></li>
+            <li><a href="collection.html" style="color: #DDD4CE; text-decoration: none;">Vela No.3</a></li>
+            <li><a href="collection.html" style="color: #DDD4CE; text-decoration: none;">Luma No.4</a></li>
+            <li><a href="collection.html" style="color: #8A7A72; text-decoration: none;">Solum No.2 (Archived)</a></li>
+          </ul>
+        </div>
+        <div>
+          <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); display: block; margin-bottom: 16px;">Services</span>
+          <ul style="list-style: none; padding: 0; margin: 0; line-height: 2.2; font-size: 13px;">
+            <li><a href="#" data-portal style="color: #DDD4CE; text-decoration: none;">Client Portal</a></li>
+            <li><a href="#waitlist" style="color: #DDD4CE; text-decoration: none;">Private Acquisition</a></li>
+            <li><a href="index.html#craftsmanship" style="color: #DDD4CE; text-decoration: none;">Artisan Atelier</a></li>
+            <li><a href="index.html#philosophy" style="color: #DDD4CE; text-decoration: none;">Design Manifesto</a></li>
+          </ul>
+        </div>
+        <div>
+          <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); display: block; margin-bottom: 16px;">Atelier Inquiries</span>
+          <p style="font-family: var(--font-body); font-size: 13px; color: #DDD4CE; line-height: 1.8;">
+            concierge@mhasmic.com<br />
+            Zurich · Milan · Tokyo<br />
+            Private viewings by appointment
+          </p>
+        </div>
+      </div>
+      <div style="border-top: 1px solid rgba(194, 155, 122, 0.15); padding-top: 30px; display: flex; justify-content: space-between; font-size: 12px; color: #8A7A72;">
+        <span>© 2026 mhasmic atelier. All rights reserved. Artisan-made. Limited edition. Yours.</span>
+        <span>Precision-crafted in Switzerland</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CART DRAWER
+  ========================================================== -->
+  <div id="cart-overlay" class="cart-overlay" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer" role="complementary" aria-label="Cart" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your Selection</h2>
+      <button class="cart-drawer__close" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cart-drawer__body">
+      <div class="cart-drawer__empty" id="cart-empty">
+        <p>No pieces selected.</p>
+        <a href="collection.html" class="btn-secondary cart-drawer__browse">Explore Collection</a>
+      </div>
+      <ul class="cart-drawer__items" id="cart-items" role="list"></ul>
+    </div>
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__total">
+        <span>Total</span>
+        <span id="cart-total">—</span>
+      </div>
+      <button class="btn-primary cart-drawer__checkout" style="width: 100%;" disabled>
+        Secure Your Piece
+      </button>
+      <p class="cart-drawer__note">
+        All acquisitions are handled through white-glove private consultation.
+      </p>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       SCRIPTS
+  ========================================================== -->
+  <script src="js/catalog.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/portal.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/init.js"></script>
+
+  <!-- Page Filter Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterBtns = document.querySelectorAll('.filter-bar__btn');
+      const cards = document.querySelectorAll('.product-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.dataset.filter;
+          cards.forEach(card => {
+            if (filter === 'all') {
+              card.style.display = 'block';
+            } else {
+              card.style.display = card.dataset.status === filter ? 'block' : 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

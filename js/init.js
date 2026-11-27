@@ -1,0 +1,390 @@
+/**
+ * mhasmic — Master Integration & Initialization
+ * Ties Three.js 3D viewer, Cart Drawer, Client Portal, and luxury interactions together.
+ */
+(function(window) {
+  'use strict';
+
+  // Master Product Catalog Reference (Single Source of Truth)
+  const MHASMIC_CATALOG = (typeof window !== 'undefined' && window.MHASMIC_CATALOG) ? window.MHASMIC_CATALOG : {
+    'lumina-sahara': {
+      id: 'lumina-sahara',
+      name: 'Lumina Sahara',
+      edition: 'Edition 01/100 · Debut Masterpiece',
+      remaining: 12,
+      price: 2650,
+      currency: 'EUR',
+      description: 'Cellular wave canopy seated upon hand-turned American walnut.'
+    },
+    'umbra-01': {
+      id: 'umbra-01',
+      name: 'Umbra No.1',
+      edition: 'Edition 02/100',
+      remaining: 23,
+      price: 2400,
+      currency: 'EUR',
+      description: 'Parabolic tulip silhouette. Solid American walnut. Power switch & dual touch controls.'
+    },
+    'vela-03': {
+      id: 'vela-03',
+      name: 'Vela No.3',
+      edition: 'Edition 03/100',
+      remaining: 7,
+      price: 2850,
+      currency: 'EUR',
+      description: 'Umbrella silhouette. Solid white oak. Switch & touch brightness dimmer.'
+    },
+    'solum-02': {
+      id: 'solum-02',
+      name: 'Solum No.2',
+      edition: 'Edition 02/100',
+      remaining: 0,
+      price: 2200,
+      currency: 'EUR',
+      description: 'Flared dome. Smoked ebony base. Switch & dual touch control.'
+    },
+    'luma-04': {
+      id: 'luma-04',
+      name: 'Luma No.4',
+      edition: 'Edition 04/100',
+      remaining: 100,
+      price: 3100,
+      currency: 'EUR',
+      description: 'Bell shade. Canadian maple. Adjustable warmth.'
+    },
+    'meridian-arc': {
+      id: 'lumina-sahara',
+      name: 'Lumina Sahara',
+      edition: 'Edition 01/100',
+      remaining: 12,
+      price: 2650,
+      currency: 'EUR',
+      description: 'Sculpted cellular wave canopy with hand-turned solid walnut base.'
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    console.log('[mhasmic] Atelier initialized — Cinematic 3D Minimalism');
+
+    /* ─── 1. Wire Acquisition ("Acquire Edition") Buttons (Delegated) ─── */
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-acquire, [data-product-id], .featured-card__acquire, .hero__cta');
+      if (btn && !btn.closest('#cart-drawer') && !btn.closest('.cart-drawer')) {
+        e.preventDefault();
+        const prodId = btn.dataset.productId || 'lumina-sahara';
+        const catalogSource = (typeof window !== 'undefined' && window.MHASMIC_CATALOG) ? window.MHASMIC_CATALOG : MHASMIC_CATALOG;
+        const catalogItem = (catalogSource.getById ? catalogSource.getById(prodId) : catalogSource[prodId]) || {
+          id: prodId,
+          name: btn.dataset.productName || 'Lumina Sahara',
+          edition: btn.dataset.productEdition || 'Edition 01/100',
+          price: parseFloat(btn.dataset.productPrice) || 2650
+        };
+
+        if (window.mhasimicCart) {
+          window.mhasimicCart.addItem(catalogItem);
+          updateAllCartCounts();
+        }
+      }
+    });
+
+    /* ─── 2. Wire Cart Count Synchronization ─── */
+    function updateAllCartCounts() {
+      if (!window.mhasimicCart) return;
+      const count = window.mhasimicCart.items.reduce((sum, i) => sum + i.quantity, 0);
+      document.querySelectorAll('.nav__cart-count, .nav-cart-count, .cart-count').forEach(el => {
+        el.textContent = count;
+        el.setAttribute('data-count', count);
+        el.style.opacity = count > 0 ? '1' : '0.4';
+      });
+    }
+
+    // Also observe cart updates
+    const origAddItem = window.mhasimicCart ? window.mhasimicCart.addItem : null;
+    if (origAddItem && window.mhasimicCart) {
+      window.mhasimicCart.addItem = function(product) {
+        origAddItem.call(window.mhasimicCart, product);
+        updateAllCartCounts();
+      };
+    }
+
+    /* ─── 3. Wire Cart Drawer Open/Close/Checkout ─── */
+    const cartToggles = document.querySelectorAll('.nav__cart-toggle, [data-cart-toggle], .nav-cart');
+    cartToggles.forEach(toggle => {
+      toggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.mhasimicCart) {
+          window.mhasimicCart.toggle();
+        }
+      });
+    });
+
+    // Close buttons on cart drawer
+    const cartCloseBtns = document.querySelectorAll('.cart-drawer__close, .cart-close, #cart-overlay');
+    cartCloseBtns.forEach(closeBtn => {
+      closeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.mhasimicCart) {
+          window.mhasimicCart.close();
+        }
+      });
+    });
+
+    // Checkout / "Secure Your Piece"
+    document.addEventListener('click', (e) => {
+      const checkoutBtn = e.target.closest('.cart-checkout, .cart-drawer__checkout');
+      if (checkoutBtn) {
+        e.preventDefault();
+        if (!window.mhasimicCart || window.mhasimicCart.items.length === 0) return;
+
+        // Luxury Acquisition modal alert
+        const subtotal = window.mhasimicCart.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+        const pieces = window.mhasimicCart.items.map(i => `${i.name} (${i.edition})`).join(', ');
+
+        const confirmationMsg = `
+✦ MHASMIC ATELIER ACQUISITION REQUEST ✦
+
+Thank you for choosing to acquire:
+${pieces}
+
+Total Allocation: € ${subtotal.toLocaleString('en-US')}
+
+Our private concierge will contact you within 2 hours to confirm your numbered provenance certificate and custom crate logistics.
+        `;
+        alert(confirmationMsg);
+
+        // Reset cart and close drawer
+        window.mhasimicCart.items = [];
+        window.mhasimicCart.render();
+        updateAllCartCounts();
+        window.mhasimicCart.close();
+      }
+    });
+
+    /* ─── 4. Wire Mobile Menu Toggle ─── */
+    const menuToggle = document.querySelector('.nav__menu-toggle, .nav-hamburger');
+    const mobileNav = document.getElementById('mobile-nav') || document.querySelector('.mobile-nav');
+
+    if (menuToggle && mobileNav) {
+      mobileNav.setAttribute('inert', '');
+      mobileNav.setAttribute('aria-hidden', 'true');
+
+      const closeMenu = () => {
+        // Synchronously blur first, then restore to toggle — prevents aria-hidden warning
+        const focused = document.activeElement;
+        if (mobileNav.contains(focused)) {
+          focused.blur();
+        }
+        menuToggle.focus();
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.classList.remove('active');
+        mobileNav.classList.remove('is-open');
+        mobileNav.setAttribute('aria-hidden', 'true');
+        mobileNav.setAttribute('inert', '');
+        document.body.style.overflow = '';
+      };
+
+      const openMenu = () => {
+        menuToggle.setAttribute('aria-expanded', 'true');
+        menuToggle.classList.add('active');
+        mobileNav.removeAttribute('inert');
+        mobileNav.setAttribute('aria-hidden', 'false');
+        mobileNav.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      };
+
+      menuToggle.addEventListener('click', () => {
+        const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        if (isExpanded) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      // Close mobile menu on link click
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      // Dismiss on Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+          closeMenu();
+        }
+      });
+    }
+
+    /* ─── 5. Wire Interactive Lamp Controls & 3D Toolbar ─── */
+    const lampToggles = document.querySelectorAll('.lamp-toggle, #lamp-toggle-btn, #tool-lamp-toggle, [data-lamp-toggle]');
+    let lampGlobalState = window.mhasmicScene
+      ? window.mhasmicScene.isLampOn
+      : document.body.classList.contains('lamp-on');
+
+    lampToggles.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        lampGlobalState = window.mhasmicScene
+          ? !window.mhasmicScene.isLampOn
+          : !document.body.classList.contains('lamp-on');
+        if (window.mhasmicScene) {
+          window.mhasmicScene.toggleLampLight(lampGlobalState);
+        } else {
+          document.body.classList.toggle('lamp-on', lampGlobalState);
+          document.documentElement.classList.toggle('lamp-on', lampGlobalState);
+          document.querySelectorAll('#lamp-toggle-btn .lamp-toggle-text, #tool-lamp-toggle .lamp-toggle-text').forEach(el => {
+            el.textContent = lampGlobalState ? 'Lamp On' : 'Lamp Off';
+          });
+          lampToggles.forEach(t => {
+            t.classList.toggle('is-active', lampGlobalState);
+            t.setAttribute('aria-pressed', lampGlobalState);
+          });
+        }
+      });
+    });
+
+    // Exploded View Toolbar Button
+    const explodeToggleBtn = document.getElementById('tool-explode-toggle');
+    if (explodeToggleBtn) {
+      explodeToggleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.mhasmicScene) {
+          window.mhasmicScene.toggleExplode();
+        }
+      });
+    }
+
+    // Auto-Rotate Toolbar Button
+    const rotateToggleBtn = document.getElementById('tool-rotate-toggle');
+    if (rotateToggleBtn) {
+      rotateToggleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.mhasmicScene) {
+          window.mhasmicScene.toggleAutoRotate();
+        }
+      });
+    }
+
+    // Reset View Toolbar Button
+    const resetViewBtn = document.getElementById('tool-reset-view');
+    if (resetViewBtn) {
+      resetViewBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.mhasmicScene) {
+          window.mhasmicScene.resetView();
+        }
+      });
+    }
+
+    // Illumination Spectrum Color Swatches (Amber, Crimson, Rose, Azure, Gold, Emerald)
+    const lampColorDots = document.querySelectorAll('.lamp-color-dot, [data-lamp-color]');
+    lampColorDots.forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        const colorKey = dot.dataset.lampColor;
+        if (colorKey && window.mhasmicScene && window.mhasmicScene.setLampColor) {
+          window.mhasmicScene.setLampColor(colorKey);
+        }
+      });
+    });
+
+    // Kelvin / Spectrum Cycle Toggle Button
+    const kelvinBtn = document.getElementById('tool-kelvin-toggle');
+    if (kelvinBtn) {
+      kelvinBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.mhasmicScene && window.mhasmicScene.cycleNextColor) {
+          window.mhasmicScene.cycleNextColor();
+        }
+      });
+    }
+
+    // Stage Ambience / Background Color Switcher Dots
+    const ambienceDots = document.querySelectorAll('.ambience-dot');
+    ambienceDots.forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        const theme = dot.dataset.bg || 'gallery';
+        if (window.mhasmicScene && window.mhasmicScene.setBackdropColor) {
+          window.mhasmicScene.setBackdropColor(theme);
+        }
+      });
+    });
+
+    /* ─── 6. Wire Craftsmanship Exploded View on Scroll / Click ─── */
+    const craftsmanshipSection = document.getElementById('craftsmanship');
+    const explodedCanvasEl = document.getElementById('exploded-view') || document.querySelector('.craftsmanship__media');
+
+    if (craftsmanshipSection && window.mhasimicScene) {
+      const craftObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            window.mhasimicScene.explodeShade();
+          } else {
+            window.mhasimicScene.collapseShade();
+          }
+        });
+      }, { threshold: 0.4 });
+
+      craftObserver.observe(craftsmanshipSection);
+    }
+
+    const craftExplodeBtn = document.getElementById('craft-explode-btn');
+    if (craftExplodeBtn) {
+      craftExplodeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.mhasmicScene) {
+          window.mhasmicScene.toggleExplode();
+          const isExp = window.mhasmicScene.isExploded;
+          craftExplodeBtn.textContent = isExp ? 'Reassemble Lamp Shade' : 'Trigger Exploded View in 3D';
+          
+          const heroEl = document.getElementById('hero');
+          if (heroEl) {
+            heroEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+    }
+
+    /* ─── 7. Waitlist Forms Handling ─── */
+    document.querySelectorAll('.waitlist-form, [data-waitlist]').forEach(form => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = form.querySelector('input[type="email"]');
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        if (!input || !input.value) return;
+
+        submitBtn.disabled = true;
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Allocating...';
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Access Requested ✓';
+          input.value = '';
+
+          let note = form.parentElement.querySelector('.waitlist-confirmation');
+          if (!note) {
+            note = document.createElement('p');
+            note.className = 'waitlist-confirmation';
+            note.style.color = 'var(--amber, #D97532)';
+            note.style.fontSize = '13px';
+            note.style.letterSpacing = '1px';
+            note.style.marginTop = '16px';
+            note.style.fontFamily = 'var(--font-body)';
+            form.parentElement.appendChild(note);
+          }
+          note.textContent = 'Your invitation has been cataloged. You will be privately alerted.';
+
+          setTimeout(() => {
+            submitBtn.textContent = originalText;
+          }, 3500);
+        }, 600);
+      });
+    });
+
+    // Synchronize initial cart badges
+    updateAllCartCounts();
+  });
+
+})(window);

@@ -1,0 +1,156 @@
+/* =============================================================
+   mhasmic — animations.css
+   Keyframes, Transitions & Animation Utilities
+   ============================================================= */
+
+/* ─── Transition Presets (Custom Properties) ──────────────── */
+:root {
+  --transition-slow:   0.8s ease;      /* was 0.6s */
+  --transition-medium: 0.5s ease;      /* was 0.4s */
+  --transition-fast:   0.25s ease;     /* was 0.2s */
+  --ease-luxury: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ─── @keyframes fadeUp ───────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── @keyframes fadeIn ───────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ─── @keyframes shimmer (skeleton loading) ───────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: -600px 0;
+  }
+  100% {
+    background-position: 600px 0;
+  }
+}
+
+/* ─── @keyframes siteLoaderFade ───────────────────────────── */
+@keyframes siteLoaderFade {
+  0% {
+    opacity: 1;
+    pointer-events: all;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+}
+
+/* ─── @keyframes scrollBounce ─────────────────────────────── */
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(8px);
+  }
+}
+
+/* ─── @keyframes navFadeDown ──────────────────────────────── */
+@keyframes navFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Utility Classes ─────────────────────────────────────── */
+
+/* fade-up: starts paused; add .in-view to play */
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation-play-state: paused;
+}
+
+.fade-up.in-view {
+  animation-play-state: running;
+}
+
+/* stagger delays for grouped fade-up elements */
+.fade-up:nth-child(1) { animation-delay: 0s; }
+.fade-up:nth-child(2) { animation-delay: 0.12s; }
+.fade-up:nth-child(3) { animation-delay: 0.24s; }
+.fade-up:nth-child(4) { animation-delay: 0.36s; }
+.fade-up:nth-child(5) { animation-delay: 0.48s; }
+
+/* fade-in: immediate play */
+.fade-in {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+/* ─── Skeleton Loading Shimmer ────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #F0ECE7 0px,
+    #E8E2DB 40px,
+    #F0ECE7 80px
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.6s infinite linear;
+  border-radius: 2px;
+}
+
+/* ─── Site Loader ─────────────────────────────────────────── */
+.site-loader {
+  animation: siteLoaderFade 0.6s ease 1.5s forwards;
+}
+
+/* ─── Scroll Indicator Bounce ─────────────────────────────── */
+.scroll-indicator {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+/* ─── Hover Lift (micro-interaction) ─────────────────────── */
+.hover-lift {
+  transition: transform var(--transition-medium);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* ─── Link Underline Slide ────────────────────────────────── */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--amber, #D97532);
+  transition: width var(--transition-medium);
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
