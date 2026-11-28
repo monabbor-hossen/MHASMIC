@@ -83,35 +83,81 @@
       margin-top: 16px;
     }
     .stage-thumb {
-      aspect-ratio: 1;
-      background: #F5EFE8;
-      border: 1px solid rgba(194, 155, 122, 0.3);
-      border-radius: 2px;
+      position: relative;
+      background: linear-gradient(160deg, #FBF8F4 0%, #EFE7DE 100%);
+      border: 1px solid rgba(194, 155, 122, 0.32);
+      border-radius: 4px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       cursor: pointer;
-      padding: 8px;
-      transition: all 0.25s ease;
+      padding: 14px 10px;
+      min-height: 98px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .stage-thumb::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--amber);
+      transform: scaleX(0);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .stage-thumb:hover {
       border-color: var(--amber);
+      transform: translateY(-2px);
     }
-    .stage-thumb span {
-      font-size: 10px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
+    .stage-thumb__icon {
       color: var(--caramel);
+      transition: color 0.25s ease, transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    .stage-thumb:hover .stage-thumb__icon {
+      transform: scale(1.08);
+      color: var(--amber);
+    }
+    .stage-thumb__title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--espresso);
       text-align: center;
-      line-height: 1.4;
+      line-height: 1.25;
+    }
+    .stage-thumb__meta {
+      font-size: 9.5px;
+      letter-spacing: 0.4px;
+      color: #8C7B73;
+      text-align: center;
+      line-height: 1.2;
     }
     .stage-thumb.is-active {
-      background: #EFE8E1;
+      background: linear-gradient(160deg, #F7EFE6 0%, #EADAC9 100%);
       border-color: var(--amber);
+      box-shadow: 0 6px 20px rgba(217, 117, 50, 0.14);
     }
-    .stage-thumb.is-active span {
+    .stage-thumb.is-active::after {
+      transform: scaleX(1);
+    }
+    .stage-thumb.is-active .stage-thumb__icon {
+      color: var(--amber);
+    }
+    .stage-thumb.is-active .stage-thumb__title {
       color: var(--espresso);
-      font-weight: 600;
+    }
+    @keyframes panelPulseHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(217, 117, 50, 0.45); border-color: var(--amber); }
+      100% { box-shadow: 0 0 0 12px rgba(217, 117, 50, 0); }
+    }
+    .spectrum-panel.is-highlighted {
+      animation: panelPulseHighlight 0.9s ease-out;
     }
     .touch-illuminate-widget {
       display: flex;
@@ -179,6 +225,10 @@
     .touch-ring-indicator {
       width: 28px;
       height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      flex: 0 0 28px;
+      aspect-ratio: 1;
       border-radius: 50%;
       border: 2px solid var(--amber);
       display: flex;
@@ -190,6 +240,7 @@
     .touch-ring-dot {
       width: 8px;
       height: 8px;
+      flex-shrink: 0;
       border-radius: 50%;
       background: var(--amber);
       transition: background 0.3s ease;
@@ -224,6 +275,8 @@
       padding: 16px;
       background: rgba(194, 155, 122, 0.08);
       border-left: 2px solid var(--caramel);
+      min-width: 0;
+      box-sizing: border-box;
     }
     .material-item__label {
       display: block;
@@ -234,9 +287,11 @@
       margin-bottom: 4px;
     }
     .material-item__val {
+      display: block;
       font-size: 13px;
       font-weight: 500;
       color: var(--espresso);
+      overflow-wrap: break-word;
     }
     .trust-signals-row {
       display: grid;
@@ -349,8 +404,8 @@
 
               <!-- Controls overlay -->
               <div class="stage-overlay-bar">
-                <span class="stage-overlay-hint">
-                  Interactive 3D · Drag to rotate
+                <span class="stage-overlay-hint" id="stage-view-hint">
+                  360° Sculpture · Drag to rotate
                 </span>
                 <div style="display: flex; gap: 8px; pointer-events: auto;">
                   <button id="product-explode-btn" class="explode-view-btn" title="Lift shade to reveal interlocking geometry">
@@ -360,26 +415,51 @@
               </div>
             </div>
 
-            <!-- Thumbnail strip -->
-            <div class="stage-thumbs">
-              <button class="stage-thumb is-active" data-view="shade">
-                <span>Cellular 3D</span>
+            <!-- Interactive Camera Perspectives -->
+            <div class="stage-thumbs" role="group" aria-label="3D Inspection Angles">
+              <button type="button" class="stage-thumb is-active" data-view="shade" title="Reset to full 360° lamp studio view">
+                <svg class="stage-thumb__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 4c2.5 1.5 5.5 1.5 8 0l1.5 10c-3.5 1-7.5 1-11 0L8 4z"/>
+                  <line x1="12" y1="14" x2="12" y2="19"/>
+                  <ellipse cx="12" cy="20" rx="5" ry="1.5"/>
+                </svg>
+                <span class="stage-thumb__title">Cellular 3D</span>
+                <span class="stage-thumb__meta">360° Full View</span>
               </button>
-              <button class="stage-thumb" data-view="base">
-                <span>Walnut Base</span>
+              <button type="button" class="stage-thumb" data-view="base" title="Focus on hand-turned American walnut pedestal & switch">
+                <svg class="stage-thumb__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="4" x2="12" y2="14"/>
+                  <ellipse cx="12" cy="16.5" rx="7.5" ry="2.5"/>
+                  <path d="M4.5 16.5v2c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-2"/>
+                  <circle cx="15" cy="16.5" r="1"/>
+                </svg>
+                <span class="stage-thumb__title">Walnut Base</span>
+                <span class="stage-thumb__meta">Pedestal &amp; Switch</span>
               </button>
-              <button class="stage-thumb" data-view="sensor">
-                <span>Touch Sensor</span>
+              <button type="button" class="stage-thumb" data-view="sensor" title="Inspect dual touch controls for color & brightness">
+                <svg class="stage-thumb__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="2.5"/>
+                  <circle cx="12" cy="12" r="6"/>
+                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+                </svg>
+                <span class="stage-thumb__title">Touch Sensor</span>
+                <span class="stage-thumb__meta">Color &amp; Dimming</span>
               </button>
-              <button class="stage-thumb" data-view="matte">
-                <span>Matte Finish</span>
+              <button type="button" class="stage-thumb" data-view="matte" title="Close-up macro of cellular wave geometry">
+                <svg class="stage-thumb__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 8c3-3 6 3 9 0s6 3 9 0"/>
+                  <path d="M3 13c3-3 6 3 9 0s6 3 9 0"/>
+                  <path d="M3 18c3-3 6 3 9 0s6 3 9 0"/>
+                </svg>
+                <span class="stage-thumb__title">Matte Finish</span>
+                <span class="stage-thumb__meta">Wave Macro</span>
               </button>
             </div>
           </div>
 
           <!-- RIGHT COLUMN: Details -->
           <div class="product-details">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px;">
               <span class="scarcity-badge" id="product-edition-badge" style="background: var(--espresso); color: var(--ivory); padding: 6px 14px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;">
                 Edition 07/100
               </span>
@@ -393,16 +473,16 @@
               <div id="product-scarcity-bar" style="position: absolute; left: 0; top: 0; bottom: 0; width: 88%; background: var(--amber);"></div>
             </div>
 
-            <h1 id="product-title" class="product-details__title" style="font-family: var(--font-heading); font-size: clamp(36px, 4vw, 48px); color: var(--espresso); line-height: 1.1; margin: 0 0 12px;">
+            <h1 id="product-title" class="product-details__title" style="font-family: var(--font-heading); font-size: clamp(32px, 4vw, 48px); color: var(--espresso); line-height: 1.1; margin: 0 0 12px;">
               Lumina Sahara
             </h1>
             <p id="product-subtitle" style="font-family: var(--font-body); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); margin-bottom: 16px;">
               Cellular Wave Edition · Handcrafted
             </p>
 
-            <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 20px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 20px;">
               <span id="product-price-val" style="font-family: var(--font-heading); font-size: 32px; color: var(--espresso);">€ 2,650</span>
-              <span id="product-price-note" style="font-size: 13px; color: var(--caramel); letter-spacing: 1px;">Includes custom timber casing & certificate</span>
+              <span id="product-price-note" style="font-size: 13px; color: var(--caramel); letter-spacing: 1px;">Includes custom timber casing &amp; certificate</span>
             </div>
 
             <p id="product-description" style="font-family: var(--font-body); font-size: 14px; color: #72625C; line-height: 1.7; margin-bottom: 20px;">
@@ -414,11 +494,11 @@
               <div class="touch-ring-indicator">
                 <div class="touch-ring-dot"></div>
               </div>
-              <div>
+              <div style="flex: 1; min-width: 0;">
                 <strong style="display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--espresso);">
                   Power Switch · On / Off
                 </strong>
-                <span style="font-size: 11px; color: var(--caramel);">
+                <span style="display: block; font-size: 11px; color: var(--caramel); line-height: 1.5; margin-top: 2px;">
                   Click to toggle the physical base switch &amp; ambient studio theme
                 </span>
               </div>
@@ -604,7 +684,7 @@
           <a href="collection.html" style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); text-decoration: none;">View All Editions →</a>
         </div>
 
-        <div id="related-editions-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px;">
+        <div id="related-editions-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 32px;">
           <article class="product-card" style="padding: 28px; border: 1px solid rgba(194, 155, 122, 0.22);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
               <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 4px 10px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 03/100</span>
@@ -935,29 +1015,37 @@
 
       /* ─── 4. Interactive Thumbnail Perspectives ─── */
       const thumbs = document.querySelectorAll('.stage-thumb');
+      const viewHintEl = document.getElementById('stage-view-hint');
+      const spectrumPanelEl = document.querySelector('.spectrum-panel');
+      const viewHints = {
+        shade: '360° Sculpture · Drag to rotate',
+        base: 'Pedestal Detail · Walnut & Power Switch',
+        sensor: 'Touch Zone · Color & One-Touch Brightness',
+        matte: 'Macro Detail · Cellular Wave Matte Finish'
+      };
+
       thumbs.forEach(thumb => {
         thumb.addEventListener('click', () => {
           thumbs.forEach(t => t.classList.remove('is-active'));
           thumb.classList.add('is-active');
 
-          const view = thumb.dataset.view;
-          if (!window.mhasimicScene || !window.mhasimicScene.camera || !window.mhasimicScene.controls) return;
-          const cam = window.mhasimicScene.camera;
-          const ctrl = window.mhasimicScene.controls;
+          const view = thumb.dataset.view || 'shade';
+          if (viewHintEl && viewHints[view]) {
+            viewHintEl.textContent = viewHints[view];
+          }
 
-          if (view === 'shade') {
-            window.mhasmicResetView();
-          } else if (view === 'base') {
-            if (typeof gsap !== 'undefined') {
-              gsap.to(cam.position, { x: 0, y: -0.3, z: 2.1, duration: 0.9, ease: 'power2.out' });
-              gsap.to(ctrl.target, { x: 0, y: -0.4, z: 0, duration: 0.9 });
+          if (window.mhasimicScene && window.mhasimicScene.focusView) {
+            window.mhasimicScene.focusView(view);
+          }
+
+          if (view === 'sensor') {
+            if (window.mhasimicScene && !window.mhasimicScene.isLampOn) {
+              window.mhasimicScene.toggleLampLight(true);
             }
-          } else if (view === 'sensor') {
-            if (lampToggle) lampToggle.click();
-          } else if (view === 'matte') {
-            if (typeof gsap !== 'undefined') {
-              gsap.to(cam.position, { x: 0.4, y: 0.5, z: 1.6, duration: 0.9, ease: 'power2.out' });
-              gsap.to(ctrl.target, { x: 0, y: 0.3, z: 0, duration: 0.9 });
+            if (spectrumPanelEl) {
+              spectrumPanelEl.classList.remove('is-highlighted');
+              void spectrumPanelEl.offsetWidth;
+              spectrumPanelEl.classList.add('is-highlighted');
             }
           }
         });

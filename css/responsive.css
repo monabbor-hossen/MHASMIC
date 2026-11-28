@@ -416,17 +416,60 @@ img, video, canvas, svg {
   }
 
   /* Product Page Elements */
+  .section-product-detail {
+    padding: calc(var(--nav-height, 60px) + 20px) 0 64px !important;
+  }
+
+  .product-layout,
+  .product-visuals,
+  .product-details,
+  .spectrum-panel,
+  .materials-matrix,
+  .material-item,
+  .touch-illuminate-widget,
+  .trust-signals-row {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    white-space: normal !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.12em !important;
+  }
+
+  .stage-overlay-bar,
+  .stage-color-dots {
+    flex-wrap: wrap !important;
+  }
+
   .product-stage {
-    height: clamp(380px, 50vh, 460px) !important;
+    height: clamp(360px, 50vh, 450px) !important;
   }
 
   .materials-matrix {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
   }
 
   .material-item {
-    padding: 10px 12px !important;
+    padding: 12px 14px !important;
+  }
+
+  .material-item__val {
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+
+  #related-editions-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
   }
 
   /* Filter bar on collection page */
@@ -441,6 +484,10 @@ img, video, canvas, svg {
    6. SMALL PHONES  ·  max-width: 480px
    ───────────────────────────────────────────────────────────── */
 @media (max-width: 480px) {
+  .container {
+    padding-inline: 1rem !important;
+  }
+
   /* Compact Navigation Container */
   .nav__container {
     padding-inline: 0.85rem !important;
@@ -554,23 +601,53 @@ img, video, canvas, svg {
   }
 
   .stage-thumbs {
-    grid-template-columns: repeat(4, 1fr) !important;
-    gap: 6px !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
   }
 
   .stage-thumb {
-    padding: 6px 2px !important;
+    padding: 12px 10px !important;
+    min-height: 82px !important;
   }
 
-  .stage-thumb span {
-    font-size: 8.5px !important;
-    letter-spacing: 0.5px !important;
+  .stage-thumb__title {
+    font-size: 9.5px !important;
+  }
+
+  .stage-thumb__meta {
+    font-size: 9px !important;
   }
 
   .touch-illuminate-widget {
-    padding: 10px 14px !important;
+    padding: 12px 14px !important;
     gap: 12px !important;
     width: 100% !important;
+  }
+
+  .product-details .btn-primary,
+  .product-details .btn-secondary {
+    padding: 14px 16px !important;
+    font-size: 11px !important;
+    letter-spacing: 1.3px !important;
+  }
+
+  .stage-overlay-bar {
+    bottom: 12px !important;
+    left: 12px !important;
+    right: 12px !important;
+    gap: 8px !important;
+  }
+
+  .stage-overlay-hint {
+    font-size: 9.5px !important;
+    padding: 5px 10px !important;
+    letter-spacing: 1px !important;
+  }
+
+  .explode-view-btn {
+    padding: 7px 12px !important;
+    font-size: 10px !important;
+    letter-spacing: 1.2px !important;
   }
 
   .trust-signals-row {

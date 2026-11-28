@@ -1157,27 +1157,98 @@ class MhasmicScene {
   resetView() {
     if (!this.controls || !this.camera) return;
 
+    this.controls.autoRotate = true;
+    if (typeof gsap !== 'undefined' && gsap.killTweensOf) {
+      gsap.killTweensOf(this.camera.position);
+      gsap.killTweensOf(this.controls.target);
+    }
+
     if (typeof gsap !== 'undefined' && gsap.to) {
       gsap.to(this.camera.position, {
         x: this.defaultCamPos.x,
         y: this.defaultCamPos.y,
         z: this.defaultCamPos.z,
-        duration: 1.0,
-        ease: 'power2.inOut',
+        duration: 0.95,
+        ease: 'power3.inOut',
         onUpdate: () => {
-          this.camera.lookAt(this.defaultTarget);
+          this.camera.lookAt(this.controls.target);
         }
       });
       gsap.to(this.controls.target, {
         x: this.defaultTarget.x,
         y: this.defaultTarget.y,
         z: this.defaultTarget.z,
-        duration: 1.0,
-        ease: 'power2.inOut'
+        duration: 0.95,
+        ease: 'power3.inOut'
       });
     } else {
       this.camera.position.copy(this.defaultCamPos);
       this.controls.target.copy(this.defaultTarget);
+      this.controls.update();
+    }
+  }
+
+  /* ── Smooth Camera Presets for Product Inspection Views ── */
+  focusView(preset = 'shade') {
+    if (!this.controls || !this.camera) return;
+
+    if (preset === 'shade') {
+      this.resetView();
+      return;
+    }
+
+    const presets = {
+      base: {
+        pos: new THREE.Vector3(0.45, -0.18, 2.25),
+        target: new THREE.Vector3(0, -0.60, 0),
+        autoRotate: false
+      },
+      sensor: {
+        pos: new THREE.Vector3(-0.55, -0.15, 2.20),
+        target: new THREE.Vector3(0, -0.52, 0),
+        autoRotate: false
+      },
+      matte: {
+        pos: new THREE.Vector3(0.42, 0.40, 1.95),
+        target: new THREE.Vector3(0, 0.18, 0),
+        autoRotate: true
+      }
+    };
+
+    const cfg = presets[preset];
+    if (!cfg) {
+      this.resetView();
+      return;
+    }
+
+    this.controls.autoRotate = cfg.autoRotate;
+    if (typeof gsap !== 'undefined' && gsap.killTweensOf) {
+      gsap.killTweensOf(this.camera.position);
+      gsap.killTweensOf(this.controls.target);
+    }
+
+    if (typeof gsap !== 'undefined' && gsap.to) {
+      gsap.to(this.camera.position, {
+        x: cfg.pos.x,
+        y: cfg.pos.y,
+        z: cfg.pos.z,
+        duration: 0.95,
+        ease: 'power3.inOut',
+        onUpdate: () => {
+          this.camera.lookAt(this.controls.target);
+        }
+      });
+      gsap.to(this.controls.target, {
+        x: cfg.target.x,
+        y: cfg.target.y,
+        z: cfg.target.z,
+        duration: 0.95,
+        ease: 'power3.inOut'
+      });
+    } else {
+      this.camera.position.copy(cfg.pos);
+      this.controls.target.copy(cfg.target);
+      this.controls.update();
     }
   }
 
