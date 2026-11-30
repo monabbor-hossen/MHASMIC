@@ -141,7 +141,7 @@ class MhasimicCart {
       return [
         '<div class="cart-item" data-id="' + self._escHtml(item.id) + '" style="display: flex; gap: 16px; padding: 20px 0; border-bottom: 1px solid rgba(194, 155, 122, 0.25); align-items: center;">',
         '  <div class="cart-item__visual">' + imgHtml + '</div>',
-        '  <div class="cart-item__details" style="flex: 1;">',
+        '  <div class="cart-item__details" style="flex: 1; min-width: 0;">',
         '    <p class="cart-item__name" style="font-family: var(--font-heading); font-size: 17px; color: var(--espresso); margin: 0 0 4px;">' + self._escHtml(item.name) + '</p>',
         item.edition
           ? '    <span class="cart-item__badge" style="display: inline-block; font-size: 10px; letter-spacing: 1px; color: var(--amber); text-transform: uppercase; margin-bottom: 4px;">' + self._escHtml(item.edition) + '</span>'
@@ -243,6 +243,7 @@ class MhasimicCart {
         'position:fixed',
         'top:24px',
         'right:24px',
+        'max-width:calc(100vw - 32px)',
         'z-index:10001',
         'background:var(--espresso,#3A2E2A)',
         'color:var(--ivory,#FBF9F6)',

@@ -2,7 +2,7 @@
  * mhasmic — Client Portal Modal
  * Exclusive order tracking & edition provenance
  */
-(function(window) {
+(function (window) {
   'use strict';
 
   class ClientPortal {
@@ -149,7 +149,7 @@
           e.preventDefault();
           const orderId = document.getElementById('portal-order-id').value.trim();
           const submitBtn = form.querySelector('.portal-form__submit');
-          
+
           submitBtn.disabled = true;
           submitBtn.innerHTML = '<span>Consulting Atelier Registry...</span>';
 
@@ -240,6 +240,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 16px;
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.5s cubic-bezier(0.19, 1, 0.22, 1), visibility 0.5s;
@@ -259,14 +260,15 @@
       position: relative;
       background: var(--ivory, #FBF9F6);
       width: 100%;
-      max-width: 580px;
-      max-height: 90vh;
+      max-width: min(580px, 100%);
+      max-height: 90dvh;
       overflow-y: auto;
-      padding: 48px;
+      padding: clamp(24px, 5vw, 48px);
       border: 1px solid var(--caramel, #C29B7A);
       box-shadow: 0 30px 80px rgba(58, 46, 42, 0.25);
       transform: translateY(20px);
       transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+      box-sizing: border-box;
     }
     .portal-modal.is-open .portal-modal__container {
       transform: translateY(0);

@@ -337,17 +337,19 @@ canvas#hero-canvas:active {
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 0.16em;
   color: var(--espresso, #3A2E2A);
   background: var(--ivory, #FBF9F6);
   border: 1px solid var(--espresso, #3A2E2A);
-  padding: 16px;
+  padding: 15px 24px;
   cursor: pointer;
   text-align: center;
   text-decoration: none;
   transition: background var(--transition-medium, 0.4s ease),
               color var(--transition-medium, 0.4s ease),
-              border-color var(--transition-medium, 0.4s ease);
+              border-color var(--transition-medium, 0.4s ease),
+              transform var(--transition-fast, 0.25s ease),
+              box-shadow var(--transition-medium, 0.4s ease);
 }
 
 .btn-acquire:hover {

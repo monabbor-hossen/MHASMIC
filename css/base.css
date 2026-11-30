@@ -8,153 +8,210 @@
 ─────────────────────────────────────────────── */
 :root {
   /* ── Color Palette ── */
-  --ivory:    #FAF8F4;   /* 60% — warmer, creamier paper-white       */
-  --espresso: #2C2118;   /* 30% — deeper, richer dark brown — Hermès */
-  --amber:    #C8692A;   /* 10% — refined amber, slightly more muted  */
-  --caramel:  #B8956A;   /* borders, dividers, secondary — warmer     */
+  --ivory: #FAF8F4;
+  /* 60% — warmer, creamier paper-white       */
+  --espresso: #2C2118;
+  /* 30% — deeper, richer dark brown — Hermès */
+  --amber: #C8692A;
+  /* 10% — refined amber, slightly more muted  */
+  --caramel: #B8956A;
+  /* borders, dividers, secondary — warmer     */
 
   /* ── Extended Palette ── */
-  --gold:       #B8902A;   /* true antique gold for special accents  */
-  --parchment:  #EDE8DF;   /* mid-tone between ivory and caramel     */
-  --ink:        #1A1410;   /* near-black for strong contrast moments */
-  --warm-white: #FEFCF9;   /* pure bright surface for card highlights */
+  --gold: #B8902A;
+  /* true antique gold for special accents  */
+  --parchment: #EDE8DF;
+  /* mid-tone between ivory and caramel     */
+  --ink: #1A1410;
+  /* near-black for strong contrast moments */
+  --warm-white: #FEFCF9;
+  /* pure bright surface for card highlights */
 
   /* ── Color Semantic Aliases ── */
-  --color-bg:          var(--ivory);
-  --color-text:        var(--espresso);
-  --color-accent:      var(--amber);
-  --color-border:      var(--caramel);
-  --color-surface:     #F3EFE9;      /* deeper cream for card surfaces       */
-  --color-dark-bg:     var(--espresso);
-  --color-dark-text:   var(--ivory);
-  --color-muted:       #7A6A5F;      /* slightly warmer muted text            */
-  --color-amber-hover: #A8571F;      /* darker, more restrained hover         */
-  --color-overlay:     rgba(44, 33, 24, 0.55);
+  --color-bg: var(--ivory);
+  --color-text: var(--espresso);
+  --color-accent: var(--amber);
+  --color-border: var(--caramel);
+  --color-surface: #F3EFE9;
+  /* deeper cream for card surfaces       */
+  --color-dark-bg: var(--espresso);
+  --color-dark-text: var(--ivory);
+  --color-muted: #7A6A5F;
+  /* slightly warmer muted text            */
+  --color-amber-hover: #A8571F;
+  /* darker, more restrained hover         */
+  --color-overlay: rgba(44, 33, 24, 0.55);
 
   /* ── Typography ── */
-  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;  /* hero display text */
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  /* hero display text */
   --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body:    "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-mono:    "Courier New", Courier, monospace;  /* for edition numbers */
+  --font-body: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
+  /* for edition numbers */
 
   /* ── Type Scale ── */
-  --text-xs:   0.75rem;    /*  12px */
-  --text-sm:   0.875rem;   /*  14px */
-  --text-base: 1rem;       /*  16px */
-  --text-md:   1.125rem;   /*  18px */
-  --text-lg:   1.25rem;    /*  20px */
-  --text-xl:   1.5rem;     /*  24px */
-  --text-2xl:  2rem;       /*  32px */
-  --text-3xl:  2.625rem;   /*  42px */
-  --text-4xl:  3.25rem;    /*  52px */
-  --text-5xl:  4.375rem;   /*  70px */
-  --text-6xl:  5rem;       /*  80px */
-  --text-7xl:  6rem;       /*  96px — hero display   */
-  --text-8xl:  7.5rem;     /* 120px — cinematic display */
+  --text-xs: 0.75rem;
+  /*  12px */
+  --text-sm: 0.875rem;
+  /*  14px */
+  --text-base: 1rem;
+  /*  16px */
+  --text-md: 1.125rem;
+  /*  18px */
+  --text-lg: 1.25rem;
+  /*  20px */
+  --text-xl: 1.5rem;
+  /*  24px */
+  --text-2xl: 2rem;
+  /*  32px */
+  --text-3xl: 2.625rem;
+  /*  42px */
+  --text-4xl: 3.25rem;
+  /*  52px */
+  --text-5xl: 4.375rem;
+  /*  70px */
+  --text-6xl: 5rem;
+  /*  80px */
+  --text-7xl: 6rem;
+  /*  96px — hero display   */
+  --text-8xl: 7.5rem;
+  /* 120px — cinematic display */
 
   /* ── Heading Sizes (responsive via clamp) ── */
-  --h1-size: clamp(3.5rem, 7.5vw, 5.5rem);       /* slightly larger          */
-  --h2-size: clamp(2.5rem, 5vw, 3.75rem);         /* more generous            */
-  --h3-size: clamp(1.75rem, 2.75vw, 2.25rem);     /* refined                  */
+  --h1-size: clamp(3.5rem, 7.5vw, 5.5rem);
+  /* slightly larger          */
+  --h2-size: clamp(2.5rem, 5vw, 3.75rem);
+  /* more generous            */
+  --h3-size: clamp(1.75rem, 2.75vw, 2.25rem);
+  /* refined                  */
   --h4-size: 1.25rem;
   --h5-size: 1rem;
 
   /* ── Letter Spacing ── */
-  --tracking-tight:     -0.03em;
-  --tracking-normal:     0em;
-  --tracking-wide:       0.06em;
-  --tracking-widest:     0.18em;
-  --tracking-luxury:     0.25em;    /* ultra-spaced for brand moments    */
-  --tracking-editorial:  0.08em;   /* editorial spacing for section labels */
+  --tracking-tight: -0.03em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.06em;
+  --tracking-widest: 0.18em;
+  --tracking-luxury: 0.25em;
+  /* ultra-spaced for brand moments    */
+  --tracking-editorial: 0.08em;
+  /* editorial spacing for section labels */
 
   /* ── Line Height ── */
-  --leading-none:    1;
-  --leading-tight:   1.2;
-  --leading-snug:    1.4;
-  --leading-normal:  1.65;
+  --leading-none: 1;
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-normal: 1.65;
   --leading-relaxed: 1.75;
-  --leading-loose:   2;
+  --leading-loose: 2;
 
   /* ── Spacing Scale (8-point grid) ── */
-  --space-1:   0.25rem;   /*   4px */
-  --space-2:   0.5rem;    /*   8px */
-  --space-3:   0.75rem;   /*  12px */
-  --space-4:   1rem;      /*  16px */
-  --space-5:   1.25rem;   /*  20px */
-  --space-6:   1.5rem;    /*  24px */
-  --space-8:   2rem;      /*  32px */
-  --space-10:  2.5rem;    /*  40px */
-  --space-12:  3rem;      /*  48px */
-  --space-16:  4rem;      /*  64px */
-  --space-20:  5rem;      /*  80px */
-  --space-24:  6rem;      /*  96px */
-  --space-32:  8rem;      /* 128px */
-  --space-40: 10rem;      /* 160px */
-  --space-48: 12rem;      /* 192px */
-  --space-64: 16rem;      /* 256px */
+  --space-1: 0.25rem;
+  /*   4px */
+  --space-2: 0.5rem;
+  /*   8px */
+  --space-3: 0.75rem;
+  /*  12px */
+  --space-4: 1rem;
+  /*  16px */
+  --space-5: 1.25rem;
+  /*  20px */
+  --space-6: 1.5rem;
+  /*  24px */
+  --space-8: 2rem;
+  /*  32px */
+  --space-10: 2.5rem;
+  /*  40px */
+  --space-12: 3rem;
+  /*  48px */
+  --space-16: 4rem;
+  /*  64px */
+  --space-20: 5rem;
+  /*  80px */
+  --space-24: 6rem;
+  /*  96px */
+  --space-32: 8rem;
+  /* 128px */
+  --space-40: 10rem;
+  /* 160px */
+  --space-48: 12rem;
+  /* 192px */
+  --space-64: 16rem;
+  /* 256px */
 
   /* ── Section Padding ── */
-  --section-pad: clamp(6rem, 10vw, 10rem);   /* generous editorial breathing room */
+  --section-pad: clamp(6rem, 10vw, 10rem);
+  /* generous editorial breathing room */
 
   /* ── Border Radius — editorial sharpness ── */
-  --radius-sm:   1px;      /* almost none — editorial sharpness */
-  --radius-md:   2px;      /* barely there                      */
-  --radius-lg:   4px;      /* rare use                          */
-  --radius-xl:   8px;      /* modal / overlay only              */
+  --radius-sm: 1px;
+  /* almost none — editorial sharpness */
+  --radius-md: 2px;
+  /* barely there                      */
+  --radius-lg: 4px;
+  /* rare use                          */
+  --radius-xl: 8px;
+  /* modal / overlay only              */
   --radius-full: 9999px;
 
   /* ── Transitions — slow, ceremonial ── */
-  --ease-out-expo:    cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
-  --ease-out-sine:    cubic-bezier(0.61, 1, 0.88, 1);
-  --ease-circ:        cubic-bezier(0.45, 0, 0.55, 1);
-  --ease-luxury:      cubic-bezier(0.25, 0.46, 0.45, 0.94);  /* Hermès-like    */
-  --ease-reveal:      cubic-bezier(0.16, 1, 0.3, 1);          /* smooth reveal  */
+  --ease-out-sine: cubic-bezier(0.61, 1, 0.88, 1);
+  --ease-circ: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-luxury: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Hermès-like    */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  /* smooth reveal  */
 
   --duration-instant: 0.15s;
-  --duration-fast:    0.3s;    /* slightly slower — more deliberate  */
-  --duration-base:    0.6s;    /* more ceremonial                    */
-  --duration-slow:    1.0s;
-  --duration-xslow:   1.6s;
-  --duration-reveal:  2.0s;    /* for hero reveals                   */
+  --duration-fast: 0.3s;
+  /* slightly slower — more deliberate  */
+  --duration-base: 0.6s;
+  /* more ceremonial                    */
+  --duration-slow: 1.0s;
+  --duration-xslow: 1.6s;
+  --duration-reveal: 2.0s;
+  /* for hero reveals                   */
 
-  --transition-base:  var(--duration-base) var(--ease-out-expo);
-  --transition-slow:  var(--duration-slow) var(--ease-out-expo);
+  --transition-base: var(--duration-base) var(--ease-out-expo);
+  --transition-slow: var(--duration-slow) var(--ease-out-expo);
   --transition-color: var(--duration-fast) ease;
 
   /* ── Z-Index Scale ── */
-  --z-below:   -1;
-  --z-base:     0;
-  --z-raised:   10;
+  --z-below: -1;
+  --z-base: 0;
+  --z-raised: 10;
   --z-dropdown: 100;
-  --z-sticky:   200;
-  --z-nav:      500;
-  --z-overlay:  800;
-  --z-drawer:   900;
-  --z-modal:    1000;
-  --z-toast:    1100;
-  --z-loader:   9999;
-  --z-tooltip:  500;
+  --z-sticky: 200;
+  --z-nav: 500;
+  --z-overlay: 800;
+  --z-drawer: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+  --z-loader: 9999;
+  --z-tooltip: 500;
 
   /* ── Shadows — soft, warm, layered ── */
   --shadow-whisper: 0 2px 8px rgba(44, 33, 24, 0.04);
-  --shadow-soft:    0 4px 24px rgba(44, 33, 24, 0.07), 0 1px 4px rgba(44, 33, 24, 0.04);
-  --shadow-card:    0 8px 40px rgba(44, 33, 24, 0.09), 0 2px 8px rgba(44, 33, 24, 0.05);
-  --shadow-float:   0 20px 60px rgba(44, 33, 24, 0.14), 0 4px 16px rgba(44, 33, 24, 0.07);
-  --shadow-modal:   0 32px 80px rgba(44, 33, 24, 0.22), 0 8px 24px rgba(44, 33, 24, 0.10);
-  --shadow-amber:   0 8px 32px rgba(200, 105, 42, 0.25);
+  --shadow-soft: 0 4px 24px rgba(44, 33, 24, 0.07), 0 1px 4px rgba(44, 33, 24, 0.04);
+  --shadow-card: 0 8px 40px rgba(44, 33, 24, 0.09), 0 2px 8px rgba(44, 33, 24, 0.05);
+  --shadow-float: 0 20px 60px rgba(44, 33, 24, 0.14), 0 4px 16px rgba(44, 33, 24, 0.07);
+  --shadow-modal: 0 32px 80px rgba(44, 33, 24, 0.22), 0 8px 24px rgba(44, 33, 24, 0.10);
+  --shadow-amber: 0 8px 32px rgba(200, 105, 42, 0.25);
 
   /* ── Legacy shadow aliases (preserved for compatibility) ── */
-  --shadow-sm:  var(--shadow-whisper);
-  --shadow-md:  var(--shadow-soft);
-  --shadow-lg:  var(--shadow-float);
-  --shadow-xl:  var(--shadow-modal);
+  --shadow-sm: var(--shadow-whisper);
+  --shadow-md: var(--shadow-soft);
+  --shadow-lg: var(--shadow-float);
+  --shadow-xl: var(--shadow-modal);
 
   /* ── Component Sizes ── */
-  --nav-height:        64px;
+  --nav-height: 64px;
   --cart-drawer-width: 420px;
-  --container-max:     1280px;
-  --container-pad:     clamp(1.5rem, 5vw, 4rem);
+  --container-max: 1280px;
+  --container-pad: clamp(1.5rem, 5vw, 4rem);
 }
 
 
@@ -250,7 +307,12 @@ table {
    3. TYPOGRAPHY
 ─────────────────────────────────────────────── */
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   font-weight: 500;
   line-height: var(--leading-tight);
@@ -295,8 +357,13 @@ p {
   color: var(--color-text);
 }
 
-strong { font-weight: 600; }
-em     { font-style: italic; }
+strong {
+  font-weight: 600;
+}
+
+em {
+  font-style: italic;
+}
 
 /*  Section overlines / labels  */
 .section-overline {
@@ -375,14 +442,15 @@ small {
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  border-radius: var(--radius-sm);   /* 1px — almost sharp, editorial */
+  border-radius: var(--radius-sm);
+  /* 1px — almost sharp, editorial */
   transition:
     background-color var(--transition-base),
-    color            var(--transition-base),
-    border-color     var(--transition-base),
-    letter-spacing   var(--duration-base) var(--ease-luxury),
-    transform        var(--duration-slow) var(--ease-out-expo),
-    box-shadow       var(--transition-base);
+    color var(--transition-base),
+    border-color var(--transition-base),
+    letter-spacing var(--duration-base) var(--ease-luxury),
+    transform var(--duration-slow) var(--ease-out-expo),
+    box-shadow var(--transition-base);
   white-space: nowrap;
   user-select: none;
   cursor: pointer;
@@ -401,7 +469,6 @@ small {
 .btn-primary:hover {
   background-color: var(--color-amber-hover);
   border-color: var(--color-amber-hover);
-  letter-spacing: 0.22em;
   transform: translateY(-1px);
   box-shadow: var(--shadow-amber);
 }
@@ -428,7 +495,6 @@ small {
 .btn-secondary:hover {
   border-color: var(--espresso);
   color: var(--espresso);
-  letter-spacing: 0.18em;
   transform: translateY(-1px);
 }
 
@@ -472,9 +538,17 @@ small {
 }
 
 /*  Text alignment  */
-.text-center  { text-align: center; }
-.text-left    { text-align: left; }
-.text-right   { text-align: right; }
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
 
 /*  Visibility  */
 .sr-only {
@@ -489,7 +563,9 @@ small {
   border: 0;
 }
 
-.visually-hidden { @extend .sr-only; }
+.visually-hidden {
+  @extend .sr-only;
+}
 
 /*  Fade-in animation base states  */
 .fade-in-up,
@@ -497,7 +573,7 @@ small {
   opacity: 0;
   transform: translateY(24px);
   transition:
-    opacity  var(--duration-slow) var(--ease-out-expo),
+    opacity var(--duration-slow) var(--ease-out-expo),
     transform var(--duration-slow) var(--ease-out-expo);
 }
 
@@ -530,11 +606,25 @@ small {
 }
 
 /*  Stagger delays  */
-.fade-in-up:nth-child(1) { transition-delay: 0.05s; }
-.fade-in-up:nth-child(2) { transition-delay: 0.15s; }
-.fade-in-up:nth-child(3) { transition-delay: 0.25s; }
-.fade-in-up:nth-child(4) { transition-delay: 0.35s; }
-.fade-in-up:nth-child(5) { transition-delay: 0.45s; }
+.fade-in-up:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.fade-in-up:nth-child(2) {
+  transition-delay: 0.15s;
+}
+
+.fade-in-up:nth-child(3) {
+  transition-delay: 0.25s;
+}
+
+.fade-in-up:nth-child(4) {
+  transition-delay: 0.35s;
+}
+
+.fade-in-up:nth-child(5) {
+  transition-delay: 0.45s;
+}
 
 /*  Loading body state  */
 body.is-loading {
@@ -559,19 +649,22 @@ body.is-loading {
 .craft-block__image-placeholder {
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    135deg,
-    var(--color-surface) 0%,
-    rgba(184, 149, 106, 0.15) 50%,
-    var(--color-surface) 100%
-  );
+  background: linear-gradient(135deg,
+      var(--color-surface) 0%,
+      rgba(184, 149, 106, 0.15) 50%,
+      var(--color-surface) 100%);
   background-size: 200% 200%;
   animation: shimmer 2.4s ease-in-out infinite;
 }
 
 @keyframes shimmer {
-  0%   { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 /*  Scarcity badge  */

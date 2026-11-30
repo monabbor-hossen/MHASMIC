@@ -258,7 +258,7 @@
         <article class="featured-card fade-in-up" aria-labelledby="featured-product-name">
           <div class="featured-card__media">
             <div class="featured-card__image-wrap"
-              style="background: linear-gradient(135deg, #F5ECE3 0%, #E2D0BE 100%); display: flex; align-items: center; justify-content: center; min-height: 480px;">
+              style="background: linear-gradient(135deg, #F5ECE3 0%, #E2D0BE 100%); display: flex; align-items: center; justify-content: center;">
               <svg width="240" height="340" viewBox="0 0 200 280" fill="none"
                 style="filter: drop-shadow(0 25px 40px rgba(58,46,42,0.18));">
                 <circle cx="100" cy="110" r="75" fill="#D97532" opacity="0.35" style="filter: blur(8px);" />
@@ -368,7 +368,7 @@
           <!-- Product Card 1: Umbra No.1 -->
           <article class="product-card fade-in-up" role="listitem" aria-labelledby="product-1-name">
             <div class="product-card__media"
-              style="background: linear-gradient(145deg, #F5EDE4 0%, #E8D8C8 100%); display: flex; align-items: center; justify-content: center; min-height: 380px;">
+              style="background: linear-gradient(145deg, #F5EDE4 0%, #E8D8C8 100%); display: flex; align-items: center; justify-content: center;">
               <svg width="180" height="240" viewBox="0 0 200 280" fill="none"
                 style="filter: drop-shadow(0 15px 25px rgba(58,46,42,0.15));">
                 <circle cx="100" cy="110" r="65" fill="#D97532" opacity="0.4" />
@@ -399,7 +399,7 @@
           <!-- Product Card 2: Vela No.3 -->
           <article class="product-card fade-in-up" role="listitem" aria-labelledby="product-2-name">
             <div class="product-card__media"
-              style="background: linear-gradient(145deg, #F6EFEA 0%, #E3D1C2 100%); display: flex; align-items: center; justify-content: center; min-height: 380px;">
+              style="background: linear-gradient(145deg, #F6EFEA 0%, #E3D1C2 100%); display: flex; align-items: center; justify-content: center;">
               <svg width="180" height="240" viewBox="0 0 200 280" fill="none"
                 style="filter: drop-shadow(0 15px 25px rgba(58,46,42,0.15));">
                 <circle cx="100" cy="115" r="70" fill="#D97532" opacity="0.35" />
@@ -431,7 +431,7 @@
           <article class="product-card product-card--closed fade-in-up" role="listitem"
             aria-labelledby="product-3-name">
             <div class="product-card__media"
-              style="background: linear-gradient(145deg, #EFECE8 0%, #DCD6CF 100%); display: flex; align-items: center; justify-content: center; min-height: 380px; filter: grayscale(40%);">
+              style="background: linear-gradient(145deg, #EFECE8 0%, #DCD6CF 100%); display: flex; align-items: center; justify-content: center; filter: grayscale(40%);">
               <svg width="180" height="240" viewBox="0 0 200 280" fill="none"
                 style="filter: drop-shadow(0 15px 25px rgba(58,46,42,0.1));">
                 <path d="M35 125 C35 65, 165 65, 165 125 Z" fill="#F4F0EA" stroke="#A99B94" stroke-width="1.5" />
@@ -457,7 +457,7 @@
           <!-- Product Card 4: Luma No.4 -->
           <article class="product-card fade-in-up" role="listitem" aria-labelledby="product-4-name">
             <div class="product-card__media"
-              style="background: linear-gradient(145deg, #FBF4EA 0%, #EBDDC8 100%); display: flex; align-items: center; justify-content: center; min-height: 380px;">
+              style="background: linear-gradient(145deg, #FBF4EA 0%, #EBDDC8 100%); display: flex; align-items: center; justify-content: center;">
               <svg width="180" height="240" viewBox="0 0 200 280" fill="none"
                 style="filter: drop-shadow(0 15px 25px rgba(58,46,42,0.15));">
                 <circle cx="100" cy="105" r="72" fill="#D97532" opacity="0.38" />
@@ -500,77 +500,160 @@
           <h2 id="craft-heading">Tactile Precision.<br />Solid Wood.</h2>
         </header>
 
-        <!-- Alternating layout: text left, image right -->
-        <div class="craft-block craft-block--text-left fade-in-up" style="margin-bottom: 40px;">
+        <!-- Alternating layout: text left, architectural diagram right -->
+        <div class="craft-block craft-block--text-left fade-in-up">
           <div class="craft-block__text">
+            <span class="craft-block__eyebrow">01 · Timber Engineering</span>
             <h3 class="craft-block__heading">Solid American Walnut Pedestal</h3>
             <p class="craft-block__body">
               Every timber base is artisan-made and hand-turned from sustainably harvested American black walnut. Grain
               density is acoustically verified before shaping. Pure solid hardwood, seamless geometry, and a translucent
               matte finish that diffuses ambient glow with quiet architectural poise.
             </p>
-            <ul
-              style="list-style: none; padding: 0; margin: 16px 0 0; display: flex; gap: 20px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--caramel);">
-              <li>● Hand-Turned</li>
-              <li>● Natural Wax Sealing</li>
-              <li>● Concealed Joint</li>
+            <ul class="craft-specs-list" role="list">
+              <li class="craft-spec-row">
+                <span class="craft-spec-row__num">01</span>
+                <span class="craft-spec-row__title">Hand-Turned Walnut</span>
+                <span class="craft-spec-row__meta">Solid hardwood plinth &amp; stem</span>
+              </li>
+              <li class="craft-spec-row">
+                <span class="craft-spec-row__num">02</span>
+                <span class="craft-spec-row__title">Natural Wax Sealing</span>
+                <span class="craft-spec-row__meta">Hand-rubbed satin grain protection</span>
+              </li>
+              <li class="craft-spec-row">
+                <span class="craft-spec-row__num">03</span>
+                <span class="craft-spec-row__title">Concealed Friction Joint</span>
+                <span class="craft-spec-row__meta">Fastener-free canopy interlock</span>
+              </li>
             </ul>
           </div>
-          <div class="craft-block__media"
-            style="background: linear-gradient(135deg, #2E2421 0%, #1A1210 100%); display: flex; align-items: center; justify-content: center; min-height: 220px; border: 1px solid rgba(194, 155, 122, 0.25);">
-            <svg width="140" height="180" viewBox="0 0 140 180" fill="none">
-              <rect x="62" y="10" width="16" height="120" rx="3" fill="#6A4E38" />
-              <ellipse cx="70" cy="130" rx="48" ry="16" fill="#4A3728" />
-              <ellipse cx="70" cy="138" rx="44" ry="14" fill="#32241A" />
-              <circle cx="70" cy="65" r="7" fill="#D97532" opacity="0.9" />
-              <line x1="70" y1="75" x2="70" y2="130" stroke="#D97532" stroke-dasharray="2 2" stroke-width="1.5" />
+          <div class="craft-block__media craft-media-card">
+            <div class="craft-media-card__glow" aria-hidden="true"></div>
+            <svg viewBox="0 0 380 220" fill="none" class="craft-media-card__svg" aria-label="Architectural cutaway of hand-turned solid American walnut pedestal">
+              <defs>
+                <radialGradient id="walnutGlow" cx="50%" cy="46%" r="50%">
+                  <stop offset="0%" stop-color="#D97532" stop-opacity="0.34" />
+                  <stop offset="65%" stop-color="#D97532" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#D97532" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="spindleGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#5B402D" />
+                  <stop offset="48%" stop-color="#8A6447" />
+                  <stop offset="100%" stop-color="#4A3323" />
+                </linearGradient>
+                <linearGradient id="baseRimGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#3B291E" />
+                  <stop offset="50%" stop-color="#6E4E38" />
+                  <stop offset="100%" stop-color="#2E1F16" />
+                </linearGradient>
+              </defs>
+              <circle cx="190" cy="108" r="95" fill="url(#walnutGlow)" />
+              <line x1="190" y1="18" x2="190" y2="194" stroke="#C29B7A" stroke-opacity="0.22" stroke-dasharray="3 4" />
+              <ellipse cx="190" cy="176" rx="112" ry="20" stroke="#C29B7A" stroke-opacity="0.2" stroke-dasharray="4 4" />
+              <rect x="174" y="34" width="32" height="10" rx="2" fill="#C29B7A" fill-opacity="0.3" stroke="#C29B7A" stroke-width="1" />
+              <path d="M180 44 L200 44 L204 152 L176 152 Z" fill="url(#spindleGrad)" stroke="#C29B7A" stroke-opacity="0.45" stroke-width="0.8" />
+              <path d="M114 162 L114 174 C114 185 266 185 266 174 L266 162 Z" fill="url(#baseRimGrad)" stroke="#C29B7A" stroke-opacity="0.4" stroke-width="0.9" />
+              <ellipse cx="190" cy="162" rx="76" ry="15" fill="#5A402E" stroke="#C29B7A" stroke-opacity="0.55" stroke-width="1" />
+              <ellipse cx="190" cy="160" rx="46" ry="8" stroke="#C29B7A" stroke-opacity="0.25" stroke-dasharray="2 3" />
+              <line x1="190" y1="48" x2="190" y2="156" stroke="#FF8A3D" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.8" />
+              <circle cx="190" cy="96" r="5" fill="#FF8A3D" />
+              <circle cx="190" cy="96" r="10" stroke="#FF8A3D" stroke-opacity="0.45" stroke-width="1" />
+              <rect x="228" y="154" width="12" height="6" rx="3" fill="#FAF8F4" stroke="#D97532" stroke-width="1" />
+              <polyline points="206,39 248,39 262,39" stroke="#C29B7A" stroke-opacity="0.6" stroke-width="1" />
+              <circle cx="206" cy="39" r="2" fill="#D97532" />
+              <text x="268" y="42" fill="#DDD4CE" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="1.2">FRICTION JOINT</text>
+              <polyline points="178,96 132,96 112,96" stroke="#C29B7A" stroke-opacity="0.6" stroke-width="1" />
+              <circle cx="178" cy="96" r="2" fill="#D97532" />
+              <text x="20" y="99" fill="#DDD4CE" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="1.2">WALNUT SPINDLE</text>
+              <polyline points="240,157 268,140 282,140" stroke="#C29B7A" stroke-opacity="0.6" stroke-width="1" />
+              <text x="286" y="143" fill="#DDD4CE" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="1.2">POWER SWITCH</text>
             </svg>
+            <div class="craft-media-card__caption">
+              <span>American Black Walnut</span>
+              <span>Acoustically Verified Grain</span>
+            </div>
           </div>
         </div>
 
-        <!-- Alternating layout: image left, text right -->
-        <div class="craft-block craft-block--text-right fade-in-up" style="margin-bottom: 40px;">
-          <div class="craft-block__media"
-            style="background: linear-gradient(135deg, #322521 0%, #201714 100%); display: flex; align-items: center; justify-content: center; min-height: 220px; border: 1px solid rgba(194, 155, 122, 0.25);">
-            <svg width="180" height="150" viewBox="0 0 180 150" fill="none">
-              <path d="M30 90 C35 30, 70 10, 90 10 C110 10, 145 30, 150 90 Z" fill="#FDFBF7" stroke="#C29B7A"
-                stroke-width="1.5" opacity="0.9" />
-              <circle cx="90" cy="70" r="14" fill="#D97532" opacity="0.8" style="filter: blur(4px);" />
-              <circle cx="90" cy="70" r="4" fill="#FFF" />
-            </svg>
+        <!-- Alternating layout: interactive control console left, text right -->
+        <div class="craft-block craft-block--text-right fade-in-up">
+          <div class="craft-block__media craft-media-card craft-console-card" id="craft-hardware-console">
+            <div class="craft-console-stage">
+              <div class="craft-console-halo" aria-hidden="true"></div>
+              <canvas id="craft-lamp-canvas" data-zoom="3.35" aria-label="Interactive 3D view of Lumina Sahara lamp and tactile controls"></canvas>
+              <span class="craft-console-badge">Live 3D · Drag to Rotate</span>
+            </div>
+
+            <!-- Interactive 3-Node Hardware Dock -->
+            <div class="craft-console-dock" role="group" aria-label="Interactive hardware control simulator">
+              <button type="button" class="craft-console-node is-active" id="craft-switch-btn" aria-pressed="true" title="Toggle lamp power switch">
+                <span class="craft-node__indicator craft-node__switch"><span class="craft-node__switch-thumb"></span></span>
+                <span class="craft-node__label">Power Switch</span>
+                <span class="craft-node__value" id="craft-switch-val">On · Active</span>
+              </button>
+
+              <button type="button" class="craft-console-node" id="craft-color-btn" title="Tap to cycle spectrum color">
+                <span class="craft-node__indicator craft-node__ring craft-node__ring--color"><span class="craft-node__core"></span></span>
+                <span class="craft-node__label">Color Touch</span>
+                <span class="craft-node__value current-color-name" id="craft-color-val">Sunset Amber</span>
+              </button>
+
+              <button type="button" class="craft-console-node" id="craft-brightness-btn" title="Tap to step brightness level">
+                <span class="craft-node__indicator craft-node__bars" aria-hidden="true">
+                  <span class="is-lit"></span><span class="is-lit"></span><span class="is-lit"></span><span class="is-lit"></span>
+                </span>
+                <span class="craft-node__label">1-Touch Dim</span>
+                <span class="craft-node__value brightness-level-label" id="craft-brightness-val">100%</span>
+              </button>
+            </div>
+
+            <div class="craft-media-card__caption">
+              <span>Interactive Hardware Sync</span>
+              <span>Tap Any Node To Test</span>
+            </div>
           </div>
+
           <div class="craft-block__text">
+            <span class="craft-block__eyebrow">02 · Tactile Electronics</span>
             <h3 class="craft-block__heading">Power Switch &amp; Dual Touch Architecture</h3>
             <p class="craft-block__body">
               Engineered for intuitive tactile ritual: a dedicated physical switch on the walnut pedestal handles crisp
               on/off power, one touch sensor shifts seamlessly across light tones, and a second one-touch control adjusts
               brightness levels.
             </p>
-            <ul
-              style="list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 20px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--caramel);">
-              <li>● Tactile Power Switch</li>
-              <li>● Touch Color Control</li>
-              <li>● One-Touch Brightness</li>
+            <ul class="craft-specs-list" role="list">
+              <li class="craft-spec-row">
+                <span class="craft-spec-row__num">01</span>
+                <span class="craft-spec-row__title">Tactile Power Switch</span>
+                <span class="craft-spec-row__meta">Crisp base On / Off toggle</span>
+              </li>
+              <li class="craft-spec-row">
+                <span class="craft-spec-row__num">02</span>
+                <span class="craft-spec-row__title">Touch Color Control</span>
+                <span class="craft-spec-row__meta">6-tone ambient spectrum</span>
+              </li>
+              <li class="craft-spec-row">
+                <span class="craft-spec-row__num">03</span>
+                <span class="craft-spec-row__title">One-Touch Brightness</span>
+                <span class="craft-spec-row__meta">25% · 50% · 75% · 100% dimming</span>
+              </li>
             </ul>
           </div>
         </div>
 
         <!-- Exploded View Interactive Section -->
-        <div class="craft-exploded fade-in-up"
-          style="text-align: center; background: rgba(194, 155, 122, 0.08); padding: 40px 24px; border: 1px solid rgba(194, 155, 122, 0.25);">
-          <span
-            style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--caramel); display: block; margin-bottom: 8px;">Architectural
-            Breakdown</span>
-          <h3 style="font-family: var(--font-heading); font-size: 28px; color: var(--espresso); margin-bottom: 12px;">
-            Exploded Atelier Anatomy</h3>
-          <p style="font-size: 14px; color: #72625C; max-width: 520px; margin: 0 auto 20px; line-height: 1.6;">
+        <div class="craft-exploded fade-in-up">
+          <span class="craft-exploded__eyebrow">Architectural Breakdown</span>
+          <h3 class="craft-exploded__heading">Exploded Atelier Anatomy</h3>
+          <p class="craft-exploded__body">
             Inspect how the cellular wave shade lifts effortlessly off the turned wooden spindle without fasteners.
           </p>
-          <div style="display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap;">
-            <button class="btn-primary btn--small" id="craft-explode-btn" style="padding: 12px 24px;">
+          <div class="craft-exploded__actions">
+            <button class="btn-primary btn--small" id="craft-explode-btn">
               <span>Trigger Exploded View in 3D</span>
             </button>
-            <a href="product.html" class="btn-secondary btn--small" style="padding: 12px 24px; text-decoration: none;">
+            <a href="product.html" class="btn-secondary btn--small">
               Full Technical Blueprint
             </a>
           </div>

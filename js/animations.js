@@ -207,29 +207,8 @@
      Button follows cursor within 80px radius, max 8px displacement
   ───────────────────────────────────────── */
   function initMagneticButtons() {
-    document.querySelectorAll('.btn-primary').forEach(function (btn) {
-      btn.addEventListener('mousemove', function (e) {
-        const rect = btn.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        const dx = e.clientX - centerX;
-        const dy = e.clientY - centerY;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        if (distance < 80) {
-          const strength = (1 - distance / 80) * 8;
-          const moveX = (dx / distance) * strength;
-          const moveY = (dy / distance) * strength;
-          btn.style.transform = 'translate(' + moveX + 'px, ' + moveY + 'px)';
-          btn.style.transition = 'transform 0.3s ease';
-        }
-      });
-
-      btn.addEventListener('mouseleave', function () {
-        btn.style.transform = 'translate(0, 0)';
-        btn.style.transition = 'transform 0.5s ease';
-      });
-    });
+    // Magnetic horizontal translation disabled so multi-button rows remain crisply aligned on hover.
+    return;
   }
 
   /* ─────────────────────────────────────────

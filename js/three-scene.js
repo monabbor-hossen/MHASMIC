@@ -16,8 +16,10 @@
 'use strict';
 
 class MhasmicScene {
-  constructor(canvasId = 'hero-canvas') {
+  constructor(canvasId = 'hero-canvas', options = {}) {
     this.canvasId = canvasId;
+    this.isSecondary = Boolean(options.secondary);
+    this.isVisible = true;
     this.canvas = null;
     this.renderer = null;
     this.scene = null;
@@ -161,7 +163,7 @@ class MhasmicScene {
 
     // Zoom limits
     this.minZoomDistance = 3.2;
-    this.maxZoomDistance = 4.6;
+    this.maxZoomDistance = 3.8;
 
     // Cursor Parallax (Squared-Media inspired)
     this.mouse = { x: 0, y: 0 };
@@ -185,16 +187,25 @@ class MhasmicScene {
     this._setupScrollListener();
     this._setupParallaxListener();
     this._setupResizeHandler();
-    this.setBackdropColor(this.isLampOn ? this.currentColorKey : 'gallery');
-    document.body.classList.toggle('lamp-on', this.isLampOn);
-    document.documentElement.classList.toggle('lamp-on', this.isLampOn);
-    document.querySelectorAll('#lamp-toggle-btn .lamp-toggle-text, #tool-lamp-toggle .lamp-toggle-text').forEach(el => {
-      el.textContent = this.isLampOn ? 'Lamp On' : 'Lamp Off';
-    });
-    document.querySelectorAll('.touch-illuminate-widget, .lamp-toggle, #tool-lamp-toggle').forEach(btn => {
-      btn.classList.toggle('is-active', this.isLampOn);
-      btn.setAttribute('aria-pressed', this.isLampOn);
-    });
+    if (!this.isSecondary) {
+      this.setBackdropColor(this.isLampOn ? this.currentColorKey : 'gallery');
+      document.body.classList.toggle('lamp-on', this.isLampOn);
+      document.documentElement.classList.toggle('lamp-on', this.isLampOn);
+      document.querySelectorAll('#lamp-toggle-btn .lamp-toggle-text, #tool-lamp-toggle .lamp-toggle-text').forEach(el => {
+        el.textContent = this.isLampOn ? 'Lamp On' : 'Lamp Off';
+      });
+      document.querySelectorAll('.touch-illuminate-widget, .lamp-toggle, #tool-lamp-toggle').forEach(btn => {
+        btn.classList.toggle('is-active', this.isLampOn);
+        btn.setAttribute('aria-pressed', this.isLampOn);
+      });
+    } else if ('IntersectionObserver' in window) {
+      const visObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          this.isVisible = entry.isIntersecting;
+        });
+      }, { threshold: 0.05 });
+      visObserver.observe(this.canvas);
+    }
     this.animate();
 
     console.log('[mhasmic] 3D Engine online for canvas#' + this.canvasId);
@@ -875,29 +886,31 @@ class MhasmicScene {
       }
     }
 
-    // Toggle document theme class for cinematic dark transition
-    document.body.classList.toggle('lamp-on', this.isLampOn);
-    document.documentElement.classList.toggle('lamp-on', this.isLampOn);
+    if (!this.isSecondary) {
+      // Toggle document theme class for cinematic dark transition
+      document.body.classList.toggle('lamp-on', this.isLampOn);
+      document.documentElement.classList.toggle('lamp-on', this.isLampOn);
 
-    // Update UI indicators
-    document.querySelectorAll('#lamp-toggle-btn .lamp-toggle-text').forEach(el => {
-      el.textContent = this.isLampOn ? 'Lamp On' : 'Lamp Off';
-    });
-    document.querySelectorAll('[data-lamp-status]').forEach(el => {
-      el.textContent = this.isLampOn ? `Lamp On (${activeColor.name})` : 'Lamp Off (Gallery Light)';
-    });
-    document.querySelectorAll('#tool-lamp-toggle .lamp-toggle-text').forEach(el => {
-      el.textContent = this.isLampOn ? 'Lamp On' : 'Lamp Off';
-    });
+      // Update UI indicators
+      document.querySelectorAll('#lamp-toggle-btn .lamp-toggle-text').forEach(el => {
+        el.textContent = this.isLampOn ? 'Lamp On' : 'Lamp Off';
+      });
+      document.querySelectorAll('[data-lamp-status]').forEach(el => {
+        el.textContent = this.isLampOn ? `Lamp On (${activeColor.name})` : 'Lamp Off (Gallery Light)';
+      });
+      document.querySelectorAll('#tool-lamp-toggle .lamp-toggle-text').forEach(el => {
+        el.textContent = this.isLampOn ? 'Lamp On' : 'Lamp Off';
+      });
 
-    document.querySelectorAll('.touch-illuminate-widget, .lamp-toggle, #tool-lamp-toggle').forEach(btn => {
-      btn.classList.toggle('is-active', this.isLampOn);
-      btn.setAttribute('aria-pressed', this.isLampOn);
-    });
+      document.querySelectorAll('.touch-illuminate-widget, .lamp-toggle, #tool-lamp-toggle').forEach(btn => {
+        btn.classList.toggle('is-active', this.isLampOn);
+        btn.setAttribute('aria-pressed', this.isLampOn);
+      });
 
-    this.setBackdropColor(this.isLampOn ? this.currentColorKey : 'gallery');
+      this.setBackdropColor(this.isLampOn ? this.currentColorKey : 'gallery');
 
-    window.dispatchEvent(new CustomEvent('mhasmic:lampToggled', { detail: { isOn: this.isLampOn, color: this.currentColorKey } }));
+      window.dispatchEvent(new CustomEvent('mhasmic:lampToggled', { detail: { isOn: this.isLampOn, color: this.currentColorKey } }));
+    }
   }
 
   /* ─────────────────────────────────────────────
@@ -990,29 +1003,31 @@ class MhasmicScene {
       }
     }
 
-    // 5. Backdrop Wall Niche Dynamic Lighting
-    this.setBackdropColor(colorKey);
+    if (!this.isSecondary) {
+      // 5. Backdrop Wall Niche Dynamic Lighting
+      this.setBackdropColor(colorKey);
 
-    // 6. Update UI Button States & Labels
-    document.querySelectorAll('.lamp-color-dot, [data-lamp-color]').forEach(dot => {
-      dot.classList.toggle('is-active', dot.dataset.lampColor === colorKey);
-    });
+      // 6. Update UI Button States & Labels
+      document.querySelectorAll('.lamp-color-dot, [data-lamp-color]').forEach(dot => {
+        dot.classList.toggle('is-active', dot.dataset.lampColor === colorKey);
+      });
 
-    document.querySelectorAll('#kelvin-label, #current-color-label, .current-color-name').forEach(label => {
-      label.textContent = c.name;
-    });
+      document.querySelectorAll('#kelvin-label, #current-color-label, .current-color-name').forEach(label => {
+        label.textContent = c.name;
+      });
 
-    document.querySelectorAll('#lamp-toggle-btn .lamp-toggle-text').forEach(el => {
-      el.textContent = 'Lamp On';
-    });
-    document.querySelectorAll('[data-lamp-status]').forEach(el => {
-      el.textContent = `Lamp On (${c.name})`;
-    });
-    document.querySelectorAll('#tool-lamp-toggle .lamp-toggle-text').forEach(el => {
-      el.textContent = 'Lamp On';
-    });
+      document.querySelectorAll('#lamp-toggle-btn .lamp-toggle-text').forEach(el => {
+        el.textContent = 'Lamp On';
+      });
+      document.querySelectorAll('[data-lamp-status]').forEach(el => {
+        el.textContent = `Lamp On (${c.name})`;
+      });
+      document.querySelectorAll('#tool-lamp-toggle .lamp-toggle-text').forEach(el => {
+        el.textContent = 'Lamp On';
+      });
 
-    window.dispatchEvent(new CustomEvent('mhasmic:colorChanged', { detail: { color: colorKey, config: c } }));
+      window.dispatchEvent(new CustomEvent('mhasmic:colorChanged', { detail: { color: colorKey, config: c } }));
+    }
   }
 
   /* ── Cycle to Next Illumination Color in the Spectrum ── */
@@ -1057,16 +1072,18 @@ class MhasmicScene {
       }
     }
 
-    // Update brightness UI controls
-    const pct = Math.round(this.brightness * 100);
-    document.querySelectorAll('.brightness-level-label').forEach(el => {
-      el.textContent = `${pct}%`;
-    });
-    document.querySelectorAll('.brightness-step-btn').forEach(btn => {
-      const val = parseFloat(btn.dataset.brightness);
-      btn.classList.toggle('is-active', Math.abs(val - this.brightness) < 0.05);
-    });
-    window.dispatchEvent(new CustomEvent('mhasmic:brightnessChanged', { detail: { brightness: this.brightness } }));
+    if (!this.isSecondary) {
+      // Update brightness UI controls
+      const pct = Math.round(this.brightness * 100);
+      document.querySelectorAll('.brightness-level-label').forEach(el => {
+        el.textContent = `${pct}%`;
+      });
+      document.querySelectorAll('.brightness-step-btn').forEach(btn => {
+        const val = parseFloat(btn.dataset.brightness);
+        btn.classList.toggle('is-active', Math.abs(val - this.brightness) < 0.05);
+      });
+      window.dispatchEvent(new CustomEvent('mhasmic:brightnessChanged', { detail: { brightness: this.brightness } }));
+    }
   }
 
   cycleBrightness() {
@@ -1091,6 +1108,7 @@ class MhasmicScene {
      Changes the dynamic background color / halo behind the 3D lamp
      ───────────────────────────────────────────── */
   setBackdropColor(theme = 'gallery') {
+    if (this.isSecondary) return;
     const backdropEl = document.getElementById('hero-stage-backdrop');
     const productStageEl = document.getElementById('product-3d-stage');
     if (!backdropEl && !productStageEl) return;
@@ -1262,6 +1280,7 @@ class MhasmicScene {
 
   /* ── Scroll Choreography ── */
   _setupScrollListener() {
+    if (this.isSecondary) return;
     window.addEventListener('scroll', () => {
       const scrollY = window.scrollY;
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -1284,9 +1303,13 @@ class MhasmicScene {
 
     const customZoom = (this.canvas && this.canvas.dataset.zoom) ? parseFloat(this.canvas.dataset.zoom) : NaN;
     const baseZ = (!isNaN(customZoom) && customZoom > 0) ? customZoom : 3.7;
-    const targetY = -0.06;
-    const camY = 0.22;
-    const finalZ = isSmallPhone ? Math.max(baseZ, 4.35) : (isMobile ? Math.max(baseZ, 4.05) : baseZ);
+    const targetY = this.isSecondary ? -0.10 : -0.06;
+    const camY = this.isSecondary ? 0.36 : 0.22;
+    const aspect = (this.camera && this.camera.aspect) ? this.camera.aspect : 1;
+    let finalZ = isSmallPhone ? Math.max(baseZ, 4.35) : (isMobile ? Math.max(baseZ, 4.05) : baseZ);
+    if (aspect < 1.0) {
+      finalZ = Math.max(finalZ, Math.min(5.0, baseZ / Math.max(0.74, aspect)));
+    }
 
     if (this.defaultTarget) {
       this.defaultTarget.set(targetX, targetY, 0);
@@ -1308,7 +1331,9 @@ class MhasmicScene {
 
   /* ── Cursor Parallax Drift (Squared-Media inspired) ── */
   _setupParallaxListener() {
-    const stage = document.getElementById('hero-stage-card') || this.canvas;
+    const stage = this.isSecondary
+      ? (this.canvas ? (this.canvas.parentElement || this.canvas) : null)
+      : (document.getElementById('hero-stage-card') || this.canvas);
     if (!stage) return;
 
     stage.addEventListener('mousemove', (e) => {
@@ -1327,6 +1352,9 @@ class MhasmicScene {
 
   _setupResizeHandler() {
     window.addEventListener('resize', () => this.resize(), { passive: true });
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => this.resize(), 120);
+    }, { passive: true });
 
     if (window.ResizeObserver && this.canvas) {
       const ro = new ResizeObserver(() => this.resize());
@@ -1358,6 +1386,7 @@ class MhasmicScene {
      ───────────────────────────────────────────── */
   animate() {
     this.animFrameId = requestAnimationFrame(this.animate.bind(this));
+    if (this.isSecondary && !this.isVisible) return;
 
     // Cursor-driven subtle parallax tilt on lamp (keeps OrbitControls camera orbit smooth)
     this.parallax.x += (this.mouse.x * 0.05 - this.parallax.x) * 0.05;
@@ -1395,5 +1424,28 @@ document.addEventListener('DOMContentLoaded', () => {
     window.mhasmicResetView = () => window.mhasmicScene.resetView();
     window.mhasmicSetColor = (colorKey) => window.mhasmicScene.setLampColor(colorKey);
     window.mhasmicCycleColor = () => window.mhasmicScene.cycleNextColor();
+  }
+
+  const craftCanvas = document.getElementById('craft-lamp-canvas');
+  if (craftCanvas) {
+    window.craftShowcaseScene = new MhasmicScene('craft-lamp-canvas', { secondary: true });
+    window.craftShowcaseScene.init();
+
+    window.addEventListener('mhasmic:lampToggled', (e) => {
+      if (window.craftShowcaseScene && e.detail) {
+        if (e.detail.color) window.craftShowcaseScene.currentColorKey = e.detail.color;
+        window.craftShowcaseScene.toggleLampLight(e.detail.isOn);
+      }
+    });
+    window.addEventListener('mhasmic:colorChanged', (e) => {
+      if (window.craftShowcaseScene && e.detail) {
+        window.craftShowcaseScene.setLampColor(e.detail.color);
+      }
+    });
+    window.addEventListener('mhasmic:brightnessChanged', (e) => {
+      if (window.craftShowcaseScene && e.detail) {
+        window.craftShowcaseScene.setBrightness(e.detail.brightness);
+      }
+    });
   }
 });

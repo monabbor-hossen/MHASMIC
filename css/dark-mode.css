@@ -114,6 +114,12 @@ body {
     background-color 1.2s ease;
 }
 
+.lamp-on .featured-card {
+  border: 1px solid rgba(194, 155, 122, 0.28) !important;
+  padding: clamp(18px, 3vw, 36px);
+  border-radius: 2px;
+}
+
 .lamp-on .product-card:hover,
 .lamp-on .featured-card:hover {
   border-color: var(--caramel, #C29B7A) !important;
@@ -142,12 +148,33 @@ body {
   color: var(--ivory) !important;
 }
 
-.lamp-on .craft-block__heading {
+.lamp-on .craft-block__heading,
+.lamp-on .craft-exploded__heading {
   color: var(--ivory) !important;
 }
 
-.lamp-on .craft-block__body {
+.lamp-on .craft-block__body,
+.lamp-on .craft-exploded__body {
   color: #DDD4CE !important;
+}
+
+.lamp-on .craft-spec-row__title {
+  color: var(--ivory) !important;
+}
+
+.lamp-on .craft-spec-row__meta {
+  color: #DDD4CE !important;
+}
+
+.lamp-on .craft-media-card {
+  background: radial-gradient(circle at 50% 45%, rgba(217, 117, 50, 0.16) 0%, #211916 74%) !important;
+  border-color: rgba(194, 155, 122, 0.32) !important;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38) !important;
+}
+
+.lamp-on .craft-exploded {
+  background: radial-gradient(circle at 50% 0%, rgba(217, 117, 50, 0.14) 0%, rgba(33, 25, 22, 0.92) 72%) !important;
+  border-color: rgba(194, 155, 122, 0.28) !important;
 }
 
 .lamp-on .btn-acquire {

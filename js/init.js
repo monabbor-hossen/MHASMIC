@@ -310,33 +310,16 @@ Our private concierge will contact you within 2 hours to confirm your numbered p
       });
     });
 
-    /* ─── 6. Wire Craftsmanship Exploded View on Scroll / Click ─── */
-    const craftsmanshipSection = document.getElementById('craftsmanship');
-    const explodedCanvasEl = document.getElementById('exploded-view') || document.querySelector('.craftsmanship__media');
-
-    if (craftsmanshipSection && window.mhasimicScene) {
-      const craftObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            window.mhasimicScene.explodeShade();
-          } else {
-            window.mhasimicScene.collapseShade();
-          }
-        });
-      }, { threshold: 0.4 });
-
-      craftObserver.observe(craftsmanshipSection);
-    }
-
+    /* ─── 6. Wire Craftsmanship Exploded View & Hardware Console ─── */
     const craftExplodeBtn = document.getElementById('craft-explode-btn');
     if (craftExplodeBtn) {
       craftExplodeBtn.addEventListener('click', (e) => {
         e.preventDefault();
         if (window.mhasmicScene) {
-          window.mhasmicScene.toggleExplode();
-          const isExp = window.mhasmicScene.isExploded;
-          craftExplodeBtn.textContent = isExp ? 'Reassemble Lamp Shade' : 'Trigger Exploded View in 3D';
-          
+          window.mhasmicScene.explodeShade();
+          const span = craftExplodeBtn.querySelector('span');
+          if (span) span.textContent = 'Exploded View Active ↑';
+
           const heroEl = document.getElementById('hero');
           if (heroEl) {
             heroEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -344,6 +327,64 @@ Our private concierge will contact you within 2 hours to confirm your numbered p
         }
       });
     }
+
+    const craftConsole = document.getElementById('craft-hardware-console');
+    const craftSwitchBtn = document.getElementById('craft-switch-btn');
+    const craftColorBtn = document.getElementById('craft-color-btn');
+    const craftBrightnessBtn = document.getElementById('craft-brightness-btn');
+    const craftSwitchVal = document.getElementById('craft-switch-val');
+
+    const syncCraftConsole = () => {
+      const scene = window.mhasmicScene;
+      const isOn = scene ? scene.isLampOn : document.body.classList.contains('lamp-on');
+      const brightness = scene ? (scene.brightness || 1.0) : 1.0;
+      const colorCfg = scene && scene.lampColors ? (scene.lampColors[scene.currentColorKey] || scene.lampColors.amber) : null;
+      const glowHex = colorCfg ? (colorCfg.css || '#FF6B1A') : '#FF6B1A';
+
+      if (craftConsole) {
+        craftConsole.classList.toggle('is-off', !isOn);
+        craftConsole.style.setProperty('--console-glow', glowHex);
+        craftConsole.style.setProperty('--console-opacity', isOn ? String(brightness) : '0');
+      }
+      if (craftSwitchBtn) {
+        craftSwitchBtn.classList.toggle('is-active', isOn);
+        craftSwitchBtn.setAttribute('aria-pressed', String(isOn));
+      }
+      if (craftSwitchVal) {
+        craftSwitchVal.textContent = isOn ? 'On · Active' : 'Off · Standby';
+      }
+      if (craftBrightnessBtn) {
+        const activeBars = isOn ? Math.max(1, Math.round(brightness * 4)) : 0;
+        craftBrightnessBtn.querySelectorAll('.craft-node__bars span').forEach((bar, i) => {
+          bar.classList.toggle('is-lit', i < activeBars);
+        });
+      }
+    };
+
+    if (craftSwitchBtn) {
+      craftSwitchBtn.addEventListener('click', () => {
+        if (window.mhasmicScene) window.mhasmicScene.toggleLampLight();
+        else if (lampToggleBtn) lampToggleBtn.click();
+        syncCraftConsole();
+      });
+    }
+    if (craftColorBtn) {
+      craftColorBtn.addEventListener('click', () => {
+        if (window.mhasmicScene) window.mhasmicScene.cycleNextColor();
+        syncCraftConsole();
+      });
+    }
+    if (craftBrightnessBtn) {
+      craftBrightnessBtn.addEventListener('click', () => {
+        if (window.mhasmicScene) window.mhasmicScene.cycleBrightness();
+        syncCraftConsole();
+      });
+    }
+
+    window.addEventListener('mhasmic:lampToggled', syncCraftConsole);
+    window.addEventListener('mhasmic:colorChanged', syncCraftConsole);
+    window.addEventListener('mhasmic:brightnessChanged', syncCraftConsole);
+    syncCraftConsole();
 
     /* ─── 7. Waitlist Forms Handling ─── */
     document.querySelectorAll('.waitlist-form, [data-waitlist]').forEach(form => {
