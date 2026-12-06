@@ -1,443 +1,739 @@
 /**
- * mhasmic — Client Portal Modal
- * Exclusive order tracking & edition provenance
+ * mhasmic — Atelier Vault & QR Provenance Registry
+ * Dedicated page controller (vault.html) with live camera & image QR scanning,
+ * edition registry verification, custody chronology, and collector services.
  */
 (function (window) {
   'use strict';
 
-  class ClientPortal {
+  /* ─────────────────────────────────────────────────────────────
+     PROVENANCE REGISTRY RECORDS
+  ───────────────────────────────────────────────────────────── */
+  const VAULT_RECORDS = {
+    'MHA-SAHARA-014': {
+      code: 'MHA-SAHARA-014',
+      catalogId: 'lumina-sahara',
+      editionLabel: 'Edition 14/100',
+      statusLabel: 'Registered in Private Collection',
+      timberLot: 'American Black Walnut · Lot #AW-26-04',
+      shadeBatch: 'Translucent Matte Cellular Wave Resin · Optical Batch #CW-14',
+      ledSpec: '24-bit Full-Spectrum LED · 16.7M Color Combinations (2200K Default)',
+      controlSpec: 'Base Power Switch · Dual Capacitive Touch',
+      certId: 'MHAS-VAULT-2026-014 · Signed by Master Artisan',
+      completedSteps: 5,
+      activeStep: -1,
+      dates: [
+        'Logged 12 Sep 2026 · Registry #01-014',
+        'Completed 19 Sep 2026 · Bench #02, Zurich',
+        'Calibrated 24 Sep 2026 · Zero-hotspot verified',
+        'Dispatched 26 Sep 2026 · Timber-crated air transit',
+        'Activated 02 Oct 2026 · Private Residence Custody'
+      ]
+    },
+    'UMBRA-007': {
+      code: 'UMBRA-007',
+      catalogId: 'umbra-01',
+      editionLabel: 'Edition 07/100',
+      statusLabel: 'On Wood Artisan Bench',
+      timberLot: 'Single-Billet Appalachian Walnut · Lot #AW-26-11',
+      shadeBatch: 'Parabolic Flared Matte Resin · Optical Batch #PF-07',
+      ledSpec: '24-bit Full-Spectrum LED · 16.7M Color Combinations (2200K Amber)',
+      controlSpec: 'Tactile Base Switch · Color & Brightness Touch',
+      certId: 'MHAS-VAULT-2026-007 · Pending Final Optical Seal',
+      completedSteps: 1,
+      activeStep: 1,
+      dates: [
+        'Logged 28 Nov 2026 · Registry #02-007',
+        'In Progress · Hand-turning & beeswax sealing (Est. 3 days)',
+        'Scheduled · Touch calibration & photometric check',
+        'Scheduled · Custom timber crate preparation',
+        'Awaiting collector activation upon arrival'
+      ]
+    },
+    'VELA-003': {
+      code: 'VELA-003',
+      catalogId: 'vela-03',
+      editionLabel: 'Edition 03/100',
+      statusLabel: 'White-Glove Courier Transit',
+      timberLot: 'Quarter-Sawn Solid White Oak · Lot #WO-26-02',
+      shadeBatch: 'Wide Umbrella Optical Diffuser · Batch #WU-03',
+      ledSpec: '24-bit Full-Spectrum LED · 16.7M Color Combinations (2400K Warm Sand)',
+      controlSpec: 'Power Switch · Capacitive Color & 4-Step Dimming',
+      certId: 'MHAS-VAULT-2026-003 · Signed by Master Artisan',
+      completedSteps: 3,
+      activeStep: 3,
+      dates: [
+        'Logged 09 Nov 2026 · Registry #03-003',
+        'Completed 18 Nov 2026 · Medullary grain hand-oiled',
+        'Calibrated 25 Nov 2026 · Photometric seal passed',
+        'In Transit · Courier Waybill #ZRH-8841-CH',
+        'Pending · Signature release at destination'
+      ]
+    },
+    'LUMA-019': {
+      code: 'LUMA-019',
+      catalogId: 'luma-04',
+      editionLabel: 'Edition 19/100',
+      statusLabel: 'Optical & Touch Calibration',
+      timberLot: 'Solid Canadian Sugar Maple · Lot #SM-26-09',
+      shadeBatch: 'Precision Bell Matte Canopy · Batch #PB-19',
+      ledSpec: '24-bit Full-Spectrum LED · 16.7M Color Combinations (2700K Gold)',
+      controlSpec: 'Power Switch · One-Touch Brightness & Tone',
+      certId: 'MHAS-VAULT-2026-019 · Calibration Bench #04',
+      completedSteps: 2,
+      activeStep: 2,
+      dates: [
+        'Logged 18 Nov 2026 · Registry #04-019',
+        'Completed 26 Nov 2026 · Maple plinth & spindle sealed',
+        'In Progress · 24-hour burn-in & touch sensor tuning',
+        'Scheduled · Timber-crated dispatch',
+        'Pending collector delivery'
+      ]
+    },
+    'SOLUM-088': {
+      code: 'SOLUM-088',
+      catalogId: 'solum-02',
+      editionLabel: 'Edition 88/100 · Closed Series',
+      statusLabel: 'Archival Sealed Edition',
+      timberLot: 'Fumed European Ebony · Lot #EE-25-19',
+      shadeBatch: 'Parabolic Dome Matte Canopy · Batch #PD-88',
+      ledSpec: '24-bit Full-Spectrum LED · 16.7M Color Combinations (2000K Ember)',
+      controlSpec: 'Tactile Switch · Dual Capacitive Touch',
+      certId: 'MHAS-VAULT-2025-088 · Closed Archive Vault',
+      completedSteps: 5,
+      activeStep: -1,
+      dates: [
+        'Logged 04 Oct 2025 · Registry #02-088',
+        'Completed 16 Oct 2025 · Chamber-fumed ebony',
+        'Calibrated 22 Oct 2025 · Deep ember photometric tune',
+        'Delivered 30 Oct 2025 · Milan Private Collection',
+        'Closed Archive · Molds sealed in Zurich vault'
+      ]
+    }
+  };
+
+  const TIMELINE_TITLES = [
+    'Acquisition & Archive Entry',
+    'Artisan Sculpting & Hand-Turning',
+    'LED Calibration & Optical Inspection',
+    'White-Glove Courier Dispatch',
+    'Collector Registry Activation'
+  ];
+
+  /* ─────────────────────────────────────────────────────────────
+     ATELIER VAULT PAGE CONTROLLER
+  ───────────────────────────────────────────────────────────── */
+  class AtelierVault {
     constructor() {
-      this.isOpen = false;
-      this.modal = null;
-      this.previousActiveElement = null;
-      this.init();
+      this.isVaultPage = Boolean(document.getElementById('vault-dossier'));
+      this.stream = null;
+      this.scanRafId = null;
+      this.isScanning = false;
+      this.videoDevices = [];
+      this.activeDeviceIndex = 0;
+      this.barcodeDetector = null;
+      this.activeRecord = null;
+      this.isOpen = false; // compatibility flag for global Escape handler in app.js
+
+      if (this.isVaultPage) {
+        this._initVaultPage();
+      }
+      this._bindLegacyTriggers();
     }
 
-    init() {
-      this._createModalDOM();
-      this._bindGlobalTriggers();
+    _initVaultPage() {
+      this.video = document.getElementById('vault-qr-video');
+      this.canvas = document.getElementById('vault-qr-canvas');
+      this.ctx = this.canvas ? this.canvas.getContext('2d', { willReadFrequently: true }) : null;
+      this.qrFrame = document.getElementById('vault-qr-frame');
+      this.qrPlaceholder = document.getElementById('vault-qr-placeholder');
+      this.qrStatus = document.getElementById('vault-qr-status');
+      this.startBtn = document.getElementById('vault-start-scan-btn');
+      this.stopBtn = document.getElementById('vault-stop-scan-btn');
+      this.switchBtn = document.getElementById('vault-switch-cam-btn');
+      this.fileInput = document.getElementById('vault-qr-file');
+      this.dropzone = document.getElementById('vault-qr-dropzone');
+      this.lookupForm = document.getElementById('vault-lookup-form');
+      this.codeInput = document.getElementById('vault-code-input');
+      this.conciergeForm = document.getElementById('vault-concierge-form');
+      this.downloadBtn = document.getElementById('vault-download-cert-btn');
+
+      if ('BarcodeDetector' in window) {
+        try {
+          this.barcodeDetector = new window.BarcodeDetector({ formats: ['qr_code'] });
+        } catch (err) {
+          this.barcodeDetector = null;
+        }
+      }
+
+      this._bindTabs();
+      this._bindScannerControls();
+      this._bindFileUpload();
+      this._bindLookupForm();
+      this._bindSampleChips();
+      this._bindServicePills();
+      this._bindConciergeForm();
+      this._bindCertificateDownload();
+
+      window.addEventListener('pagehide', () => this.stopCamera());
+
+      // Check URL query parameters (e.g., vault.html?code=MHA-SAHARA-014)
+      const params = new URLSearchParams(window.location.search);
+      const initialCode = params.get('code') || params.get('edition') || 'MHA-SAHARA-014';
+      this.resolveCode(initialCode, { fromUrl: Boolean(params.get('code') || params.get('edition')) });
     }
 
-    _createModalDOM() {
-      if (document.getElementById('client-portal-modal')) return;
+    _bindTabs() {
+      const tabs = document.querySelectorAll('.vault-tab');
+      const panels = document.querySelectorAll('.vault-tab-panel');
 
-      const modalEl = document.createElement('div');
-      modalEl.id = 'client-portal-modal';
-      modalEl.className = 'portal-modal';
-      modalEl.setAttribute('aria-hidden', 'true');
-      modalEl.setAttribute('inert', '');
-      modalEl.setAttribute('role', 'dialog');
-      modalEl.setAttribute('aria-labelledby', 'portal-title');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('aria-controls');
+          tabs.forEach(t => {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
 
-      modalEl.innerHTML = `
-        <div class="portal-modal__backdrop" data-portal-close></div>
-        <div class="portal-modal__container">
-          <button class="portal-modal__close" data-portal-close aria-label="Close Client Portal">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
+          panels.forEach(panel => {
+            const active = panel.id === targetId;
+            panel.classList.toggle('is-active', active);
+            panel.hidden = !active;
+          });
 
-          <div class="portal-modal__header">
-            <span class="portal-modal__eyebrow">Atelier Services</span>
-            <h2 id="portal-title" class="portal-modal__title">Client Portal</h2>
-            <p class="portal-modal__subtext">Access real-time provenance, crafting milestones, and private courier tracking for your edition.</p>
-          </div>
-
-          <div class="portal-modal__content">
-            <form id="portal-track-form" class="portal-form">
-              <div class="portal-form__group">
-                <label for="portal-order-id" class="portal-form__label">Edition / Order Reference</label>
-                <input type="text" id="portal-order-id" class="portal-form__input" placeholder="e.g. MHA-8821 or UMBRA-07" required />
-              </div>
-              <div class="portal-form__group">
-                <label for="portal-email" class="portal-form__label">Client Email</label>
-                <input type="email" id="portal-email" class="portal-form__input" placeholder="collector@private.com" required />
-              </div>
-              <button type="submit" class="btn-primary portal-form__submit">
-                <span>Verify Edition Status</span>
-              </button>
-            </form>
-
-            <div id="portal-result" class="portal-result" style="display: none;">
-              <div class="portal-result__badge">
-                <span class="scarcity-badge">Verified Collector Edition</span>
-              </div>
-              <h3 class="portal-result__product-name" id="portal-res-product">Umbra No.1 — Edition 07/100</h3>
-              <p class="portal-result__specs" id="portal-res-specs">Solid American Walnut · Translucent Matte Resin · Switch &amp; Dual Touch Control</p>
-
-              <!-- Progress Steps -->
-              <div class="portal-timeline">
-                <div class="portal-timeline__step is-complete">
-                  <div class="portal-timeline__marker"></div>
-                  <div class="portal-timeline__info">
-                    <span class="portal-timeline__label">Acquisition Confirmed</span>
-                    <span class="portal-timeline__date">Provenance logged into registry</span>
-                  </div>
-                </div>
-                <div class="portal-timeline__step is-active">
-                  <div class="portal-timeline__marker"></div>
-                  <div class="portal-timeline__info">
-                    <span class="portal-timeline__label">Artisan Sculpting & Hand-Turning</span>
-                    <span class="portal-timeline__date">Currently on wood artisan bench (Estimated completion: 3 days)</span>
-                  </div>
-                </div>
-                <div class="portal-timeline__step">
-                  <div class="portal-timeline__marker"></div>
-                  <div class="portal-timeline__info">
-                    <span class="portal-timeline__label">Touch Sensor Calibration & Optical Inspection</span>
-                    <span class="portal-timeline__date">Photometric tone testing & Certificate sealing</span>
-                  </div>
-                </div>
-                <div class="portal-timeline__step">
-                  <div class="portal-timeline__marker"></div>
-                  <div class="portal-timeline__info">
-                    <span class="portal-timeline__label">White-Glove Courier Dispatch</span>
-                    <span class="portal-timeline__date">Custom timber-crated international transit</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="portal-result__cert">
-                <div class="portal-cert-card">
-                  <div class="portal-cert-card__icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <circle cx="12" cy="8" r="6"></circle>
-                      <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
-                    </svg>
-                  </div>
-                  <div class="portal-cert-card__text">
-                    <strong>Digital Certificate of Authenticity</strong>
-                    <span>Archival ID: MHAS-VAL-2026-07 • Verified by Master Artisan</span>
-                  </div>
-                </div>
-              </div>
-
-              <button type="button" id="portal-reset-btn" class="btn-secondary btn--small" style="margin-top: 24px; width: 100%;">
-                Track Another Piece
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-
-      document.body.appendChild(modalEl);
-      this.modal = modalEl;
-
-      // Bind events
-      this.modal.querySelectorAll('[data-portal-close]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          this.close();
+          if (targetId !== 'panel-qr' && this.isScanning) {
+            this.stopCamera();
+          }
         });
       });
+    }
 
-      // Escape key to dismiss
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && this.isOpen) {
-          this.close();
+    _bindScannerControls() {
+      if (this.startBtn) {
+        this.startBtn.addEventListener('click', () => this.startCamera());
+      }
+      if (this.stopBtn) {
+        this.stopBtn.addEventListener('click', () => this.stopCamera());
+      }
+      if (this.switchBtn) {
+        this.switchBtn.addEventListener('click', () => this.switchCamera());
+      }
+    }
+
+    async startCamera(preferredDeviceId) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        this._setQrStatus(
+          'Live camera access requires HTTPS or localhost. You can upload a QR photo or use Serial Lookup.',
+          'warning'
+        );
+        return;
+      }
+
+      this.stopCamera({ preserveStatus: true });
+      this._setQrStatus('Initializing optical camera sensor...', 'info');
+
+      try {
+        const videoConstraints = preferredDeviceId
+          ? { deviceId: { exact: preferredDeviceId }, width: { ideal: 1280 }, height: { ideal: 720 } }
+          : { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } };
+
+        this.stream = await navigator.mediaDevices.getUserMedia({
+          video: videoConstraints,
+          audio: false
+        });
+
+        this.video.srcObject = this.stream;
+        await this.video.play();
+
+        this.isScanning = true;
+        if (this.qrFrame) this.qrFrame.classList.add('is-scanning');
+        if (this.qrPlaceholder) this.qrPlaceholder.style.display = 'none';
+        if (this.startBtn) this.startBtn.style.display = 'none';
+        if (this.stopBtn) this.stopBtn.style.display = 'inline-flex';
+
+        await this._refreshCameraList();
+        this._setQrStatus('Scanner active. Align provenance QR badge inside the amber frame.', 'info');
+        this._scanLoop();
+      } catch (err) {
+        const msg = err && err.name === 'NotAllowedError'
+          ? 'Camera permission was declined. Allow camera access or scan from a QR photo below.'
+          : 'No active camera detected. Please upload a QR image below or enter your serial code.';
+        this._setQrStatus(msg, 'error');
+        this.stopCamera({ preserveStatus: true });
+      }
+    }
+
+    async _refreshCameraList() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        this.videoDevices = devices.filter(d => d.kind === 'videoinput');
+        if (this.switchBtn) {
+          this.switchBtn.style.display = this.videoDevices.length > 1 ? 'inline-flex' : 'none';
+        }
+      } catch (err) {
+        this.videoDevices = [];
+      }
+    }
+
+    switchCamera() {
+      if (this.videoDevices.length < 2) return;
+      this.activeDeviceIndex = (this.activeDeviceIndex + 1) % this.videoDevices.length;
+      const nextDevice = this.videoDevices[this.activeDeviceIndex];
+      if (nextDevice && nextDevice.deviceId) {
+        this.startCamera(nextDevice.deviceId);
+      }
+    }
+
+    stopCamera(options = {}) {
+      this.isScanning = false;
+      if (this.scanRafId) {
+        cancelAnimationFrame(this.scanRafId);
+        this.scanRafId = null;
+      }
+      if (this.stream) {
+        this.stream.getTracks().forEach(track => track.stop());
+        this.stream = null;
+      }
+      if (this.video) {
+        this.video.srcObject = null;
+      }
+      if (this.qrFrame) this.qrFrame.classList.remove('is-scanning');
+      if (this.qrPlaceholder) this.qrPlaceholder.style.display = '';
+      if (this.startBtn) this.startBtn.style.display = 'inline-flex';
+      if (this.stopBtn) this.stopBtn.style.display = 'none';
+      if (this.switchBtn) this.switchBtn.style.display = 'none';
+
+      if (!options.preserveStatus) {
+        this._setQrStatus('Camera stopped. Ready for another QR scan or image upload.', 'neutral');
+      }
+    }
+
+    async _scanLoop() {
+      if (!this.isScanning || !this.video) return;
+
+      if (this.video.readyState === this.video.HAVE_ENOUGH_DATA && this.video.videoWidth > 0) {
+        const decoded = await this._decodeFromVideoFrame();
+        if (decoded) {
+          this._handleDecodedPayload(decoded, 'Live Camera QR Scan');
+          this.stopCamera({ preserveStatus: true });
+          return;
+        }
+      }
+
+      this.scanRafId = requestAnimationFrame(() => this._scanLoop());
+    }
+
+    async _decodeFromVideoFrame() {
+      // 1. Fast native BarcodeDetector when supported
+      if (this.barcodeDetector) {
+        try {
+          const codes = await this.barcodeDetector.detect(this.video);
+          if (codes && codes.length > 0 && codes[0].rawValue) {
+            return codes[0].rawValue;
+          }
+        } catch (err) {
+          // Fall back to jsQR
+        }
+      }
+
+      // 2. Universal jsQR fallback
+      if (typeof window.jsQR === 'function' && this.ctx && this.canvas) {
+        const w = this.video.videoWidth;
+        const h = this.video.videoHeight;
+        if (w && h) {
+          this.canvas.width = w;
+          this.canvas.height = h;
+          this.ctx.drawImage(this.video, 0, 0, w, h);
+          const imgData = this.ctx.getImageData(0, 0, w, h);
+          const qr = window.jsQR(imgData.data, w, h, { inversionAttempts: 'dontInvert' });
+          if (qr && qr.data) {
+            return qr.data;
+          }
+        }
+      }
+
+      return null;
+    }
+
+    _bindFileUpload() {
+      if (this.fileInput) {
+        this.fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) {
+            this._decodeImageFile(file);
+            this.fileInput.value = '';
+          }
+        });
+      }
+
+      const dropTargets = [this.dropzone, this.qrFrame].filter(Boolean);
+      dropTargets.forEach(target => {
+        ['dragenter', 'dragover'].forEach(evt => {
+          target.addEventListener(evt, (e) => {
+            e.preventDefault();
+            target.classList.add('is-dragover');
+          });
+        });
+
+        ['dragleave', 'drop'].forEach(evt => {
+          target.addEventListener(evt, (e) => {
+            e.preventDefault();
+            target.classList.remove('is-dragover');
+          });
+        });
+
+        target.addEventListener('drop', (e) => {
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) this._decodeImageFile(file);
+        });
+      });
+    }
+
+    _decodeImageFile(file) {
+      if (!file.type.startsWith('image/')) {
+        this._setQrStatus('Please choose a valid image file (PNG, JPG, WEBP) containing a QR code.', 'error');
+        return;
+      }
+
+      this._setQrStatus('Inspecting uploaded QR image...', 'info');
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = async () => {
+          const decoded = await this._decodeImageElement(img);
+          if (decoded) {
+            this._handleDecodedPayload(decoded, 'QR Image Scan');
+          } else {
+            this._setQrStatus(
+              'No QR code could be detected in that image. Ensure the QR pattern is crisp and well-lit.',
+              'error'
+            );
+          }
+        };
+        img.onerror = () => {
+          this._setQrStatus('Unable to read the selected image file.', 'error');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async _decodeImageElement(img) {
+      if (this.barcodeDetector) {
+        try {
+          const codes = await this.barcodeDetector.detect(img);
+          if (codes && codes.length > 0 && codes[0].rawValue) {
+            return codes[0].rawValue;
+          }
+        } catch (err) {
+          // Fall back to jsQR
+        }
+      }
+
+      if (typeof window.jsQR === 'function' && this.ctx && this.canvas) {
+        const maxDim = 1400;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        this.canvas.width = w;
+        this.canvas.height = h;
+        this.ctx.drawImage(img, 0, 0, w, h);
+        const imgData = this.ctx.getImageData(0, 0, w, h);
+        const qr = window.jsQR(imgData.data, w, h, { inversionAttempts: 'attemptBoth' });
+        if (qr && qr.data) {
+          return qr.data;
+        }
+      }
+
+      return null;
+    }
+
+    _handleDecodedPayload(rawPayload, sourceLabel) {
+      const extracted = this._extractCodeFromPayload(rawPayload);
+      this._setQrStatus(`${sourceLabel} succeeded: "${rawPayload}"`, 'success');
+      if (this.codeInput) {
+        this.codeInput.value = extracted;
+      }
+      this.resolveCode(extracted, { rawPayload, sourceLabel });
+
+      const dossier = document.getElementById('vault-dossier');
+      if (dossier && window.innerWidth < 960) {
+        dossier.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    _extractCodeFromPayload(raw) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) return 'MHA-SAHARA-014';
+
+      // JSON payload support: {"code": "UMBRA-007"}
+      if (trimmed.startsWith('{')) {
+        try {
+          const parsed = JSON.parse(trimmed);
+          const candidate = parsed.code || parsed.edition || parsed.serial || parsed.id;
+          if (candidate) return String(candidate).trim();
+        } catch (err) {
+          // Continue with string parsing
+        }
+      }
+
+      // URL payload support: https://.../vault.html?code=VELA-003
+      if (/^https?:\/\//i.test(trimmed)) {
+        try {
+          const url = new URL(trimmed);
+          const q = url.searchParams.get('code') || url.searchParams.get('edition') || url.searchParams.get('id');
+          if (q) return q.trim();
+        } catch (err) {
+          // Continue
+        }
+      }
+
+      return trimmed;
+    }
+
+    _bindLookupForm() {
+      if (!this.lookupForm) return;
+      this.lookupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = this.codeInput ? this.codeInput.value.trim() : '';
+        if (!code) return;
+        this.resolveCode(code, { sourceLabel: 'Registry Lookup' });
+      });
+    }
+
+    _bindSampleChips() {
+      document.querySelectorAll('[data-sample-code]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const code = chip.getAttribute('data-sample-code');
+          if (this.codeInput) this.codeInput.value = code;
+          this.resolveCode(code, { sourceLabel: 'Sample Tag' });
+        });
+      });
+    }
+
+    _bindServicePills() {
+      const hiddenInput = document.getElementById('vault-service-type');
+      const pills = document.querySelectorAll('.vault-service-pill');
+      pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          pills.forEach(p => {
+            const active = p === pill;
+            p.classList.toggle('is-active', active);
+            p.setAttribute('aria-checked', active ? 'true' : 'false');
+          });
+          if (hiddenInput) {
+            hiddenInput.value = pill.getAttribute('data-service') || pill.textContent.trim();
+          }
+        });
+      });
+    }
+
+    resolveCode(rawCode, meta = {}) {
+      const normalized = String(rawCode || '').trim().toUpperCase();
+      let record = VAULT_RECORDS[normalized];
+      let isExactRegistryMatch = Boolean(record);
+
+      if (!record) {
+        // Fuzzy match by model keyword
+        if (normalized.includes('UMBRA')) record = VAULT_RECORDS['UMBRA-007'];
+        else if (normalized.includes('VELA')) record = VAULT_RECORDS['VELA-003'];
+        else if (normalized.includes('LUMA')) record = VAULT_RECORDS['LUMA-019'];
+        else if (normalized.includes('SOLUM')) record = VAULT_RECORDS['SOLUM-088'];
+        else if (normalized.includes('SAHARA') || normalized.includes('MHA')) record = VAULT_RECORDS['MHA-SAHARA-014'];
+      }
+
+      const catalog = window.MHASMIC_CATALOG;
+      if (!record) {
+        // Custom / external QR tag or unlisted serial
+        const fallbackItem = catalog ? catalog.getById('lumina-sahara') : null;
+        record = {
+          code: meta.rawPayload || rawCode,
+          catalogId: 'lumina-sahara',
+          editionLabel: `Reference ${normalized || 'CUSTOM'}`,
+          statusLabel: meta.sourceLabel && meta.sourceLabel.includes('QR')
+            ? 'Decoded QR Tag · Unregistered Serial'
+            : 'Provisional Archive Match',
+          timberLot: fallbackItem ? fallbackItem.wood : 'Hand-Turned Solid American Walnut',
+          shadeBatch: fallbackItem ? fallbackItem.shadeMaterial : 'Translucent Matte Cellular Wave Resin',
+          ledSpec: '24-bit Full-Spectrum LED · 16.7M Color Combinations',
+          controlSpec: 'Base Power Switch · Dual Capacitive Touch',
+          certId: `MHAS-VERIFY-${normalized.replace(/[^A-Z0-9]/g, '').slice(0, 10) || 'TAG'}`,
+          completedSteps: 2,
+          activeStep: 2,
+          dates: [
+            'Tag scanned and parsed cleanly',
+            'Matched to Atelier specification baseline',
+            'Awaiting master registry cross-check',
+            'White-glove dispatch logged upon confirmation',
+            'Register via Atelier Concierge below if newly gifted'
+          ],
+          customName: meta.sourceLabel && meta.sourceLabel.includes('QR')
+            ? 'Decoded QR Provenance Payload'
+            : `Atelier Piece — ${normalized}`
+        };
+      }
+
+      const catalogItem = catalog ? catalog.getById(record.catalogId) : null;
+      const displayName = record.customName || `${catalogItem ? catalogItem.name : 'Lumina Sahara'} — ${record.editionLabel}`;
+      const displaySubtitle = catalogItem
+        ? `${catalogItem.subtitle} · ${isExactRegistryMatch ? 'Verified Archive Entry' : 'Provisional Tag Inspection'}`
+        : 'Limited Atelier Edition';
+
+      this.activeRecord = {
+        ...record,
+        displayName,
+        displaySubtitle,
+        rawPayload: meta.rawPayload || rawCode
+      };
+
+      this._renderDossier(this.activeRecord);
+
+      // Keep sample chips and concierge serial in sync
+      document.querySelectorAll('[data-sample-code]').forEach(chip => {
+        chip.classList.toggle('is-active', chip.getAttribute('data-sample-code') === normalized);
+      });
+      const serviceSerial = document.getElementById('vault-service-serial');
+      if (serviceSerial && isExactRegistryMatch) {
+        serviceSerial.value = record.code;
+      }
+    }
+
+    _renderDossier(dossier) {
+      const setText = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      };
+
+      setText('vault-res-name', dossier.displayName);
+      setText('vault-res-subtitle', dossier.displaySubtitle);
+      setText('vault-res-status', dossier.statusLabel);
+      setText('vault-res-code', dossier.rawPayload || dossier.code);
+      setText('vault-res-wood', dossier.timberLot);
+      setText('vault-res-shade', dossier.shadeBatch);
+      setText('vault-res-led', dossier.ledSpec);
+      setText('vault-res-control', dossier.controlSpec);
+      setText('vault-res-cert', `Registry Seal: ${dossier.certId}`);
+
+      const inspectLink = document.getElementById('vault-inspect-link');
+      if (inspectLink) {
+        inspectLink.href = `product.html?id=${encodeURIComponent(dossier.catalogId)}`;
+      }
+
+      const timelineEl = document.getElementById('vault-timeline');
+      if (timelineEl) {
+        timelineEl.innerHTML = TIMELINE_TITLES.map((title, idx) => {
+          let stateClass = '';
+          if (idx < dossier.completedSteps) stateClass = 'is-complete';
+          else if (idx === dossier.activeStep) stateClass = 'is-active';
+
+          return `
+            <div class="vault-timeline__step ${stateClass}">
+              <div class="vault-timeline__marker"></div>
+              <div class="vault-timeline__info">
+                <span class="vault-timeline__label">${this._escapeHtml(title)}</span>
+                <span class="vault-timeline__date">${this._escapeHtml(dossier.dates[idx] || '')}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    _bindConciergeForm() {
+      if (!this.conciergeForm) return;
+      this.conciergeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const typeEl = document.getElementById('vault-service-type');
+        const serialEl = document.getElementById('vault-service-serial');
+        const emailEl = document.getElementById('vault-service-email');
+        const feedbackEl = document.getElementById('vault-concierge-feedback');
+
+        const ticket = 'ATELIER-' + Math.floor(100000 + Math.random() * 900000);
+        const serviceType = typeEl ? typeEl.value : 'Care Appointment';
+        const serial = serialEl ? serialEl.value.trim().toUpperCase() : 'EDITION';
+
+        if (feedbackEl) {
+          feedbackEl.textContent = `Request logged (${ticket}) for ${serial} — ${serviceType}. Our Zurich concierge will reply to ${emailEl ? emailEl.value.trim() : 'your email'}.`;
+          feedbackEl.classList.add('is-visible');
+        }
+        this.conciergeForm.reset();
+        if (serialEl && this.activeRecord) {
+          serialEl.value = this.activeRecord.code;
         }
       });
-
-      const form = this.modal.querySelector('#portal-track-form');
-      const result = this.modal.querySelector('#portal-result');
-      const resetBtn = this.modal.querySelector('#portal-reset-btn');
-
-      if (form) {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const orderId = document.getElementById('portal-order-id').value.trim();
-          const submitBtn = form.querySelector('.portal-form__submit');
-
-          submitBtn.disabled = true;
-          submitBtn.innerHTML = '<span>Consulting Atelier Registry...</span>';
-
-          setTimeout(() => {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<span>Verify Edition Status</span>';
-            form.style.display = 'none';
-            result.style.display = 'block';
-
-            const prodNameEl = document.getElementById('portal-res-product');
-            if (prodNameEl && orderId) {
-              prodNameEl.textContent = `Umbra No.1 — Edition ${orderId.toUpperCase()}`;
-            }
-          }, 600);
-        });
-      }
-
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          result.style.display = 'none';
-          form.style.display = 'block';
-          form.reset();
-        });
-      }
     }
 
-    _bindGlobalTriggers() {
+    _bindCertificateDownload() {
+      if (!this.downloadBtn) return;
+      this.downloadBtn.addEventListener('click', () => {
+        const rec = this.activeRecord;
+        if (!rec) return;
+
+        const text = [
+          '====================================================',
+          'MHASMIC ATELIER — PROVENANCE & AUTHENTICITY RECORD',
+          '====================================================',
+          `Edition:            ${rec.displayName}`,
+          `Tag / Serial:       ${rec.rawPayload || rec.code}`,
+          `Status:             ${rec.statusLabel}`,
+          `Timber Provenance:  ${rec.timberLot}`,
+          `Optical Canopy:     ${rec.shadeBatch}`,
+          `Illumination:       ${rec.ledSpec}`,
+          `Tactile Controls:   ${rec.controlSpec}`,
+          `Certificate Seal:   ${rec.certId}`,
+          `Verified At:        ${new Date().toISOString()}`,
+          '===================================================='
+        ].join('\n');
+
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `mhasmic-provenance-${String(rec.code).toLowerCase().replace(/[^a-z0-9-_]/g, '-')}.txt`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    _setQrStatus(message, tone = 'neutral') {
+      if (!this.qrStatus) return;
+      this.qrStatus.textContent = message;
+      this.qrStatus.dataset.tone = tone;
+    }
+
+    _escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    _bindLegacyTriggers() {
+      // Only intercept explicit modal triggers or #portal anchors; real links to vault.html navigate normally.
       document.addEventListener('click', (e) => {
-        const trigger = e.target.closest('[data-portal], .nav-portal-link, a[href="#portal"]');
+        const trigger = e.target.closest('[data-portal-modal], a[href="#portal"]');
         if (trigger) {
           e.preventDefault();
-          this.open();
+          window.location.href = 'vault.html';
         }
-      });
-    }
-
-    open() {
-      if (!this.modal) this._createModalDOM();
-      this.previousActiveElement = document.activeElement;
-      // Show modal and remove inert BEFORE moving focus so AT can find it
-      this.modal.setAttribute('aria-hidden', 'false');
-      this.modal.removeAttribute('inert');
-      this.modal.classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-      this.isOpen = true;
-
-      // Use rAF so the modal is painted before we focus into it
-      requestAnimationFrame(() => {
-        const input = this.modal.querySelector('#portal-order-id');
-        if (input) input.focus();
       });
     }
 
     close() {
-      if (!this.modal) return;
-
-      // Always blur synchronously first — this guarantees focus leaves the modal
-      // BEFORE aria-hidden="true" is applied, eliminating the browser warning.
-      const focused = document.activeElement;
-      if (this.modal.contains(focused)) {
-        focused.blur();
+      if (this.isScanning) {
+        this.stopCamera();
       }
-
-      // Restore focus to the element that was active when the modal opened
-      if (
-        this.previousActiveElement &&
-        typeof this.previousActiveElement.focus === 'function' &&
-        document.body.contains(this.previousActiveElement)
-      ) {
-        this.previousActiveElement.focus();
-      }
-
-      this.modal.classList.remove('is-open');
-      this.modal.setAttribute('aria-hidden', 'true');
-      this.modal.setAttribute('inert', '');
-      document.body.style.overflow = '';
-      this.isOpen = false;
     }
   }
 
-  // Inject luxury styles for portal modal
-  const style = document.createElement('style');
-  style.textContent = `
-    .portal-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.5s cubic-bezier(0.19, 1, 0.22, 1), visibility 0.5s;
-    }
-    .portal-modal.is-open {
-      opacity: 1;
-      visibility: visible;
-    }
-    .portal-modal__backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(58, 46, 42, 0.65);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .portal-modal__container {
-      position: relative;
-      background: var(--ivory, #FBF9F6);
-      width: 100%;
-      max-width: min(580px, 100%);
-      max-height: 90dvh;
-      overflow-y: auto;
-      padding: clamp(24px, 5vw, 48px);
-      border: 1px solid var(--caramel, #C29B7A);
-      box-shadow: 0 30px 80px rgba(58, 46, 42, 0.25);
-      transform: translateY(20px);
-      transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
-      box-sizing: border-box;
-    }
-    .portal-modal.is-open .portal-modal__container {
-      transform: translateY(0);
-    }
-    .portal-modal__close {
-      position: absolute;
-      top: 24px;
-      right: 24px;
-      background: none;
-      border: none;
-      color: var(--espresso, #3A2E2A);
-      cursor: pointer;
-      padding: 8px;
-      transition: color 0.3s;
-    }
-    .portal-modal__close:hover {
-      color: var(--amber, #D97532);
-    }
-    .portal-modal__eyebrow {
-      font-family: var(--font-body, 'Montserrat', sans-serif);
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--caramel, #C29B7A);
-      display: block;
-      margin-bottom: 8px;
-    }
-    .portal-modal__title {
-      font-family: var(--font-heading, 'Playfair Display', serif);
-      font-size: 32px;
-      color: var(--espresso, #3A2E2A);
-      margin: 0 0 12px;
-      font-weight: 400;
-    }
-    .portal-modal__subtext {
-      font-family: var(--font-body, 'Montserrat', sans-serif);
-      font-size: 14px;
-      line-height: 1.6;
-      color: #72625C;
-      margin: 0 0 32px;
-    }
-    .portal-form__group {
-      margin-bottom: 24px;
-    }
-    .portal-form__label {
-      display: block;
-      font-family: var(--font-body, 'Montserrat', sans-serif);
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--espresso, #3A2E2A);
-      margin-bottom: 8px;
-    }
-    .portal-form__input {
-      width: 100%;
-      background: transparent;
-      border: 1px solid rgba(194, 155, 122, 0.4);
-      padding: 14px 18px;
-      font-family: var(--font-body, 'Montserrat', sans-serif);
-      font-size: 14px;
-      color: var(--espresso, #3A2E2A);
-      outline: none;
-      transition: border-color 0.3s, background 0.3s;
-    }
-    .portal-form__input:focus {
-      border-color: var(--amber, #D97532);
-      background: rgba(255, 255, 255, 0.5);
-    }
-    .portal-form__submit {
-      width: 100%;
-      margin-top: 12px;
-      padding: 16px 24px;
-      cursor: pointer;
-    }
-    .portal-timeline {
-      margin: 28px 0;
-      position: relative;
-      padding-left: 28px;
-    }
-    .portal-timeline::before {
-      content: '';
-      position: absolute;
-      left: 7px;
-      top: 10px;
-      bottom: 10px;
-      width: 2px;
-      background: rgba(194, 155, 122, 0.3);
-    }
-    .portal-timeline__step {
-      position: relative;
-      margin-bottom: 24px;
-    }
-    .portal-timeline__marker {
-      position: absolute;
-      left: -28px;
-      top: 4px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--ivory, #FBF9F6);
-      border: 2px solid var(--caramel, #C29B7A);
-    }
-    .portal-timeline__step.is-complete .portal-timeline__marker {
-      background: var(--caramel, #C29B7A);
-    }
-    .portal-timeline__step.is-active .portal-timeline__marker {
-      border-color: var(--amber, #D97532);
-      background: var(--amber, #D97532);
-      box-shadow: 0 0 12px rgba(217, 117, 50, 0.6);
-    }
-    .portal-timeline__label {
-      display: block;
-      font-family: var(--font-body, 'Montserrat', sans-serif);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--espresso, #3A2E2A);
-      letter-spacing: 0.5px;
-    }
-    .portal-timeline__date {
-      display: block;
-      font-family: var(--font-body, 'Montserrat', sans-serif);
-      font-size: 12px;
-      color: #8A7A72;
-      margin-top: 4px;
-    }
-    .portal-result__product-name {
-      font-family: var(--font-heading, 'Playfair Display', serif);
-      font-size: 24px;
-      color: var(--espresso, #3A2E2A);
-      margin: 16px 0 6px;
-    }
-    .portal-result__specs {
-      font-family: var(--font-body, 'Montserrat', sans-serif);
-      font-size: 12px;
-      color: var(--caramel, #C29B7A);
-      margin: 0 0 20px;
-    }
-    .portal-cert-card {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      background: rgba(194, 155, 122, 0.12);
-      border: 1px solid rgba(194, 155, 122, 0.3);
-      padding: 16px 20px;
-      margin-top: 20px;
-    }
-    .portal-cert-card__icon {
-      color: var(--amber, #D97532);
-      flex-shrink: 0;
-    }
-    .portal-cert-card__text strong {
-      display: block;
-      font-family: var(--font-body, 'Montserrat', sans-serif);
-      font-size: 12px;
-      color: var(--espresso, #3A2E2A);
-      letter-spacing: 0.5px;
-    }
-    .portal-cert-card__text span {
-      display: block;
-      font-family: var(--font-body, 'Montserrat', sans-serif);
-      font-size: 11px;
-      color: #8A7A72;
-      margin-top: 2px;
-    }
-  `;
-  document.head.appendChild(style);
-
   document.addEventListener('DOMContentLoaded', () => {
-    window.clientPortal = new ClientPortal();
+    const vault = new AtelierVault();
+    window.atelierVault = vault;
+    window.clientPortal = vault;
   });
-
-})(window);
+})(typeof window !== 'undefined' ? window : this);

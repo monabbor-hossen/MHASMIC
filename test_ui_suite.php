@@ -66,7 +66,7 @@ foreach ($threeFiles as $tf) {
 
 // ── TEST SUITE 2: HTML Pages & Semantic DOM Structure ──
 echo "\nSUITE 2: HTML Page Verification & DOM Architecture\n";
-$pages = ['index.html', 'collection.html', 'product.html'];
+$pages = ['index.html', 'collection.html', 'product.html', 'vault.html'];
 
 foreach ($pages as $page) {
     $pagePath = $baseDir . DIRECTORY_SEPARATOR . $page;
@@ -81,7 +81,7 @@ foreach ($pages as $page) {
     
     // Check navigation
     assertTest("$page has semantic <header> or nav", stripos($html, '<header') !== false || stripos($html, '<nav') !== false);
-    assertTest("$page has client portal trigger [data-portal]", stripos($html, 'data-portal') !== false);
+    assertTest("$page links to Atelier Vault page (vault.html)", stripos($html, 'vault.html') !== false);
     assertTest("$page has cart drawer", stripos($html, 'id="cart-drawer"') !== false);
     assertTest("$page has cart overlay", stripos($html, 'id="cart-overlay"') !== false);
     
@@ -121,6 +121,11 @@ assertTest("product.html has exploded view button (#product-explode-btn)", strip
 assertTest("product.html has touch-to-illuminate widget (#product-lamp-toggle)", stripos($productHtml, 'id="product-lamp-toggle"') !== false);
 assertTest("product.html has materials matrix", stripos($productHtml, 'materials-matrix') !== false);
 
+$vaultHtml = file_get_contents($baseDir . DIRECTORY_SEPARATOR . 'vault.html');
+assertTest("vault.html has QR video scanner (#vault-qr-video)", stripos($vaultHtml, 'id="vault-qr-video"') !== false);
+assertTest("vault.html has QR file upload (#vault-qr-file)", stripos($vaultHtml, 'id="vault-qr-file"') !== false);
+assertTest("vault.html has provenance dossier (#vault-dossier)", stripos($vaultHtml, 'id="vault-dossier"') !== false);
+
 // ── TEST SUITE 4: Luxury Brand Compliance & Forbidden Term Audit ──
 echo "\nSUITE 4: Luxury Brand Tone & Forbidden Term Audit\n";
 $forbiddenRegex = '/\b(3D\s*print(?:ing|ed|er)?|plastic(?:s)?|manufactur(?:e|ing|ed|er)?|add\s+to\s+cart|buy\s+now|subscribe)\b/i';
@@ -129,6 +134,7 @@ $auditFiles = [
     'index.html',
     'collection.html',
     'product.html',
+    'vault.html',
     'js/catalog.js',
     'js/app.js',
     'js/init.js',
@@ -137,7 +143,9 @@ $auditFiles = [
     'js/three-scene.js',
     'css/base.css',
     'css/layout.css',
-    'css/components.css'
+    'css/components.css',
+    'css/pages.css',
+    'css/dark-mode.css'
 ];
 
 foreach ($auditFiles as $af) {

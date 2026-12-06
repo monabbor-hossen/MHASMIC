@@ -42,7 +42,7 @@
         <li><a href="collection.html" class="nav__link active">Collection</a></li>
         <li><a href="index.html#craftsmanship" class="nav__link">Craft</a></li>
         <li><a href="index.html#philosophy" class="nav__link">Story</a></li>
-        <li><a href="#" class="nav__link" data-portal>Client Portal</a></li>
+        <li><a href="vault.html" class="nav__link">Atelier Vault</a></li>
         <li><a href="#waitlist" class="nav__link">Reserve</a></li>
       </ul>
 
@@ -77,7 +77,7 @@
       <li><a href="collection.html" class="mobile-nav__link">Collection</a></li>
       <li><a href="index.html#craftsmanship" class="mobile-nav__link">Craft</a></li>
       <li><a href="index.html#philosophy" class="mobile-nav__link">Story</a></li>
-      <li><a href="#" class="mobile-nav__link" data-portal>Client Portal</a></li>
+      <li><a href="vault.html" class="mobile-nav__link">Atelier Vault</a></li>
       <li><a href="#waitlist" class="mobile-nav__link">Reserve</a></li>
     </ul>
     <a href="#waitlist" class="btn-primary mobile-nav__cta">Request Private Access</a>
@@ -99,10 +99,10 @@
          FILTER BAR
     ========================================================== -->
     <nav class="filter-bar" aria-label="Filter Collection">
-      <button class="filter-bar__btn active" data-filter="all">All Editions (6)</button>
-      <button class="filter-bar__btn" data-filter="available">Available (4)</button>
-      <button class="filter-bar__btn" data-filter="sold-out">Closed Editions (1)</button>
-      <button class="filter-bar__btn" data-filter="upcoming">Studio Previews (1)</button>
+      <button class="filter-bar__btn active is-active" data-filter="all" aria-pressed="true">All Editions (6)</button>
+      <button class="filter-bar__btn" data-filter="available" aria-pressed="false">Available (4)</button>
+      <button class="filter-bar__btn" data-filter="sold-out" aria-pressed="false">Closed Editions (1)</button>
+      <button class="filter-bar__btn" data-filter="upcoming" aria-pressed="false">Studio Previews (1)</button>
     </nav>
 
     <!-- =========================================================
@@ -434,7 +434,7 @@
         <div class="footer__col">
           <span class="footer__col-title" style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); display: block; margin-bottom: 16px;">Services</span>
           <ul class="footer__links" style="list-style: none; padding: 0; margin: 0; line-height: 2.2; font-size: 13px;">
-            <li><a href="#" data-portal style="color: #DDD4CE; text-decoration: none;">Client Portal</a></li>
+            <li><a href="vault.html" style="color: #DDD4CE; text-decoration: none;">Atelier Vault</a></li>
             <li><a href="#waitlist" style="color: #DDD4CE; text-decoration: none;">Private Acquisition</a></li>
             <li><a href="index.html#craftsmanship" style="color: #DDD4CE; text-decoration: none;">Artisan Atelier</a></li>
             <li><a href="index.html#philosophy" style="color: #DDD4CE; text-decoration: none;">Design Manifesto</a></li>
@@ -510,8 +510,12 @@
 
       filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
+          filterBtns.forEach(b => {
+            b.classList.remove('active', 'is-active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active', 'is-active');
+          btn.setAttribute('aria-pressed', 'true');
 
           const filter = btn.dataset.filter;
           cards.forEach(card => {

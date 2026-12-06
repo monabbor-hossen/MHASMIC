@@ -330,7 +330,7 @@
         <li><a href="collection.html" class="nav__link">Collection</a></li>
         <li><a href="index.html#craftsmanship" class="nav__link">Craft</a></li>
         <li><a href="index.html#philosophy" class="nav__link">Story</a></li>
-        <li><a href="#" class="nav__link" data-portal>Client Portal</a></li>
+        <li><a href="vault.html" class="nav__link">Atelier Vault</a></li>
         <li><a href="#waitlist" class="nav__link">Reserve</a></li>
       </ul>
 
@@ -365,7 +365,7 @@
       <li><a href="collection.html" class="mobile-nav__link">Collection</a></li>
       <li><a href="index.html#craftsmanship" class="mobile-nav__link">Craft</a></li>
       <li><a href="index.html#philosophy" class="mobile-nav__link">Story</a></li>
-      <li><a href="#" class="mobile-nav__link" data-portal>Client Portal</a></li>
+      <li><a href="vault.html" class="mobile-nav__link">Atelier Vault</a></li>
       <li><a href="#waitlist" class="mobile-nav__link">Reserve</a></li>
     </ul>
     <a href="#waitlist" class="btn-primary mobile-nav__cta">Request Private Access</a>
@@ -584,9 +584,9 @@
                       style="width: 100%; padding: 18px; font-size: 13px;">
                 Acquire Edition — € 2,650
               </button>
-              <button class="btn-secondary" data-portal style="width: 100%; padding: 14px; font-size: 12px;">
-                Client Portal · Track Provenance
-              </button>
+              <a href="vault.html" class="btn-secondary" style="width: 100%; padding: 14px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">
+                Atelier Vault · Scan &amp; Verify Provenance
+              </a>
             </div>
 
             <!-- Trust Signals -->
@@ -760,7 +760,7 @@
       <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;">
         <a href="collection.html" style="color: var(--caramel); text-decoration: none;">Collection</a>
         <a href="index.html#craftsmanship" style="color: var(--caramel); text-decoration: none;">Craft</a>
-        <a href="#" data-portal style="color: var(--caramel); text-decoration: none;">Client Portal</a>
+        <a href="vault.html" style="color: var(--caramel); text-decoration: none;">Atelier Vault</a>
       </div>
     </div>
     <div class="container product-footer__bottom" style="display: flex; justify-content: space-between; font-size: 12px; color: #9C8B84;">
@@ -903,7 +903,8 @@
 
             if (item.status === 'closed') {
               acqBtn.textContent = 'Edition Closed · Join the Waitlist';
-              acqBtn.classList.remove('btn-primary');
+              acqBtn.setAttribute('data-acquire-disabled', 'true');
+              acqBtn.classList.remove('btn-primary', 'btn-acquire');
               acqBtn.classList.add('btn-secondary');
               acqBtn.onclick = (e) => {
                 e.preventDefault();
@@ -912,12 +913,15 @@
               };
             } else if (item.status === 'upcoming') {
               acqBtn.textContent = 'Request Private Access · Studio Preview';
+              acqBtn.setAttribute('data-acquire-disabled', 'true');
+              acqBtn.classList.remove('btn-acquire');
               acqBtn.onclick = (e) => {
                 e.preventDefault();
                 const wl = document.getElementById('waitlist');
                 if (wl) wl.scrollIntoView({ behavior: 'smooth' });
               };
             } else {
+              acqBtn.removeAttribute('data-acquire-disabled');
               acqBtn.textContent = `Acquire Edition — € ${item.price.toLocaleString('en-US')}`;
             }
           }
@@ -980,12 +984,19 @@
       const lampToggle = document.getElementById('product-lamp-toggle');
       let lampIsOn = true;
       if (lampToggle) {
-        lampToggle.addEventListener('click', () => {
+        const triggerLampToggle = () => {
           lampIsOn = window.mhasimicScene ? !window.mhasimicScene.isLampOn : !lampIsOn;
           document.body.classList.toggle('lamp-on', lampIsOn);
           document.documentElement.classList.toggle('lamp-on', lampIsOn);
           if (window.mhasimicScene) {
             window.mhasimicScene.toggleLampLight(lampIsOn);
+          }
+        };
+        lampToggle.addEventListener('click', triggerLampToggle);
+        lampToggle.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerLampToggle();
           }
         });
       }

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" class="lamp-on">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Atelier Vault — Scan your mhasmic edition QR tag or verify serial provenance, crafting milestones, and private collector services." />
+  <meta name="theme-color" content="#3A2E2A" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="shortcut icon" href="favicon.png" />
+  <title>Atelier Vault — mhasmic | Provenance &amp; QR Verification</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dark-mode.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body class="vault-page lamp-on">
+
+  <!-- =========================================================
+       NAVIGATION
+  ========================================================== -->
+  <header id="site-nav" role="banner">
+    <nav class="nav__container" aria-label="Primary navigation">
+      <a href="index.html" class="nav__logo" aria-label="mhasmic home"
+        style="display: flex; align-items: center; gap: 10px;">
+        <img src="assets/logo-mark.png" alt="mhasmic logo" class="nav__logo-img"
+          style="height: 34px; width: auto; display: block;" />
+        <span class="nav__logo-text">MHASMIC</span>
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="collection.html" class="nav__link">Collection</a></li>
+        <li><a href="index.html#craftsmanship" class="nav__link">Craft</a></li>
+        <li><a href="index.html#philosophy" class="nav__link">Story</a></li>
+        <li><a href="vault.html" class="nav__link is-active active" aria-current="page">Atelier Vault</a></li>
+        <li><a href="index.html#waitlist" class="nav__link">Reserve</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button id="lamp-toggle-btn" class="lamp-toggle is-active" aria-pressed="true"
+          aria-label="Toggle ambient 3D lamp lighting" title="Toggle ambient lighting &amp; theme">
+          <span class="lamp-toggle-dot"></span>
+          <span class="lamp-toggle-text">Lamp On</span>
+        </button>
+
+        <a href="index.html#waitlist" class="btn-primary btn--small nav__cta">Request Private Access</a>
+        <button class="nav__cart-toggle" aria-label="Open cart" aria-controls="cart-drawer" aria-expanded="false">
+          <span class="nav__cart-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 01-8 0" />
+            </svg>
+          </span>
+          <span class="nav__cart-count" aria-live="polite" data-count="0">0</span>
+        </button>
+        <button class="nav__menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span class="nav__hamburger"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <div id="mobile-nav" class="mobile-nav" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <ul class="mobile-nav__links" role="list">
+      <li><a href="collection.html" class="mobile-nav__link">Collection</a></li>
+      <li><a href="index.html#craftsmanship" class="mobile-nav__link">Craft</a></li>
+      <li><a href="index.html#philosophy" class="mobile-nav__link">Story</a></li>
+      <li><a href="vault.html" class="mobile-nav__link">Atelier Vault</a></li>
+      <li><a href="index.html#waitlist" class="mobile-nav__link">Reserve</a></li>
+    </ul>
+    <a href="index.html#waitlist" class="btn-primary mobile-nav__cta">Request Private Access</a>
+  </div>
+
+  <main id="main-content" role="main">
+
+    <!-- =========================================================
+         ATELIER VAULT WORKSPACE
+    ========================================================== -->
+    <section class="section-vault" aria-labelledby="vault-page-title">
+      <div class="container">
+
+        <!-- Breadcrumb & Compact Studio Header -->
+        <nav class="vault-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Atelier</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="vault-breadcrumb__current" aria-current="page">Atelier Vault</li>
+          </ol>
+        </nav>
+
+        <header class="vault-studio-header">
+          <div class="vault-studio-header__intro">
+            <span class="section-overline">Provenance &amp; QR Authentication</span>
+            <h1 id="vault-page-title" class="vault-studio-header__title">Atelier Vault</h1>
+          </div>
+          <p class="vault-studio-header__sub">
+            Scan the provenance QR tag beneath your walnut pedestal or enter an edition serial to review timber lot origin, craft milestones, and private care services.
+          </p>
+        </header>
+
+        <!-- Primary 2-Column Atelier Verification Grid -->
+        <div class="vault-layout">
+
+          <!-- LEFT COLUMN: Optical QR Stage & Serial Console -->
+          <div class="vault-stage-col">
+            <div class="vault-console">
+
+              <!-- Top Bar: Label + Segmented Mode Toggle -->
+              <div class="vault-console__topbar">
+                <span class="vault-console__label">Authentication Console</span>
+                <div class="vault-tabs" role="tablist" aria-label="Verification method">
+                  <button type="button" class="vault-tab is-active" id="tab-qr" role="tab" aria-selected="true"
+                    aria-controls="panel-qr">
+                    QR Scan
+                  </button>
+                  <button type="button" class="vault-tab" id="tab-serial" role="tab" aria-selected="false"
+                    aria-controls="panel-serial">
+                    Serial Code
+                  </button>
+                </div>
+              </div>
+
+              <!-- TAB 1: Optical QR Scanner Stage -->
+              <div id="panel-qr" class="vault-tab-panel is-active" role="tabpanel" aria-labelledby="tab-qr">
+                <div class="vault-qr-stage" id="vault-qr-frame">
+                  <div class="vault-qr-halo" aria-hidden="true"></div>
+                  <video id="vault-qr-video" playsinline muted aria-label="Live QR code camera preview"></video>
+                  <canvas id="vault-qr-canvas" hidden></canvas>
+
+                  <!-- Precision Reticle Corners -->
+                  <div class="vault-qr-reticle" aria-hidden="true">
+                    <span class="reticle-corner reticle-corner--tl"></span>
+                    <span class="reticle-corner reticle-corner--tr"></span>
+                    <span class="reticle-corner reticle-corner--bl"></span>
+                    <span class="reticle-corner reticle-corner--br"></span>
+                    <span class="reticle-scan-line"></span>
+                  </div>
+
+                  <!-- Idle Luxury Emblem State (also accepts drag & drop) -->
+                  <div class="vault-qr-placeholder" id="vault-qr-placeholder">
+                    <div class="vault-qr-emblem" aria-hidden="true">
+                      <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3">
+                        <rect x="6" y="6" width="14" height="14" rx="1.5" />
+                        <rect x="10.5" y="10.5" width="5" height="5" fill="currentColor" stroke="none" />
+                        <rect x="28" y="6" width="14" height="14" rx="1.5" />
+                        <rect x="32.5" y="10.5" width="5" height="5" fill="currentColor" stroke="none" />
+                        <rect x="6" y="28" width="14" height="14" rx="1.5" />
+                        <rect x="10.5" y="32.5" width="5" height="5" fill="currentColor" stroke="none" />
+                        <path d="M28 28h5v5h-5zM37 28h5v9h-5M28 37v5h9M42 41v1" stroke-linecap="square" />
+                      </svg>
+                    </div>
+                    <h2 class="vault-qr-placeholder__title">Optical QR Tag Reader</h2>
+                    <p class="vault-qr-placeholder__hint">
+                      Use your live camera or drop a photo of the engraved QR seal.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Sleek Action Dock -->
+                <div class="vault-console-dock">
+                  <button type="button" class="btn-primary btn--small vault-dock-primary" id="vault-start-scan-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                      aria-hidden="true">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                      <circle cx="12" cy="13" r="4" />
+                    </svg>
+                    <span>Activate Camera</span>
+                  </button>
+
+                  <button type="button" class="btn-secondary btn--small" id="vault-switch-cam-btn" style="display: none;">
+                    Flip Lens
+                  </button>
+
+                  <button type="button" class="btn-secondary btn--small" id="vault-stop-scan-btn" style="display: none;">
+                    Stop Camera
+                  </button>
+
+                  <label class="btn-secondary btn--small vault-upload-trigger" id="vault-qr-dropzone" for="vault-qr-file">
+                    <input type="file" id="vault-qr-file" accept="image/*" class="sr-only" />
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                      aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    <span>Upload QR Photo</span>
+                  </label>
+                </div>
+
+                <p class="vault-qr-status" id="vault-qr-status" role="status" aria-live="polite">
+                  Ready to scan. Camera operates locally in your browser.
+                </p>
+              </div>
+
+              <!-- TAB 2: Minimalist Serial Lookup -->
+              <div id="panel-serial" class="vault-tab-panel" role="tabpanel" aria-labelledby="tab-serial" hidden>
+                <form id="vault-lookup-form" class="vault-lookup-form">
+                  <div class="vault-field">
+                    <label for="vault-code-input" class="vault-field__label">Edition Serial or QR Tag</label>
+                    <input type="text" id="vault-code-input" class="vault-field__input"
+                      placeholder="MHA-SAHARA-014" required />
+                  </div>
+                  <div class="vault-field">
+                    <label for="vault-email-input" class="vault-field__label">Collector Email <span class="vault-optional">(Optional)</span></label>
+                    <input type="email" id="vault-email-input" class="vault-field__input"
+                      placeholder="collector@private.com" />
+                  </div>
+                  <button type="submit" class="btn-primary vault-lookup-submit">
+                    <span>Verify in Registry</span>
+                  </button>
+                </form>
+              </div>
+
+              <!-- Bottom Strip: Quick Sample Editions -->
+              <div class="vault-samples">
+                <span class="vault-samples__label">Archive Samples</span>
+                <div class="vault-samples__list" role="group" aria-label="Sample edition codes">
+                  <button type="button" class="vault-sample-chip is-active" data-sample-code="MHA-SAHARA-014">Sahara #14</button>
+                  <button type="button" class="vault-sample-chip" data-sample-code="UMBRA-007">Umbra #07</button>
+                  <button type="button" class="vault-sample-chip" data-sample-code="VELA-003">Vela #03</button>
+                  <button type="button" class="vault-sample-chip" data-sample-code="LUMA-019">Luma #19</button>
+                  <button type="button" class="vault-sample-chip" data-sample-code="SOLUM-088">Solum #88</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Open Editorial Provenance Dossier -->
+          <div class="vault-dossier-col" id="vault-dossier" aria-live="polite">
+
+            <div class="vault-dossier__meta-bar">
+              <span class="vault-status-badge" id="vault-res-status">Registered in Private Collection</span>
+              <code class="vault-tag-pill" id="vault-res-code">MHA-SAHARA-014</code>
+            </div>
+
+            <h2 class="vault-dossier__title" id="vault-res-name">Lumina Sahara — Edition 14/100</h2>
+            <p class="vault-dossier__subtitle" id="vault-res-subtitle">Cellular Wave Silhouette · Verified Archive Entry</p>
+
+            <!-- Numbered Architectural Provenance Ledger -->
+            <ul class="craft-specs-list vault-ledger" role="list">
+              <li class="craft-spec-row">
+                <span class="craft-spec-row__num">01</span>
+                <span class="craft-spec-row__title">Timber Lot</span>
+                <span class="craft-spec-row__meta" id="vault-res-wood">American Black Walnut · Lot #AW-26-04</span>
+              </li>
+              <li class="craft-spec-row">
+                <span class="craft-spec-row__num">02</span>
+                <span class="craft-spec-row__title">Optical Canopy</span>
+                <span class="craft-spec-row__meta" id="vault-res-shade">Translucent Matte Cellular Wave Resin · #CW-14</span>
+              </li>
+              <li class="craft-spec-row">
+                <span class="craft-spec-row__num">03</span>
+                <span class="craft-spec-row__title">LED Engine</span>
+                <span class="craft-spec-row__meta" id="vault-res-led">24-bit Full-Spectrum · 16.7M Combinations</span>
+              </li>
+              <li class="craft-spec-row">
+                <span class="craft-spec-row__num">04</span>
+                <span class="craft-spec-row__title">Tactile Control</span>
+                <span class="craft-spec-row__meta" id="vault-res-control">Base Power Switch · Dual Capacitive Touch</span>
+              </li>
+            </ul>
+
+            <!-- 5-Stage Craft & Custody Chronology -->
+            <div class="vault-timeline-wrap">
+              <span class="vault-section-label">Craft &amp; Custody Chronology</span>
+              <div class="vault-timeline" id="vault-timeline"></div>
+            </div>
+
+            <!-- Certificate Seal Row -->
+            <div class="vault-seal-row">
+              <div class="vault-seal-row__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              </div>
+              <div class="vault-seal-row__text">
+                <strong>Archival Certificate of Authenticity</strong>
+                <span id="vault-res-cert">Registry Seal: MHAS-VAULT-2026-014 · Signed by Master Artisan</span>
+              </div>
+            </div>
+
+            <!-- Primary Actions -->
+            <div class="vault-dossier__actions">
+              <a href="product.html?id=lumina-sahara" class="btn-primary" id="vault-inspect-link">
+                Inspect 3D Piece
+              </a>
+              <button type="button" class="btn-secondary" id="vault-download-cert-btn">
+                Save Provenance Record
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- =====================================================
+             ARCHITECTURAL CARE & PRIVATE CONCIERGE BAND
+        ====================================================== -->
+        <div class="vault-concierge-band">
+
+          <div class="vault-care-col">
+            <span class="section-overline">Atelier Care &amp; Ritual</span>
+            <h2 class="vault-band-heading">Preserving Solid Timber &amp; Light</h2>
+            <ul class="craft-specs-list vault-care-list" role="list">
+              <li class="vault-care-item">
+                <span class="craft-spec-row__num">01</span>
+                <div>
+                  <strong class="vault-care-item__title">Dual Capacitive &amp; Switch Control</strong>
+                  <p class="vault-care-item__copy">
+                    Isolate power cleanly via the physical base toggle. Tap the tone node to cycle curated hues across the 16.7M-color LED engine, and step luminance across 25%–100%.
+                  </p>
+                </div>
+              </li>
+              <li class="vault-care-item">
+                <span class="craft-spec-row__num">02</span>
+                <div>
+                  <strong class="vault-care-item__title">Annual Beeswax Conditioning</strong>
+                  <p class="vault-care-item__copy">
+                    Dust with untreated dry microfiber. Once a year, rub a light veil of natural beeswax balm along the walnut or oak grain to maintain satin depth.
+                  </p>
+                </div>
+              </li>
+              <li class="vault-care-item">
+                <span class="craft-spec-row__num">03</span>
+                <div>
+                  <strong class="vault-care-item__title">Friction-Fit Canopy Handling</strong>
+                  <p class="vault-care-item__copy">
+                    Lift the translucent matte shade straight upward from the spindle and wipe dry with soft cotton—never use alcohol or abrasive agents.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="vault-concierge-col">
+            <span class="section-overline">Private Concierge</span>
+            <h2 class="vault-band-heading">Care &amp; Provenance Transfer</h2>
+            <p class="vault-concierge-col__desc">
+              Schedule complimentary annual walnut re-waxing, touch recalibration, or register a collector-to-collector custody transfer.
+            </p>
+
+            <form id="vault-concierge-form" class="vault-concierge-form">
+              <input type="hidden" id="vault-service-type" value="Timber Re-Waxing &amp; Care" />
+
+              <div class="vault-service-pills" role="radiogroup" aria-label="Concierge service type">
+                <button type="button" class="vault-service-pill is-active" role="radio" aria-checked="true"
+                  data-service="Timber Re-Waxing &amp; Care">
+                  Timber Re-Waxing
+                </button>
+                <button type="button" class="vault-service-pill" role="radio" aria-checked="false"
+                  data-service="Optical &amp; Touch Calibration">
+                  Optical Calibration
+                </button>
+                <button type="button" class="vault-service-pill" role="radio" aria-checked="false"
+                  data-service="Provenance Ownership Transfer">
+                  Ownership Transfer
+                </button>
+              </div>
+
+              <div class="vault-concierge-fields">
+                <div class="vault-field">
+                  <label for="vault-service-serial" class="vault-field__label">Edition Serial</label>
+                  <input type="text" id="vault-service-serial" class="vault-field__input" value="MHA-SAHARA-014"
+                    required />
+                </div>
+                <div class="vault-field">
+                  <label for="vault-service-email" class="vault-field__label">Collector Email</label>
+                  <input type="email" id="vault-service-email" class="vault-field__input"
+                    placeholder="collector@private.com" required />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-secondary vault-concierge-submit">
+                <span>Log Atelier Request</span>
+              </button>
+              <p class="vault-concierge-feedback" id="vault-concierge-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER (Unified with Homepage .site-footer)
+  ========================================================== -->
+  <footer id="site-footer" class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo" aria-label="mhasmic home"
+            style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+            <img src="assets/logo-mark.png" alt="mhasmic logo"
+              style="height: 38px; width: auto; filter: drop-shadow(0 0 12px rgba(217, 117, 50, 0.4));" />
+            <span
+              style="font-family: var(--font-heading); font-size: 1.5rem; letter-spacing: 0.15em; color: var(--ivory); text-transform: uppercase;">mhasmic</span>
+          </a>
+          <p class="footer__tagline">Sculpted lighting.<br />Made by hand, one at a time.</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <ul role="list">
+            <li><a href="collection.html" class="footer__nav-link">Collection</a></li>
+            <li><a href="index.html#craftsmanship" class="footer__nav-link">Craft</a></li>
+            <li><a href="index.html#philosophy" class="footer__nav-link">Story</a></li>
+            <li><a href="index.html#waitlist" class="footer__nav-link">Reserve</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__info">
+          <ul role="list">
+            <li><a href="vault.html" class="footer__nav-link">Atelier Vault &amp; QR Scan</a></li>
+            <li><a href="product.html?id=lumina-sahara" class="footer__nav-link">Lumina Sahara</a></li>
+            <li><a href="product.html?id=umbra-01" class="footer__nav-link">Umbra No.1</a></li>
+            <li><a href="index.html#waitlist" class="footer__nav-link">Private Consultation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__social">
+          <p class="footer__social-label">Atelier Concierge</p>
+          <p class="footer__tagline" style="margin-bottom: 0;">
+            concierge@mhasmic.com<br />
+            Zurich · Milan · Tokyo
+          </p>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 mhasmic. Artisan-made. Limited edition. Yours.</p>
+        <div class="footer__legal">
+          <a href="vault.html" class="footer__legal-link">Provenance Registry</a>
+          <a href="collection.html" class="footer__legal-link">All Editions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CART DRAWER
+  ========================================================== -->
+  <div id="cart-overlay" class="cart-overlay" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer" role="complementary" aria-label="Cart" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your Selection</h2>
+      <button class="cart-drawer__close" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="cart-drawer__body">
+      <div class="cart-drawer__empty" id="cart-empty">
+        <p>No pieces selected.</p>
+        <a href="collection.html" class="btn-secondary cart-drawer__browse">Explore Collection</a>
+      </div>
+      <ul class="cart-drawer__items" id="cart-items" role="list"></ul>
+    </div>
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__total">
+        <span>Total</span>
+        <span id="cart-total">—</span>
+      </div>
+      <button class="btn-primary cart-drawer__checkout" style="width: 100%;" disabled>
+        Secure Your Piece
+      </button>
+      <p class="cart-drawer__note">
+        All acquisitions are handled through white-glove private consultation.
+      </p>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       SCRIPTS
+  ========================================================== -->
+  <script src="js/catalog.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/jsQR.js"></script>
+  <script src="js/portal.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/init.js"></script>
+</body>
+
+</html>

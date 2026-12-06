@@ -66,21 +66,21 @@
   ───────────────────────────────────────── */
   function updateActiveNavLink() {
     const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const navLinks = document.querySelectorAll('.nav__links a[href^="#"], .nav-links a[href^="#"]');
     if (!navLinks.length) return;
 
     let currentSection = '';
     sections.forEach(function (section) {
       const rect = section.getBoundingClientRect();
-      if (rect.top <= 120 && rect.bottom >= 120) {
+      if (rect.top <= 140 && rect.bottom >= 140) {
         currentSection = section.id;
       }
     });
 
     navLinks.forEach(function (link) {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === '#' + currentSection) {
-        link.classList.add('active');
+      link.classList.remove('active', 'is-active');
+      if (currentSection && link.getAttribute('href') === '#' + currentSection) {
+        link.classList.add('active', 'is-active');
       }
     });
   }
@@ -92,14 +92,19 @@
     document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
       anchor.addEventListener('click', function (e) {
         const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
+        if (targetId === '#') {
+          e.preventDefault();
+          return;
+        }
         const target = document.querySelector(targetId);
         if (!target) return;
         e.preventDefault();
-        // Close mobile nav if open
-        const nav = document.querySelector('nav, .nav');
-        if (nav && nav.classList.contains('nav--open')) {
-          nav.classList.remove('nav--open');
+
+        const mobileNav = document.getElementById('mobile-nav');
+        if (mobileNav && mobileNav.classList.contains('is-open')) {
+          mobileNav.classList.remove('is-open');
+          mobileNav.setAttribute('aria-hidden', 'true');
+          mobileNav.setAttribute('inert', '');
           document.body.style.overflow = '';
         }
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -286,7 +291,6 @@
     initScarcityCounter();
     initFadeUpObserver();
     initKeyboardNav();
-    initWaitlistForm();
   });
 
 })();

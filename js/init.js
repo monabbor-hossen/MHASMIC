@@ -68,8 +68,14 @@
 
     /* ─── 1. Wire Acquisition ("Acquire Edition") Buttons (Delegated) ─── */
     document.addEventListener('click', (e) => {
+      const browseBtn = e.target.closest('.cart-drawer__browse');
+      if (browseBtn && window.mhasimicCart && window.mhasimicCart.isOpen) {
+        window.mhasimicCart.close();
+        return;
+      }
+
       const btn = e.target.closest('.btn-acquire, [data-product-id], .featured-card__acquire, .hero__cta');
-      if (btn && !btn.closest('#cart-drawer') && !btn.closest('.cart-drawer')) {
+      if (btn && !btn.closest('#cart-drawer') && !btn.closest('.cart-drawer') && !btn.hasAttribute('data-acquire-disabled')) {
         e.preventDefault();
         const prodId = btn.dataset.productId || 'lumina-sahara';
         const catalogSource = (typeof window !== 'undefined' && window.MHASMIC_CATALOG) ? window.MHASMIC_CATALOG : MHASMIC_CATALOG;
@@ -94,7 +100,7 @@
       document.querySelectorAll('.nav__cart-count, .nav-cart-count, .cart-count').forEach(el => {
         el.textContent = count;
         el.setAttribute('data-count', count);
-        el.style.opacity = count > 0 ? '1' : '0.4';
+        el.style.opacity = count > 0 ? '1' : '0';
       });
     }
 
@@ -136,27 +142,15 @@
         e.preventDefault();
         if (!window.mhasimicCart || window.mhasimicCart.items.length === 0) return;
 
-        // Luxury Acquisition modal alert
-        const subtotal = window.mhasimicCart.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
-        const pieces = window.mhasimicCart.items.map(i => `${i.name} (${i.edition})`).join(', ');
+        const subtotal = window.mhasimicCart.items.reduce((sum, i) => sum + (Number(i.price) || 0) * (i.quantity || 1), 0);
+        const pieces = window.mhasimicCart.items
+          .map(i => `${i.name}${i.edition ? ` (${i.edition})` : ''}${i.quantity > 1 ? ` × ${i.quantity}` : ''}`)
+          .join(', ');
+        const referenceId = 'MHA-REQ-' + Math.floor(100000 + Math.random() * 900000);
 
-        const confirmationMsg = `
-✦ MHASMIC ATELIER ACQUISITION REQUEST ✦
-
-Thank you for choosing to acquire:
-${pieces}
-
-Total Allocation: € ${subtotal.toLocaleString('en-US')}
-
-Our private concierge will contact you within 2 hours to confirm your numbered provenance certificate and custom crate logistics.
-        `;
-        alert(confirmationMsg);
-
-        // Reset cart and close drawer
-        window.mhasimicCart.items = [];
-        window.mhasimicCart.render();
+        window.mhasimicCart.clear();
+        window.mhasimicCart.showConfirmation(referenceId, pieces, subtotal);
         updateAllCartCounts();
-        window.mhasimicCart.close();
       }
     });
 
@@ -174,7 +168,11 @@ Our private concierge will contact you within 2 hours to confirm your numbered p
         if (mobileNav.contains(focused)) {
           focused.blur();
         }
-        menuToggle.focus();
+        try {
+          menuToggle.focus({ preventScroll: true });
+        } catch (err) {
+          menuToggle.focus();
+        }
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.classList.remove('active');
         mobileNav.classList.remove('is-open');
@@ -216,9 +214,33 @@ Our private concierge will contact you within 2 hours to confirm your numbered p
 
     /* ─── 5. Wire Interactive Lamp Controls & 3D Toolbar ─── */
     const lampToggles = document.querySelectorAll('.lamp-toggle, #lamp-toggle-btn, #tool-lamp-toggle, [data-lamp-toggle]');
-    let lampGlobalState = window.mhasmicScene
-      ? window.mhasmicScene.isLampOn
-      : document.body.classList.contains('lamp-on');
+    const applyStaticLampState = (isOn) => {
+      document.body.classList.toggle('lamp-on', isOn);
+      document.documentElement.classList.toggle('lamp-on', isOn);
+      document.querySelectorAll('#lamp-toggle-btn .lamp-toggle-text, #tool-lamp-toggle .lamp-toggle-text').forEach(el => {
+        el.textContent = isOn ? 'Lamp On' : 'Lamp Off';
+      });
+      lampToggles.forEach(t => {
+        t.classList.toggle('is-active', isOn);
+        t.setAttribute('aria-pressed', String(isOn));
+      });
+      try {
+        localStorage.setItem('mhasmic_lamp_on', JSON.stringify(isOn));
+      } catch (err) {}
+    };
+
+    let lampGlobalState = true;
+    if (window.mhasmicScene) {
+      lampGlobalState = window.mhasmicScene.isLampOn;
+    } else {
+      try {
+        const savedLamp = localStorage.getItem('mhasmic_lamp_on');
+        lampGlobalState = savedLamp !== null ? JSON.parse(savedLamp) !== false : document.body.classList.contains('lamp-on');
+      } catch (err) {
+        lampGlobalState = document.body.classList.contains('lamp-on');
+      }
+      applyStaticLampState(lampGlobalState);
+    }
 
     lampToggles.forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -229,15 +251,7 @@ Our private concierge will contact you within 2 hours to confirm your numbered p
         if (window.mhasmicScene) {
           window.mhasmicScene.toggleLampLight(lampGlobalState);
         } else {
-          document.body.classList.toggle('lamp-on', lampGlobalState);
-          document.documentElement.classList.toggle('lamp-on', lampGlobalState);
-          document.querySelectorAll('#lamp-toggle-btn .lamp-toggle-text, #tool-lamp-toggle .lamp-toggle-text').forEach(el => {
-            el.textContent = lampGlobalState ? 'Lamp On' : 'Lamp Off';
-          });
-          lampToggles.forEach(t => {
-            t.classList.toggle('is-active', lampGlobalState);
-            t.setAttribute('aria-pressed', lampGlobalState);
-          });
+          applyStaticLampState(lampGlobalState);
         }
       });
     });
@@ -386,41 +400,64 @@ Our private concierge will contact you within 2 hours to confirm your numbered p
     window.addEventListener('mhasmic:brightnessChanged', syncCraftConsole);
     syncCraftConsole();
 
-    /* ─── 7. Waitlist Forms Handling ─── */
-    document.querySelectorAll('.waitlist-form, [data-waitlist]').forEach(form => {
+    /* ─── 7. Waitlist Forms Handling (Unified across index, collection, product) ─── */
+    document.querySelectorAll('#waitlist-form, .waitlist__form, .waitlist-form, form[data-waitlist]').forEach(form => {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const input = form.querySelector('input[type="email"]');
         const submitBtn = form.querySelector('button[type="submit"]');
+        const email = input ? input.value.trim() : '';
+        const isValid = window.MhasmicUtils
+          ? window.MhasmicUtils.isValidEmail(email)
+          : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-        if (!input || !input.value) return;
+        const existingError = form.parentElement.querySelector('.waitlist-error');
+        if (existingError) existingError.remove();
 
-        submitBtn.disabled = true;
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Allocating...';
+        if (!isValid) {
+          const errNote = document.createElement('p');
+          errNote.className = 'waitlist-error';
+          errNote.setAttribute('role', 'alert');
+          errNote.style.cssText = 'color: #e06c53; font-size: 13px; letter-spacing: 0.5px; margin-top: 12px; font-family: var(--font-body);';
+          errNote.textContent = 'Please enter a valid email address for your private invitation.';
+          form.parentElement.appendChild(errNote);
+          if (input) input.focus();
+          return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.dataset.originalText = submitBtn.textContent;
+          submitBtn.textContent = 'Allocating...';
+        }
 
         setTimeout(() => {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Access Requested ✓';
-          input.value = '';
-
-          let note = form.parentElement.querySelector('.waitlist-confirmation');
-          if (!note) {
-            note = document.createElement('p');
-            note.className = 'waitlist-confirmation';
-            note.style.color = 'var(--amber, #D97532)';
-            note.style.fontSize = '13px';
-            note.style.letterSpacing = '1px';
-            note.style.marginTop = '16px';
-            note.style.fontFamily = 'var(--font-body)';
-            form.parentElement.appendChild(note);
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Access Requested ✓';
           }
-          note.textContent = 'Your invitation has been cataloged. You will be privately alerted.';
+          if (input) input.value = '';
+
+          const staticSuccess = document.getElementById('waitlist-success');
+          if (staticSuccess && form.id === 'waitlist-form') {
+            staticSuccess.hidden = false;
+          } else {
+            let note = form.parentElement.querySelector('.waitlist-confirmation');
+            if (!note) {
+              note = document.createElement('p');
+              note.className = 'waitlist-confirmation';
+              note.style.cssText = 'color: var(--amber, #D97532); font-size: 13px; letter-spacing: 1px; margin-top: 16px; font-family: var(--font-body);';
+              form.parentElement.appendChild(note);
+            }
+            note.textContent = 'Your invitation has been cataloged. You will be privately alerted.';
+          }
 
           setTimeout(() => {
-            submitBtn.textContent = originalText;
+            if (submitBtn && submitBtn.dataset.originalText) {
+              submitBtn.textContent = submitBtn.dataset.originalText;
+            }
           }, 3500);
-        }, 600);
+        }, 450);
       });
     });
 

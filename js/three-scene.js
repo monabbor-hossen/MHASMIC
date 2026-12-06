@@ -47,6 +47,16 @@ class MhasmicScene {
     this.currentKelvin = 2200;
     this.brightness = 1.0;
 
+    try {
+      const savedLamp = localStorage.getItem('mhasmic_lamp_on');
+      if (savedLamp !== null) this.isLampOn = JSON.parse(savedLamp) !== false;
+      const savedBrightness = localStorage.getItem('mhasmic_lamp_brightness');
+      if (savedBrightness !== null) {
+        const b = parseFloat(JSON.parse(savedBrightness));
+        if (!isNaN(b) && b >= 0.25 && b <= 1.0) this.brightness = b;
+      }
+    } catch (e) {}
+
     // Illumination Spectrum Colors (Matched to Physical Prototype)
     this.lampColors = {
       amber: {
@@ -147,6 +157,13 @@ class MhasmicScene {
       }
     };
     this.currentColorKey = 'amber';
+    try {
+      const savedColor = localStorage.getItem('mhasmic_lamp_color');
+      const parsedColor = savedColor ? JSON.parse(savedColor) : null;
+      if (parsedColor && this.lampColors[parsedColor]) {
+        this.currentColorKey = parsedColor;
+      }
+    } catch (e) {}
     this.shadeTextures = {};
     this.tableGlowMat = null;
 
@@ -197,6 +214,23 @@ class MhasmicScene {
       document.querySelectorAll('.touch-illuminate-widget, .lamp-toggle, #tool-lamp-toggle').forEach(btn => {
         btn.classList.toggle('is-active', this.isLampOn);
         btn.setAttribute('aria-pressed', this.isLampOn);
+      });
+      const initColorCfg = this.lampColors[this.currentColorKey];
+      if (initColorCfg) {
+        document.querySelectorAll('.lamp-color-dot, [data-lamp-color]').forEach(dot => {
+          dot.classList.toggle('is-active', dot.dataset.lampColor === this.currentColorKey);
+        });
+        document.querySelectorAll('#kelvin-label, #current-color-label, .current-color-name').forEach(label => {
+          label.textContent = initColorCfg.name;
+        });
+      }
+      const initPct = Math.round(this.brightness * 100);
+      document.querySelectorAll('.brightness-level-label').forEach(el => {
+        el.textContent = `${initPct}%`;
+      });
+      document.querySelectorAll('.brightness-step-btn').forEach(btn => {
+        const val = parseFloat(btn.dataset.brightness);
+        btn.classList.toggle('is-active', Math.abs(val - this.brightness) < 0.05);
       });
     } else if ('IntersectionObserver' in window) {
       const visObserver = new IntersectionObserver((entries) => {
@@ -908,6 +942,7 @@ class MhasmicScene {
       });
 
       this.setBackdropColor(this.isLampOn ? this.currentColorKey : 'gallery');
+      try { localStorage.setItem('mhasmic_lamp_on', JSON.stringify(this.isLampOn)); } catch (e) {}
 
       window.dispatchEvent(new CustomEvent('mhasmic:lampToggled', { detail: { isOn: this.isLampOn, color: this.currentColorKey } }));
     }
@@ -1025,6 +1060,7 @@ class MhasmicScene {
       document.querySelectorAll('#tool-lamp-toggle .lamp-toggle-text').forEach(el => {
         el.textContent = 'Lamp On';
       });
+      try { localStorage.setItem('mhasmic_lamp_color', JSON.stringify(colorKey)); } catch (e) {}
 
       window.dispatchEvent(new CustomEvent('mhasmic:colorChanged', { detail: { color: colorKey, config: c } }));
     }
@@ -1082,6 +1118,7 @@ class MhasmicScene {
         const val = parseFloat(btn.dataset.brightness);
         btn.classList.toggle('is-active', Math.abs(val - this.brightness) < 0.05);
       });
+      try { localStorage.setItem('mhasmic_lamp_brightness', JSON.stringify(this.brightness)); } catch (e) {}
       window.dispatchEvent(new CustomEvent('mhasmic:brightnessChanged', { detail: { brightness: this.brightness } }));
     }
   }

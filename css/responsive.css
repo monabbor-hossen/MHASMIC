@@ -11,6 +11,7 @@ html,
 body {
   overflow-x: clip !important;
   max-width: 100%;
+  width: 100%;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -19,6 +20,7 @@ section,
 header,
 footer {
   max-width: 100%;
+  overflow-x: clip;
 }
 
 img,
@@ -33,6 +35,7 @@ svg {
 }
 
 /* Prevent flex/grid blowout from long copy or inline widgets */
+.container,
 .container > *,
 .hero__container > *,
 .featured-card > *,
@@ -41,8 +44,17 @@ svg {
 .craft-block > *,
 .specs-grid > *,
 .product-layout > *,
-#related-editions-grid > * {
+#related-editions-grid > *,
+.vault-layout > *,
+.vault-concierge-band > *,
+.vault-studio-header > *,
+.vault-concierge-fields > *,
+.vault-care-item > *,
+.footer__grid > *,
+.product-card > * {
   min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 /* Override components.css .btn-acquire { width: 100% } inside multi-button desktop rows */
@@ -288,6 +300,11 @@ svg {
     gap: 24px !important;
   }
 
+  /* Prevent card actions overflowing on mid-width tablets */
+  .product-card__actions {
+    flex-wrap: wrap;
+  }
+
   /* Collection Page grid */
   .collection-page-grid {
     gap: 32px;
@@ -329,10 +346,13 @@ svg {
   }
 
   .craft-block--text-left .craft-block__text,
-  .craft-block--text-right .craft-block__text,
+  .craft-block--text-right .craft-block__text {
+    order: 1 !important;
+  }
+
   .craft-block--text-left .craft-block__media,
   .craft-block--text-right .craft-block__media {
-    order: unset !important;
+    order: 2 !important;
   }
 
   /* Featured section: 1 column */
@@ -405,6 +425,24 @@ svg {
     padding: 56px 0 32px !important;
   }
 
+  .footer__grid,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 2rem !important;
+  }
+
+  /* Preserve header clearance on dedicated subpages */
+  .page-hero {
+    height: auto !important;
+    min-height: 220px !important;
+    padding: calc(var(--nav-height, 60px) + 2rem) 1.25rem 2.5rem !important;
+  }
+
+  .section-vault {
+    padding-top: calc(var(--nav-height, 60px) + 1.5rem) !important;
+    padding-bottom: 3.75rem !important;
+  }
+
   /* Hero Section */
   .hero {
     min-height: auto !important;
@@ -412,13 +450,23 @@ svg {
     padding-bottom: 2.5rem !important;
   }
 
-  /* Mobile order: 3D model stage on top, editorial content below */
+  /* Mobile order: 3D model stage on top, editorial content centered cleanly below */
+  .hero__container {
+    gap: 1.75rem !important;
+  }
+
   .hero__col-right {
     order: -1;
   }
 
   .hero__col-left {
     order: 1;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .hero__badge-wrap {
+    justify-content: center !important;
   }
 
   .hero__headline,
@@ -436,6 +484,7 @@ svg {
   .hero-subtext {
     font-size: 14px !important;
     line-height: 1.65 !important;
+    margin-inline: auto !important;
   }
 
   .hero__actions {
@@ -461,16 +510,18 @@ svg {
   }
 
   .hero__meta-row {
-    flex-wrap: wrap;
-    gap: 14px 22px;
-    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    text-align: center !important;
   }
 
   /* 3D Stage on Mobile */
   .hero__stage,
   .hero-stage-card {
-    height: clamp(390px, 54vh, 490px) !important;
-    margin-top: 6px;
+    height: clamp(340px, 48vh, 450px) !important;
+    margin-top: 0;
   }
 
   .hero-circular-backdrop {
@@ -542,7 +593,7 @@ svg {
 
   .featured-card__image-wrap {
     aspect-ratio: 4 / 3 !important;
-    min-height: 230px !important;
+    min-height: 0 !important;
     max-height: 310px !important;
     padding: 48px 18px 18px !important;
   }
@@ -614,6 +665,12 @@ svg {
     grid-template-columns: 24px minmax(0, 1fr) !important;
   }
 
+  .craft-spec-row > *,
+  .vault-care-item > * {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
   .craft-spec-row__meta {
     grid-column: 2 / -1;
     text-align: left !important;
@@ -628,7 +685,20 @@ svg {
   }
 
   .craft-console-node {
-    padding: 10px 4px !important;
+    justify-content: flex-start !important;
+    min-height: 78px;
+    padding: 12px 6px !important;
+  }
+
+  /* Align Featured spec rows cleanly across all mobile widths */
+  .spec-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .spec-row dd {
+    text-align: left;
   }
 
   .craft-node__label,
@@ -675,6 +745,57 @@ svg {
     flex-direction: column !important;
   }
 
+  .collection-grid .product-card__badge {
+    top: 12px !important;
+    left: 12px !important;
+    right: 12px !important;
+  }
+
+  .collection-grid .product-card__badge .scarcity-badge {
+    max-width: 100%;
+    white-space: normal !important;
+  }
+
+  .collection-grid .product-card__status {
+    top: auto !important;
+    bottom: 12px !important;
+    left: 12px !important;
+    right: 12px !important;
+    text-align: center;
+    background: rgba(251, 249, 246, 0.86);
+    backdrop-filter: blur(6px);
+    padding: 4px 10px;
+  }
+
+  .lamp-on .collection-grid .product-card__status {
+    background: rgba(30, 23, 21, 0.84);
+  }
+
+  .collection-card__footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .collection-card__actions,
+  .product-card__actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+
+  .collection-card__actions > a,
+  .collection-card__actions > button,
+  .product-card__actions > a,
+  .product-card__actions > button {
+    flex: none !important;
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+    padding: 12px 10px !important;
+  }
+
   /* Filter bar on collection page */
   .filter-bar {
     gap: 0.65rem 1.15rem !important;
@@ -685,8 +806,8 @@ svg {
 
   /* Cart Drawer: Full viewport on mobile */
   .cart-drawer {
-    width: 100vw !important;
-    max-width: 100vw !important;
+    width: 100% !important;
+    max-width: 100% !important;
     right: 0 !important;
     left: 0 !important;
     border-radius: 0 !important;
@@ -719,6 +840,7 @@ svg {
     flex-direction: column !important;
     width: 100% !important;
     gap: 12px !important;
+    border: none !important;
   }
 
   .waitlist__input,
@@ -726,6 +848,8 @@ svg {
     width: 100% !important;
     text-align: center !important;
     font-size: 16px !important;
+    border: 1px solid var(--caramel) !important;
+    padding: 1em 1.2em !important;
   }
 
   .waitlist__submit,
@@ -768,9 +892,32 @@ svg {
     letter-spacing: 0.12em !important;
   }
 
+  .stage-overlay-bar {
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    bottom: 12px !important;
+    left: 12px !important;
+    right: 12px !important;
+    gap: 8px !important;
+  }
+
   .stage-overlay-bar,
   .stage-color-dots {
     flex-wrap: wrap !important;
+  }
+
+  .trust-signals-row {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    padding: 16px 0 !important;
+    margin-top: 24px !important;
+  }
+
+  .trust-signal {
+    flex-direction: row !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
   }
 
   .product-stage {
@@ -801,6 +948,87 @@ svg {
   #related-editions-grid {
     grid-template-columns: 1fr !important;
     gap: 20px !important;
+  }
+
+  /* Atelier Vault Mobile Refinements */
+  .vault-console {
+    padding: 16px 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .vault-qr-stage {
+    min-height: 0 !important;
+    aspect-ratio: 4 / 3 !important;
+    width: 100% !important;
+  }
+
+  .vault-dossier__actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+  }
+
+  .vault-dossier__actions > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 14px 16px !important;
+  }
+
+  .vault-care-item {
+    grid-template-columns: 24px minmax(0, 1fr) !important;
+  }
+
+  .vault-status-badge,
+  .vault-tag-pill {
+    max-width: 100% !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  /* Unified Centered Mobile Footer across all 4 pages */
+  .footer__brand {
+    display: block !important;
+    text-align: center !important;
+  }
+
+  .footer__logo {
+    justify-content: center !important;
+    margin: 0 auto 12px !important;
+  }
+
+  .footer__brand p,
+  .footer__tagline {
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+
+  .footer__col,
+  .footer__nav,
+  .footer__info,
+  .footer__social {
+    text-align: center !important;
+  }
+
+  .footer__col-title::after {
+    margin-inline: auto !important;
+  }
+
+  .footer__links,
+  .footer__social-links {
+    align-items: center !important;
+  }
+
+  .footer__bottom {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .footer__legal {
+    justify-content: center !important;
   }
 
   .product-footer__top,
@@ -950,7 +1178,7 @@ svg {
 
   .featured-card__image-wrap {
     aspect-ratio: 4 / 3 !important;
-    min-height: 210px !important;
+    min-height: 0 !important;
     max-height: 270px !important;
     padding: 46px 16px 16px !important;
   }
@@ -1047,6 +1275,52 @@ svg {
     height: 330px !important;
   }
 
+  .btn-primary,
+  .btn-secondary {
+    padding: 13px 16px !important;
+  }
+
+  .hero__meta-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .collection-card__actions,
+  .product-card__actions {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .vault-console__topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .vault-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vault-tab {
+    text-align: center;
+  }
+
+  .vault-service-pills {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .vault-console-dock {
+    flex-direction: column;
+  }
+
+  .vault-dock-primary,
+  .vault-upload-trigger {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+  }
+
   .stage-thumb {
     padding: 12px 8px !important;
     min-height: 80px !important;
@@ -1074,10 +1348,18 @@ svg {
   }
 
   .stage-overlay-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
     bottom: 10px !important;
     left: 10px !important;
     right: 10px !important;
     gap: 8px !important;
+  }
+
+  .stage-overlay-hint,
+  .explode-view-btn {
+    width: 100% !important;
+    text-align: center !important;
   }
 
   .stage-overlay-hint {
@@ -1125,7 +1407,7 @@ svg {
   /* Footer on Small Phones: Centered 1 Column across all pages */
   .footer__grid,
   .footer-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 2rem !important;
   }
 
@@ -1271,6 +1553,15 @@ svg {
     order: 0;
   }
 
+  .hero__col-left {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .hero__badge-wrap {
+    justify-content: flex-start !important;
+  }
+
   .hero__stage,
   .hero-stage-card {
     height: 270px !important;
@@ -1285,6 +1576,16 @@ svg {
     min-height: 170px !important;
     padding-top: 72px !important;
     padding-bottom: 24px !important;
+  }
+
+  .vault-layout {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20px !important;
+  }
+
+  .vault-qr-stage {
+    min-height: 190px !important;
+    aspect-ratio: 16 / 10 !important;
   }
 
   .mobile-nav {

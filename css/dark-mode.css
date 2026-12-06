@@ -249,8 +249,23 @@ body {
 }
 
 .lamp-on .cart-item-title,
+.lamp-on .cart-item__name,
+.lamp-on .cart-qty-btn,
+.lamp-on .cart-qty-value,
+.lamp-on .cart-empty__title,
+.lamp-on .cart-confirmation__title,
 .lamp-on .cart-drawer__total {
   color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .cart-item__img--placeholder {
+  color: var(--ivory, #FBF9F6);
+  background: rgba(194, 155, 122, 0.14);
+}
+
+.lamp-on .cart-confirmation__ref,
+.lamp-on .cart-confirmation__desc {
+  color: #CFC3BC;
 }
 
 .lamp-on .cart-footer,
@@ -416,6 +431,52 @@ body {
 .lamp-on .product-card__availability--closed,
 .lamp-on .product-card__closed-label {
   color: var(--caramel, #C29B7A) !important;
+}
+
+/* ─── Atelier Vault Page (vault.html) ──────────────────────── */
+.lamp-on .section-vault {
+  background: radial-gradient(ellipse at 22% 18%, rgba(217, 117, 50, 0.14) 0%, #1C1513 72%) !important;
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .vault-breadcrumb__current,
+.lamp-on .vault-studio-header__title,
+.lamp-on .vault-dossier__title,
+.lamp-on .vault-tag-pill,
+.lamp-on .vault-timeline__label,
+.lamp-on .vault-seal-row__text strong,
+.lamp-on .vault-band-heading,
+.lamp-on .vault-care-item__title,
+.lamp-on .vault-concierge-col .vault-field__input,
+.lamp-on .vault-service-pill {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .vault-studio-header__sub,
+.lamp-on .vault-timeline__date,
+.lamp-on .vault-seal-row__text span,
+.lamp-on .vault-care-item__copy,
+.lamp-on .vault-concierge-col__desc {
+  color: #CFC3BC !important;
+}
+
+.lamp-on .vault-timeline__marker {
+  background: #1C1513;
+}
+
+.lamp-on .vault-concierge-col .vault-field__input::placeholder {
+  color: rgba(251, 249, 246, 0.34);
+}
+
+.lamp-on .vault-status-badge {
+  color: #FF9C54 !important;
+  background: rgba(217, 117, 50, 0.16);
+}
+
+.lamp-on .vault-console {
+  background: radial-gradient(circle at 50% 35%, rgba(217, 117, 50, 0.18) 0%, #191310 76%);
+  border-color: rgba(194, 155, 122, 0.34);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.42);
 }
 
 /* ─── Edition Badge Adaptation ────────────────────────────── */

@@ -109,11 +109,13 @@
   color: var(--espresso, #3A2E2A);
 }
 
-.filter-bar__btn.is-active {
+.filter-bar__btn.is-active,
+.filter-bar__btn.active {
   opacity: 1;
   color: var(--espresso, #3A2E2A);
 }
-.filter-bar__btn.is-active::after {
+.filter-bar__btn.is-active::after,
+.filter-bar__btn.active::after {
   width: 100%;
 }
 
@@ -1144,5 +1146,811 @@
 @media (max-width: 480px) {
   .product-details__title {
     font-size: 30px;
+  }
+}
+
+/* ==========================================================================
+   ATELIER VAULT PAGE (vault.html)
+   Cinematic 3D Minimalism · Optical QR Console & Editorial Dossier
+   ========================================================================== */
+
+.section-vault {
+  padding: calc(var(--nav-height, 64px) + 2.25rem) 0 5.5rem;
+  background: radial-gradient(ellipse at 22% 18%, rgba(217, 117, 50, 0.08) 0%, var(--ivory, #FAF8F4) 65%);
+  transition: background 0.8s ease;
+}
+
+.vault-breadcrumb {
+  margin-bottom: 1.35rem;
+}
+
+.vault-breadcrumb ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--caramel, #B8956A);
+}
+
+.vault-breadcrumb a {
+  color: var(--caramel, #B8956A);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.vault-breadcrumb a:hover {
+  color: var(--amber, #C8692A);
+}
+
+.vault-breadcrumb__current {
+  color: var(--espresso, #2C2118);
+  font-weight: 600;
+}
+
+/* Compact Studio Header */
+.vault-studio-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1rem, 3vw, 3.5rem);
+  align-items: end;
+  padding-bottom: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid rgba(194, 155, 122, 0.25);
+}
+
+.vault-studio-header__intro .section-overline {
+  margin-bottom: 0.45rem;
+}
+
+.vault-studio-header__title {
+  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-size: clamp(2.25rem, 4.4vw, 3.6rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--espresso, #2C2118);
+  margin: 0;
+}
+
+.vault-studio-header__sub {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--color-muted, #7A6A5F);
+  max-width: 54ch;
+  margin: 0;
+}
+
+/* Primary 2-Column Atelier Layout */
+.vault-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+}
+
+.vault-stage-col {
+  position: sticky;
+  top: calc(var(--nav-height, 64px) + 24px);
+}
+
+/* Left Optical Console (Matches .craft-console-card aesthetic) */
+.vault-console {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 35%, rgba(217, 117, 50, 0.14) 0%, #1F1815 74%);
+  border: 1px solid rgba(194, 155, 122, 0.32);
+  border-radius: 4px;
+  padding: 20px 20px 18px;
+  box-shadow: 0 22px 52px rgba(20, 14, 12, 0.18);
+  color: var(--ivory, #FAF8F4);
+}
+
+.vault-console__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.vault-console__label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--caramel, #B8956A);
+}
+
+/* Frosted Mode Pill Switcher */
+.vault-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(16, 12, 10, 0.65);
+  border: 1px solid rgba(194, 155, 122, 0.28);
+}
+
+.vault-tab {
+  border: none;
+  background: transparent;
+  color: #CFC3BC;
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.vault-tab:hover {
+  color: var(--ivory, #FAF8F4);
+}
+
+.vault-tab.is-active {
+  background: var(--amber, #D97532);
+  color: var(--ivory, #FAF8F4);
+  box-shadow: 0 0 14px rgba(217, 117, 50, 0.45);
+}
+
+/* Optical QR Stage */
+.vault-qr-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 250px;
+  border-radius: 3px;
+  background: radial-gradient(circle at 50% 50%, #261D19 0%, #140F0D 100%);
+  border: 1px solid rgba(194, 155, 122, 0.22);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease;
+}
+
+.vault-qr-stage.is-dragover {
+  border-color: var(--amber, #D97532);
+  box-shadow: inset 0 0 36px rgba(217, 117, 50, 0.25);
+}
+
+.vault-qr-halo {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 117, 50, 0.22) 0%, transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#vault-qr-video {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vault-qr-placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.vault-qr-emblem {
+  color: var(--amber, #D97532);
+  margin-bottom: 12px;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 14px rgba(217, 117, 50, 0.35));
+}
+
+.vault-qr-placeholder__title {
+  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--ivory, #FAF8F4);
+  margin: 0 0 6px;
+}
+
+.vault-qr-placeholder__hint {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #C2B5AD;
+  max-width: 28ch;
+  margin: 0;
+}
+
+/* Precision Reticle Corners */
+.vault-qr-reticle {
+  position: absolute;
+  inset: 14%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.reticle-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(194, 155, 122, 0.55);
+  border-style: solid;
+  transition: border-color 0.3s ease;
+}
+
+.vault-qr-stage.is-scanning .reticle-corner {
+  border-color: var(--amber, #D97532);
+}
+
+.reticle-corner--tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.reticle-corner--tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.reticle-corner--bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.reticle-corner--br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+
+.reticle-scan-line {
+  display: none;
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--amber, #D97532), transparent);
+  box-shadow: 0 0 12px rgba(217, 117, 50, 0.85);
+  animation: vaultScanBeam 2.2s ease-in-out infinite;
+}
+
+.vault-qr-stage.is-scanning .reticle-scan-line {
+  display: block;
+}
+
+@keyframes vaultScanBeam {
+  0%, 100% { top: 8%; opacity: 0.45; }
+  50% { top: 90%; opacity: 1; }
+}
+
+/* Action Dock Below Stage */
+.vault-console-dock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vault-dock-primary,
+.vault-upload-trigger {
+  flex: 1 1 160px;
+  justify-content: center;
+}
+
+.vault-console .btn-secondary {
+  color: var(--ivory, #FAF8F4);
+  border-color: rgba(194, 155, 122, 0.42);
+  background: rgba(251, 249, 246, 0.04);
+}
+
+.vault-console .btn-secondary:hover {
+  border-color: var(--amber, #D97532);
+  color: var(--amber, #D97532);
+}
+
+.vault-qr-status {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #BFB2AA;
+  padding: 8px 12px;
+  border-left: 2px solid rgba(194, 155, 122, 0.45);
+  background: rgba(16, 12, 10, 0.42);
+}
+
+.vault-qr-status[data-tone="success"] {
+  border-left-color: #34a872;
+  color: #d7efe2;
+}
+
+.vault-qr-status[data-tone="error"],
+.vault-qr-status[data-tone="warning"] {
+  border-left-color: var(--amber, #D97532);
+  color: #f6d5be;
+}
+
+/* Minimalist Serial Form (Tab 2) */
+.vault-lookup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px 4px 8px;
+}
+
+.vault-field__label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--caramel, #B8956A);
+  margin-bottom: 6px;
+}
+
+.vault-optional {
+  font-weight: 400;
+  opacity: 0.65;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.vault-field__input {
+  width: 100%;
+  padding: 11px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(194, 155, 122, 0.42);
+  color: var(--ivory, #FAF8F4);
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.25s ease;
+}
+
+.vault-field__input::placeholder {
+  color: rgba(250, 248, 244, 0.32);
+}
+
+.vault-field__input:focus {
+  border-bottom-color: var(--amber, #D97532);
+}
+
+.vault-lookup-submit {
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* Sample Edition Micro-Pills */
+.vault-samples {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(194, 155, 122, 0.2);
+}
+
+.vault-samples__label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--caramel, #B8956A);
+}
+
+.vault-samples__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vault-sample-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(194, 155, 122, 0.3);
+  background: rgba(251, 249, 246, 0.03);
+  color: #D9CEC8;
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.vault-sample-chip:hover {
+  border-color: var(--caramel, #B8956A);
+  color: var(--ivory, #FAF8F4);
+}
+
+.vault-sample-chip.is-active {
+  border-color: var(--amber, #D97532);
+  background: rgba(217, 117, 50, 0.2);
+  color: var(--ivory, #FAF8F4);
+}
+
+/* Right Column: Open Editorial Provenance Dossier */
+.vault-dossier-col {
+  min-width: 0;
+}
+
+.vault-dossier__meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vault-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(217, 117, 50, 0.14);
+  border: 1px solid rgba(217, 117, 50, 0.45);
+  color: var(--amber, #C8692A);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.vault-status-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber, #D97532);
+  box-shadow: 0 0 8px rgba(217, 117, 50, 0.7);
+}
+
+.vault-tag-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--espresso, #2C2118);
+  padding: 4px 10px;
+  border: 1px solid rgba(194, 155, 122, 0.35);
+  border-radius: 2px;
+}
+
+.vault-dossier__title {
+  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--espresso, #2C2118);
+  margin: 0 0 6px;
+}
+
+.vault-dossier__subtitle {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--caramel, #B8956A);
+  margin: 0 0 22px;
+}
+
+.vault-ledger {
+  margin: 0 0 26px;
+}
+
+.vault-section-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--caramel, #B8956A);
+  margin-bottom: 14px;
+}
+
+/* Refined Craft & Custody Timeline */
+.vault-timeline {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 24px;
+}
+
+.vault-timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: rgba(194, 155, 122, 0.32);
+}
+
+.vault-timeline__step {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.vault-timeline__step:last-child {
+  margin-bottom: 0;
+}
+
+.vault-timeline__marker {
+  position: absolute;
+  left: -24px;
+  top: 4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ivory, #FAF8F4);
+  border: 1.5px solid var(--caramel, #B8956A);
+}
+
+.vault-timeline__step.is-complete .vault-timeline__marker {
+  background: var(--caramel, #B8956A);
+}
+
+.vault-timeline__step.is-active .vault-timeline__marker {
+  background: var(--amber, #D97532);
+  border-color: var(--amber, #D97532);
+  box-shadow: 0 0 10px rgba(217, 117, 50, 0.65);
+}
+
+.vault-timeline__label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--espresso, #2C2118);
+}
+
+.vault-timeline__date {
+  display: block;
+  font-size: 12px;
+  color: var(--color-muted, #7A6A5F);
+  margin-top: 2px;
+}
+
+/* Seal Strip */
+.vault-seal-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-top: 1px solid rgba(194, 155, 122, 0.25);
+  border-bottom: 1px solid rgba(194, 155, 122, 0.25);
+  margin-bottom: 22px;
+}
+
+.vault-seal-row__icon {
+  color: var(--amber, #D97532);
+  flex-shrink: 0;
+}
+
+.vault-seal-row__text strong {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--espresso, #2C2118);
+}
+
+.vault-seal-row__text span {
+  display: block;
+  font-size: 12px;
+  color: var(--color-muted, #7A6A5F);
+  margin-top: 2px;
+}
+
+.vault-dossier__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.vault-dossier__actions > * {
+  flex: 1 1 190px;
+  justify-content: center;
+}
+
+/* Lower Architectural Care & Concierge Band */
+.vault-concierge-band {
+  margin-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid rgba(194, 155, 122, 0.25);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.vault-band-heading {
+  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--espresso, #2C2118);
+  margin: 0 0 1.25rem;
+}
+
+.vault-care-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(194, 155, 122, 0.16);
+}
+
+.vault-care-item__title {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--espresso, #2C2118);
+  margin-bottom: 5px;
+}
+
+.vault-care-item__copy {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--color-muted, #7A6A5F);
+}
+
+.vault-concierge-col__desc {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--color-muted, #7A6A5F);
+  margin: 0 0 1.5rem;
+}
+
+.vault-concierge-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Light-mode field adjustments in concierge column */
+.vault-concierge-col .vault-field__input {
+  color: var(--espresso, #2C2118);
+}
+
+.vault-concierge-col .vault-field__input::placeholder {
+  color: rgba(44, 33, 24, 0.38);
+}
+
+.vault-service-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vault-service-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(194, 155, 122, 0.42);
+  background: transparent;
+  color: var(--espresso, #2C2118);
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.vault-service-pill:hover {
+  border-color: var(--amber, #D97532);
+}
+
+.vault-service-pill.is-active {
+  background: var(--amber, #D97532);
+  border-color: var(--amber, #D97532);
+  color: var(--ivory, #FAF8F4);
+}
+
+.vault-concierge-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.vault-concierge-submit {
+  align-self: flex-start;
+}
+
+.vault-concierge-feedback {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--amber, #C8692A);
+  display: none;
+}
+
+.vault-concierge-feedback.is-visible {
+  display: block;
+}
+
+.vault-studio-header__intro,
+.vault-studio-header__sub,
+.vault-stage-col,
+.vault-dossier-col,
+.vault-care-col,
+.vault-concierge-col {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.vault-band-heading,
+.vault-dossier__title,
+.vault-studio-header__title {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+
+@media (max-width: 980px) {
+  .vault-studio-header,
+  .vault-layout,
+  .vault-concierge-band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vault-stage-col {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-vault {
+    padding-top: calc(var(--nav-height, 60px) + 1.5rem) !important;
+    padding-bottom: 3.75rem !important;
+  }
+
+  .vault-qr-stage {
+    min-height: 0 !important;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+  }
+
+  .vault-qr-placeholder {
+    padding: 12px 14px;
+  }
+
+  .vault-qr-emblem {
+    margin-bottom: 8px;
+  }
+
+  .vault-qr-emblem svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .vault-qr-placeholder__title {
+    font-size: 17px;
+  }
+
+  .vault-qr-placeholder__hint {
+    font-size: 11px;
+  }
+
+  .vault-dossier__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vault-concierge-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vault-concierge-submit {
+    width: 100%;
+  }
+
+  .vault-field__input {
+    font-size: 16px;
   }
 }
