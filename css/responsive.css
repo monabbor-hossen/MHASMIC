@@ -412,6 +412,15 @@ svg {
     padding-bottom: 2.5rem !important;
   }
 
+  /* Mobile order: 3D model stage on top, editorial content below */
+  .hero__col-right {
+    order: -1;
+  }
+
+  .hero__col-left {
+    order: 1;
+  }
+
   .hero__headline,
   .hero-headline {
     font-size: clamp(2.15rem, 8vw, 3.3rem) !important;
@@ -1255,6 +1264,11 @@ svg {
     grid-template-columns: 1fr 1fr !important;
     align-items: center !important;
     gap: 20px !important;
+  }
+
+  .hero__col-left,
+  .hero__col-right {
+    order: 0;
   }
 
   .hero__stage,
