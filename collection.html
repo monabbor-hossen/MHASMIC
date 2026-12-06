@@ -26,7 +26,128 @@
   <link rel="stylesheet" href="css/pages.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
-<body class="collection-page lamp-on">
+<body class="collection-page is-loading lamp-on">
+  <script>(function(){try{var o=localStorage.getItem('mhasmic_lamp_on')!=='false';document.documentElement.classList.toggle('lamp-on',o);document.body.classList.toggle('lamp-on',o);}catch(e){}})();</script>
+
+  <!-- =========================================================
+       SITE LOADER (ARCHITECTURAL SITE SKELETON)
+  ========================================================== -->
+  <div id="site-loader" class="site-loader" aria-hidden="true">
+    <div class="skel-nav">
+      <div class="skel-nav__inner">
+        <div class="skel-nav__brand">
+          <img src="assets/logo-mark.png" alt="" class="skel-nav__logo" />
+          <span class="skel-block skel-nav__word"></span>
+        </div>
+        <div class="skel-nav__links">
+          <span class="skel-block skel-pill skel-nav__link"></span>
+          <span class="skel-block skel-pill skel-nav__link"></span>
+          <span class="skel-block skel-pill skel-nav__link"></span>
+          <span class="skel-block skel-pill skel-nav__link"></span>
+          <span class="skel-block skel-pill skel-nav__link"></span>
+        </div>
+        <div class="skel-nav__actions">
+          <span class="skel-block skel-pill skel-nav__toggle"></span>
+          <span class="skel-block skel-pill skel-nav__cta"></span>
+          <span class="skel-block skel-nav__icon"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skel-stage-shell">
+      <div class="skel-hero">
+        <div class="skel-col-left">
+          <div class="skel-badges">
+            <span class="skel-block skel-pill skel-badge-main"></span>
+            <span class="skel-block skel-pill skel-badge-dot"></span>
+          </div>
+          <div class="skel-block skel-title-lg"></div>
+          <div class="skel-block skel-title-md"></div>
+          <div class="skel-block skel-tagline"></div>
+          <div class="skel-lines">
+            <div class="skel-block skel-line skel-line--1"></div>
+            <div class="skel-block skel-line skel-line--2"></div>
+            <div class="skel-block skel-line skel-line--3"></div>
+          </div>
+          <div class="skel-actions">
+            <span class="skel-block skel-accent skel-btn-primary"></span>
+            <span class="skel-block skel-btn-ghost"></span>
+          </div>
+          <div class="skel-meta-row">
+            <div class="skel-meta-item">
+              <span class="skel-block skel-meta-label"></span>
+              <span class="skel-block skel-meta-val"></span>
+            </div>
+            <div class="skel-meta-item">
+              <span class="skel-block skel-meta-label"></span>
+              <span class="skel-block skel-meta-val"></span>
+            </div>
+            <div class="skel-meta-item">
+              <span class="skel-block skel-meta-label"></span>
+              <span class="skel-block skel-meta-val"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skel-col-right">
+          <div class="skel-niche">
+            <svg class="skel-lamp-svg" viewBox="0 0 180 240" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="skelCoreGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#D97532" stop-opacity="0.72" />
+                  <stop offset="65%" stop-color="#D97532" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#D97532" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse class="skel-lamp-glow-core" cx="90" cy="108" rx="46" ry="56" fill="url(#skelCoreGrad)" />
+              <path d="M62 42 C44 68 38 112 48 152 L132 152 C142 112 136 68 118 42 C104 34 76 34 62 42 Z" stroke="#D97532" stroke-opacity="0.48" stroke-width="1.4" />
+              <path d="M72 40 C58 70 55 112 62 152 M90 36 L90 152 M108 40 C122 70 125 112 118 152" stroke="#D97532" stroke-opacity="0.26" stroke-width="1.1" stroke-dasharray="3 3" />
+              <ellipse cx="90" cy="41" rx="28" ry="6" stroke="#D97532" stroke-opacity="0.38" stroke-width="1.2" />
+              <ellipse cx="90" cy="98" rx="44" ry="9" stroke="#D97532" stroke-opacity="0.22" stroke-width="1" />
+              <rect x="64" y="154" width="52" height="16" rx="4" stroke="#D97532" stroke-opacity="0.46" stroke-width="1.4" fill="#D97532" fill-opacity="0.08" />
+              <rect x="52" y="170" width="76" height="9" rx="3" stroke="#D97532" stroke-opacity="0.34" stroke-width="1.2" />
+            </svg>
+          </div>
+          <div class="skel-dock">
+            <span class="skel-block skel-pill skel-dock__power"></span>
+            <span class="skel-dock__dot" style="--dot-i: 0; --dot-c: #FF6B1A;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 1; --dot-c: #FF2000;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 2; --dot-c: #FF2D8D;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 3; --dot-c: #1E64FF;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 4; --dot-c: #FFE082;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 5; --dot-c: #00E599;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skel-peek">
+        <div class="skel-peek-card">
+          <span class="skel-block skel-peek-thumb"></span>
+          <div class="skel-peek-lines">
+            <span class="skel-block skel-peek-title"></span>
+            <span class="skel-block skel-peek-sub"></span>
+          </div>
+        </div>
+        <div class="skel-peek-card">
+          <span class="skel-block skel-peek-thumb"></span>
+          <div class="skel-peek-lines">
+            <span class="skel-block skel-peek-title"></span>
+            <span class="skel-block skel-peek-sub"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skel-status-pill" role="status" aria-live="polite">
+      <div class="skel-status-row">
+        <span class="skel-status-dot"></span>
+        <span class="skel-status-text">Preparing Atelier…</span>
+      </div>
+      <div class="skel-progress-track">
+        <div class="skel-progress-fill"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- =========================================================
        NAVIGATION

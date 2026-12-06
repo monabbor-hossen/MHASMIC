@@ -3,34 +3,12 @@
    UI Component Styles
    ============================================================= */
 
-/* ─── Site Loader ─────────────────────────────────────────── */
-.site-loader,
-#site-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: var(--espresso, #1E1715);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: all;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
-}
-
+/* ─── Site Loader (Core layout handled in layout.css) ──────── */
 .site-loader.is-hidden,
 #site-loader.is-hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-}
-
-.loader__wordmark,
-.site-loader-wordmark {
-  font-family: var(--font-heading, 'Playfair Display', serif);
-  font-size: clamp(2rem, 5vw, 3rem);
-  letter-spacing: 6px;
-  color: var(--ivory, #FBF9F6);
-  text-transform: uppercase;
 }
 
 /* ─── Navigation ──────────────────────────────────────────── */

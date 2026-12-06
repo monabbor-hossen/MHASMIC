@@ -6,34 +6,73 @@
   'use strict';
 
   /* ─────────────────────────────────────────
-     SITE LOADER
+     SITE LOADER — INTERACTIVE SKELETON
   ───────────────────────────────────────── */
   function initLoader() {
-    function hideLoader() {
-      const loader = document.querySelector('#site-loader, .site-loader');
-      if (!loader) return;
+    const loader = document.querySelector('#site-loader, .site-loader');
+    if (!loader) return;
 
+    // Respect saved theme immediately so skeleton matches user's Lamp On/Off state
+    try {
+      const savedLamp = localStorage.getItem('mhasmic_lamp_on');
+      if (savedLamp === 'false') {
+        document.documentElement.classList.remove('lamp-on');
+        document.body.classList.remove('lamp-on');
+      }
+    } catch (e) {}
+
+    const statusEl = loader.querySelector('.skel-status-text');
+    const has3DStage = Boolean(document.getElementById('hero-canvas'));
+    const messages = has3DStage
+      ? ['Preparing Atelier…', 'Sculpting 3D Light…', 'Calibrating 2200K Glow…']
+      : ['Preparing Atelier…', 'Aligning Editions…'];
+
+    let msgIdx = 0;
+    const msgTimer = statusEl
+      ? setInterval(function () {
+          msgIdx = (msgIdx + 1) % messages.length;
+          statusEl.textContent = messages[msgIdx];
+        }, 550)
+      : null;
+
+    let dismissed = false;
+    const startTime = performance.now();
+    const minVisibleMs = has3DStage ? 750 : 420;
+    const maxWaitMs = has3DStage ? 2300 : 850;
+
+    function dismissLoader() {
+      if (dismissed) return;
+      const elapsed = performance.now() - startTime;
+      const remaining = Math.max(0, minVisibleMs - elapsed);
+
+      dismissed = true;
       setTimeout(function () {
+        if (msgTimer) clearInterval(msgTimer);
         loader.classList.add('is-hidden');
-        loader.style.transition = 'opacity 800ms cubic-bezier(0.4,0,0.2,1)';
-        loader.style.opacity = '0';
-        loader.style.pointerEvents = 'none';
         document.body.classList.remove('is-loading');
 
         setTimeout(function () {
-          try { loader.remove(); } catch(e) {}
+          try { loader.remove(); } catch (e) {}
           if (window.mhasimicAnimations && window.mhasimicAnimations.triggerHeroEntrance) {
             window.mhasimicAnimations.triggerHeroEntrance();
           }
-        }, 800);
-      }, 500);
+        }, 650);
+      }, remaining);
     }
 
-    if (document.readyState === 'complete' || document.readyState === 'interactive') {
-      hideLoader();
-    } else {
-      window.addEventListener('DOMContentLoaded', hideLoader);
+    if (has3DStage) {
+      window.addEventListener('mhasmic:modelLoaded', dismissLoader, { once: true });
     }
+
+    if (document.readyState === 'complete') {
+      if (!has3DStage) dismissLoader();
+    } else {
+      window.addEventListener('load', function () {
+        if (!has3DStage) dismissLoader();
+      }, { once: true });
+    }
+
+    setTimeout(dismissLoader, maxWaitMs);
   }
 
   /* ─────────────────────────────────────────

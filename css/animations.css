@@ -116,9 +116,9 @@
   border-radius: 2px;
 }
 
-/* ─── Site Loader ─────────────────────────────────────────── */
+/* ─── Site Loader (Dismissal controlled cleanly via app.js) ─── */
 .site-loader {
-  animation: siteLoaderFade 0.6s ease 1.5s forwards;
+  will-change: opacity, visibility;
 }
 
 /* ─── Scroll Indicator Bounce ─────────────────────────────── */
