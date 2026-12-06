@@ -1316,7 +1316,8 @@ svg {
   }
 
   .vault-dock-primary,
-  .vault-upload-trigger {
+  .vault-upload-trigger,
+  .vault-capture-fallback {
     width: 100% !important;
     flex: 0 0 auto !important;
   }

@@ -152,6 +152,8 @@
       this.stopBtn = document.getElementById('vault-stop-scan-btn');
       this.switchBtn = document.getElementById('vault-switch-cam-btn');
       this.fileInput = document.getElementById('vault-qr-file');
+      this.captureInput = document.getElementById('vault-qr-capture');
+      this.captureBtn = document.getElementById('vault-qr-capture-btn');
       this.dropzone = document.getElementById('vault-qr-dropzone');
       this.lookupForm = document.getElementById('vault-lookup-form');
       this.codeInput = document.getElementById('vault-code-input');
@@ -256,10 +258,14 @@
         this._setQrStatus('Scanner active. Align provenance QR badge inside the amber frame.', 'info');
         this._scanLoop();
       } catch (err) {
-        const msg = err && err.name === 'NotAllowedError'
-          ? 'Camera permission was declined. Allow camera access or scan from a QR photo below.'
-          : 'No active camera detected. Please upload a QR image below or enter your serial code.';
+        const isPermissionBlock = err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError');
+        const msg = isPermissionBlock
+          ? 'Live camera permission was blocked by Android/browser (often caused by a hidden sidebar, screen dimmer, or overlay). Tap "Snap QR with Camera" or "Upload QR Photo" to scan immediately.'
+          : 'No active live camera detected. Use "Snap QR with Camera" or "Upload QR Photo" below.';
         this._setQrStatus(msg, 'error');
+        if (this.captureBtn) {
+          this.captureBtn.style.display = 'inline-flex';
+        }
         this.stopCamera({ preserveStatus: true });
       }
     }
@@ -358,15 +364,15 @@
     }
 
     _bindFileUpload() {
-      if (this.fileInput) {
-        this.fileInput.addEventListener('change', (e) => {
+      [this.fileInput, this.captureInput].filter(Boolean).forEach(inputEl => {
+        inputEl.addEventListener('change', (e) => {
           const file = e.target.files && e.target.files[0];
           if (file) {
             this._decodeImageFile(file);
-            this.fileInput.value = '';
+            inputEl.value = '';
           }
         });
-      }
+      });
 
       const dropTargets = [this.dropzone, this.qrFrame].filter(Boolean);
       dropTargets.forEach(target => {

@@ -205,6 +205,12 @@
                     </svg>
                     <span>Upload QR Photo</span>
                   </label>
+
+                  <label class="btn-secondary btn--small vault-capture-fallback" id="vault-qr-capture-btn"
+                    for="vault-qr-capture" style="display: none;">
+                    <input type="file" id="vault-qr-capture" accept="image/*" capture="environment" class="sr-only" />
+                    <span>Snap QR with Camera</span>
+                  </label>
                 </div>
 
                 <p class="vault-qr-status" id="vault-qr-status" role="status" aria-live="polite">
