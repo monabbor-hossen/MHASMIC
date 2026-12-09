@@ -445,7 +445,8 @@ svg {
   .section-orders,
   .section-wishlist,
   .section-about,
-  .section-contact {
+  .section-contact,
+  .section-faq {
     padding-top: calc(var(--nav-height, 60px) + 2rem) !important;
     padding-bottom: 3.75rem !important;
   }
@@ -792,6 +793,33 @@ svg {
     gap: 10px !important;
   }
 
+  .collection-card__actions .wish-card-btn,
+  .product-card__actions .wish-card-btn {
+    grid-column: 1 / -1;
+  }
+
+  .footer__grid,
+  .footer-grid {
+    text-align: center;
+  }
+
+  .footer__logo {
+    justify-content: center !important;
+    margin-inline: auto !important;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 0.65rem !important;
+  }
+
+  .footer__legal {
+    justify-content: center !important;
+  }
+
   .collection-card__actions > a,
   .collection-card__actions > button,
   .product-card__actions > a,
@@ -1097,18 +1125,18 @@ svg {
   }
 
   .nav__logo-text {
-    font-size: 1.15rem !important;
-    letter-spacing: 0.08em !important;
+    font-size: 1rem !important;
+    letter-spacing: 0.06em !important;
   }
 
   /* Compact Lamp Toggle Capsule */
   .lamp-toggle,
   #lamp-toggle-btn.lamp-toggle {
-    height: 32px !important;
-    padding: 0 10px !important;
-    font-size: 10px !important;
-    gap: 6px !important;
-    letter-spacing: 1px !important;
+    height: 30px !important;
+    padding: 0 9px !important;
+    font-size: 9.5px !important;
+    gap: 5px !important;
+    letter-spacing: 0.8px !important;
   }
 
   .lamp-toggle-dot {
@@ -1289,9 +1317,16 @@ svg {
     height: 330px !important;
   }
 
-  .btn-primary,
-  .btn-secondary {
+  .btn-primary:not(.btn--small),
+  .btn-secondary:not(.btn--small) {
     padding: 13px 16px !important;
+  }
+
+  .btn-primary.btn--small,
+  .btn-secondary.btn--small {
+    padding: 10px 14px !important;
+    font-size: 11px !important;
+    letter-spacing: 0.1em !important;
   }
 
   .hero__meta-row {

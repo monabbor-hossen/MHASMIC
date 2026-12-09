@@ -3775,6 +3775,21 @@
     width: 100%;
   }
 
+  .orders-chips {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .orders-chips .vault-sample-chip {
+    width: 100%;
+    text-align: left;
+  }
+
+  .orders-history-item__meta {
+    flex-wrap: wrap;
+  }
+
   .orders-detail-actions>* {
     width: 100%;
   }
@@ -4204,12 +4219,19 @@
   }
 
   .wishlist-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
   }
 
-  .wishlist-toolbar>* {
-    flex: 1 1 auto;
+  #wishlist-add-all-btn {
+    grid-column: 1 / -1;
+  }
+
+  .wishlist-toolbar > * {
+    width: 100%;
     text-align: center;
+    justify-content: center;
   }
 }
 
@@ -4220,6 +4242,23 @@
 
   .wishlist-card__actions {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wishlist-rec-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wishlist-rec-card__btns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .wishlist-rec-card__btns > * {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
   }
 }
 
@@ -4576,6 +4615,19 @@
 }
 
 @media (max-width: 560px) {
+  .about-stage-visual {
+    height: 196px;
+  }
+
+  .about-stage-lamp {
+    height: 168px;
+  }
+
+  .about-process-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
   .about-hero-actions,
   .about-cta-actions {
     width: 100%;
@@ -4786,13 +4838,285 @@
 }
 
 @media (max-width: 560px) {
+  .contact-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-topic-btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.62rem 0.5rem;
+  }
+
   .contact-textarea,
   #contact-form .checkout-input {
     font-size: 1rem;
   }
 
+  .contact-submit-row {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
   .contact-submit-row > button,
   .contact-success-actions > * {
     width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .contact-topics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FAQ, 220V POWER, DELIVERY & CARE PAGE (faq.html)
+══════════════════════════════════════════════════════════════ */
+.section-faq {
+  padding: calc(var(--nav-height, 64px) + 2.75rem) 0 5.5rem;
+  min-height: 75vh;
+  background: var(--ivory, #FBF9F6);
+  overflow-x: clip;
+}
+
+.faq-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.faq-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  flex: 1 1 auto;
+}
+
+.faq-search-box {
+  flex: 0 1 320px;
+  min-width: 240px;
+}
+
+.faq-search-input {
+  width: 100%;
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.faq-item {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1.5px solid rgba(194, 155, 122, 0.28);
+  overflow: hidden;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.faq-item.is-open {
+  border-color: var(--amber, #D97532);
+  box-shadow: 0 12px 30px rgba(58, 46, 42, 0.08);
+}
+
+.faq-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem 1rem;
+  padding: 1.15rem 1.35rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--espresso, #2C2118);
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+}
+
+.faq-trigger__cat {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(217, 117, 50, 0.1);
+  border: 1px solid rgba(217, 117, 50, 0.25);
+  color: var(--amber-deep, #B85A1B);
+  white-space: nowrap;
+}
+
+.faq-trigger__q {
+  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--espresso, #2C2118);
+}
+
+.faq-trigger__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(194, 155, 122, 0.36);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--espresso, #2C2118);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.faq-item.is-open .faq-trigger__icon {
+  background: var(--amber, #D97532);
+  border-color: var(--amber, #D97532);
+  color: #FFFFFF;
+}
+
+.faq-panel {
+  padding: 0 1.35rem 1.3rem;
+}
+
+.faq-panel p {
+  margin: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(194, 155, 122, 0.2);
+  font-size: 0.9rem;
+  line-height: 1.72;
+  color: #5C4E47;
+}
+
+.faq-panel a {
+  color: var(--amber-deep, #B85A1B);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faq-empty-state:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  border-radius: 16px;
+  border: 1.5px dashed rgba(194, 155, 122, 0.4);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.faq-empty-state p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #5C4E47;
+  line-height: 1.6;
+}
+
+.faq-item[hidden],
+.faq-panel[hidden],
+.faq-empty-state[hidden] {
+  display: none !important;
+}
+
+.faq-aside-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(194, 155, 122, 0.24);
+}
+
+.faq-aside-actions > * {
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  justify-content: center;
+}
+
+@media (max-width: 940px) {
+  .faq-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .faq-search-box {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .faq-filter-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faq-filter-pills [data-faq-cat="all"] {
+    grid-column: 1 / -1;
+  }
+
+  .faq-filter-pills .contact-topic-btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.62rem 0.5rem;
+  }
+
+  .faq-search-input {
+    font-size: 1rem;
+  }
+
+  .faq-trigger {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.45rem 0.75rem;
+    padding: 1rem 1rem;
+  }
+
+  .faq-trigger__cat {
+    grid-column: 1 / 2;
+    justify-self: start;
+  }
+
+  .faq-trigger__icon {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+
+  .faq-trigger__q {
+    grid-column: 1 / 2;
+    font-size: 0.98rem;
+  }
+
+  .faq-panel {
+    padding: 0 1rem 1.05rem;
+  }
+
+  .faq-panel p {
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .faq-filter-pills {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
