@@ -24,8 +24,8 @@
     const statusEl = loader.querySelector('.skel-status-text');
     const has3DStage = Boolean(document.getElementById('hero-canvas'));
     const messages = has3DStage
-      ? ['Preparing Atelier…', 'Sculpting 3D Light…', 'Calibrating 2200K Glow…']
-      : ['Preparing Atelier…', 'Aligning Editions…'];
+      ? ['Loading Studio…', 'Loading 3D Lamp…', 'Warming Up Light…']
+      : ['Loading Page…', 'Getting Ready…'];
 
     let msgIdx = 0;
     const msgTimer = statusEl

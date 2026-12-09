@@ -141,7 +141,7 @@
     <div class="skel-status-pill" role="status" aria-live="polite">
       <div class="skel-status-row">
         <span class="skel-status-dot"></span>
-        <span class="skel-status-text">Preparing Atelier…</span>
+        <span class="skel-status-text">Loading Lamps…</span>
       </div>
       <div class="skel-progress-track">
         <div class="skel-progress-fill"></div>
@@ -160,21 +160,21 @@
       </a>
 
       <ul class="nav__links" role="list">
-        <li><a href="collection.html" class="nav__link active">Collection</a></li>
-        <li><a href="index.html#craftsmanship" class="nav__link">Craft</a></li>
+        <li><a href="collection.html" class="nav__link active">Lamps</a></li>
+        <li><a href="index.html#craftsmanship" class="nav__link">How It's Made</a></li>
         <li><a href="index.html#philosophy" class="nav__link">Story</a></li>
-        <li><a href="vault.html" class="nav__link">Atelier Vault</a></li>
-        <li><a href="#waitlist" class="nav__link">Reserve</a></li>
+        <li><a href="vault.html" class="nav__link">Verify QR</a></li>
+        <li><a href="#waitlist" class="nav__link">Waitlist</a></li>
       </ul>
 
       <div class="nav__actions">
         <!-- Interactive Lamp State Toggle in Header -->
-        <button id="lamp-toggle-btn" class="lamp-toggle is-active" aria-pressed="true" aria-label="Toggle ambient 3D lamp lighting" title="Toggle 3D ambient lighting & cinematic theme">
+        <button id="lamp-toggle-btn" class="lamp-toggle is-active" aria-pressed="true" aria-label="Toggle ambient 3D lamp lighting" title="Turn lamp light on or off">
           <span class="lamp-toggle-dot"></span>
           <span class="lamp-toggle-text">Lamp On</span>
         </button>
 
-        <a href="#waitlist" class="btn-primary btn--small nav__cta">Request Private Access</a>
+        <a href="#waitlist" class="btn-primary btn--small nav__cta">Early Access</a>
         <button class="nav__cart-toggle" aria-label="Open cart" aria-controls="cart-drawer" aria-expanded="false">
           <span class="nav__cart-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -195,13 +195,13 @@
   <!-- Mobile nav drawer -->
   <div id="mobile-nav" class="mobile-nav" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
     <ul class="mobile-nav__links" role="list">
-      <li><a href="collection.html" class="mobile-nav__link">Collection</a></li>
-      <li><a href="index.html#craftsmanship" class="mobile-nav__link">Craft</a></li>
+      <li><a href="collection.html" class="mobile-nav__link">Lamps</a></li>
+      <li><a href="index.html#craftsmanship" class="mobile-nav__link">How It's Made</a></li>
       <li><a href="index.html#philosophy" class="mobile-nav__link">Story</a></li>
-      <li><a href="vault.html" class="mobile-nav__link">Atelier Vault</a></li>
-      <li><a href="#waitlist" class="mobile-nav__link">Reserve</a></li>
+      <li><a href="vault.html" class="mobile-nav__link">Verify QR</a></li>
+      <li><a href="#waitlist" class="mobile-nav__link">Waitlist</a></li>
     </ul>
-    <a href="#waitlist" class="btn-primary mobile-nav__cta">Request Private Access</a>
+    <a href="#waitlist" class="btn-primary mobile-nav__cta">Early Access</a>
   </div>
 
   <main id="main-content">
@@ -209,10 +209,10 @@
          COLLECTION HERO
     ========================================================== -->
     <section class="page-hero">
-      <span class="page-hero__overline">Limited Editions & Provenance</span>
-      <h1 class="page-hero__heading">The Collection</h1>
+      <span class="page-hero__overline">Limited Runs · 50 to 100 Lamps</span>
+      <h1 class="page-hero__heading">All Lamps</h1>
       <p class="page-hero__subtext">
-        Each edition is strictly limited to 50–100 pieces worldwide. Once an edition closes, its molds and blueprints are sealed in the archival vault.
+        Every design is made in small numbered batches of 50 to 100 pieces. Once a batch sells out, it is retired forever.
       </p>
     </section>
 
@@ -220,10 +220,10 @@
          FILTER BAR
     ========================================================== -->
     <nav class="filter-bar" aria-label="Filter Collection">
-      <button class="filter-bar__btn active is-active" data-filter="all" aria-pressed="true">All Editions (6)</button>
+      <button class="filter-bar__btn active is-active" data-filter="all" aria-pressed="true">All (6)</button>
       <button class="filter-bar__btn" data-filter="available" aria-pressed="false">Available (4)</button>
-      <button class="filter-bar__btn" data-filter="sold-out" aria-pressed="false">Closed Editions (1)</button>
-      <button class="filter-bar__btn" data-filter="upcoming" aria-pressed="false">Studio Previews (1)</button>
+      <button class="filter-bar__btn" data-filter="sold-out" aria-pressed="false">Sold Out (1)</button>
+      <button class="filter-bar__btn" data-filter="upcoming" aria-pressed="false">Coming Soon (1)</button>
     </nav>
 
     <!-- =========================================================
@@ -252,25 +252,25 @@
                 </defs>
               </svg>
               <div class="product-card__badge" style="position: absolute; top: 16px; left: 16px;">
-                <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 5px 12px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 01/100 · Debut Masterpiece</span>
+                <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 5px 12px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;">Batch 01/100 · Signature Lamp</span>
               </div>
               <div class="product-card__status" style="position: absolute; top: 16px; right: 16px;">
-                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--amber); font-weight: 600; text-transform: uppercase;">● 12 Remaining</span>
+                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--amber); font-weight: 600; text-transform: uppercase;">● 12 Left</span>
               </div>
             </div>
 
             <div class="product-card__content" style="padding-top: 24px;">
-              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Cellular Wave Silhouette</span>
+              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Textured Wave Shade</span>
               <h2 style="font-family: var(--font-heading); font-size: 28px; color: var(--espresso); margin: 6px 0 10px;">
                 <a href="product.html?id=lumina-sahara" style="color: inherit; text-decoration: none;">Lumina Sahara</a>
               </h2>
               <p style="font-family: var(--font-body); font-size: 13px; color: #72625C; line-height: 1.6; margin-bottom: 20px;">
-                Sculpted biomimetic cellular wave canopy seated upon hand-turned solid American walnut. Tactile power switch with dual touch nodes for color and brightness control.
+                Textured wave shade on a hand-turned walnut wood base. Has a physical power switch plus two touch buttons for color and brightness.
               </p>
               <div class="collection-card__footer" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; border-top: 1px solid rgba(194, 155, 122, 0.25); padding-top: 16px;">
                 <span style="font-family: var(--font-heading); font-size: 24px; color: var(--espresso);">€ 2,650</span>
                 <div class="collection-card__actions" style="display: flex; flex-wrap: wrap; gap: 10px;">
-                  <a href="product.html?id=lumina-sahara" class="btn-secondary btn--small" style="padding: 10px 16px;">Inspect 3D</a>
+                  <a href="product.html?id=lumina-sahara" class="btn-secondary btn--small" style="padding: 10px 16px;">View 3D</a>
                   <button class="btn-primary btn--small btn-acquire" 
                           data-product-id="lumina-sahara" 
                           data-product-name="Lumina Sahara" 
@@ -297,22 +297,22 @@
                 <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 5px 12px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 02/100</span>
               </div>
               <div class="product-card__status" style="position: absolute; top: 16px; right: 16px;">
-                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--amber); font-weight: 600; text-transform: uppercase;">● 23 Remaining</span>
+                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--amber); font-weight: 600; text-transform: uppercase;">● 23 Left</span>
               </div>
             </div>
 
             <div class="product-card__content" style="padding-top: 24px;">
-              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Parabolic Tulip Silhouette</span>
+              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Curved Tulip Shade</span>
               <h2 style="font-family: var(--font-heading); font-size: 28px; color: var(--espresso); margin: 6px 0 10px;">
                 <a href="product.html?id=umbra-01" style="color: inherit; text-decoration: none;">Umbra No.1</a>
               </h2>
               <p style="font-family: var(--font-body); font-size: 13px; color: #72625C; line-height: 1.6; margin-bottom: 20px;">
-                Upward floral parabolic contour casting soft indirect light. Solid Appalachian walnut turned pedestal.
+                Soft tulip-shaped shade that directs gentle light around your desk or bedside. Built on a solid American walnut base.
               </p>
               <div class="collection-card__footer" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; border-top: 1px solid rgba(194, 155, 122, 0.25); padding-top: 16px;">
                 <span style="font-family: var(--font-heading); font-size: 24px; color: var(--espresso);">€ 2,400</span>
                 <div class="collection-card__actions" style="display: flex; flex-wrap: wrap; gap: 10px;">
-                  <a href="product.html?id=umbra-01" class="btn-secondary btn--small" style="padding: 10px 16px;">Inspect 3D</a>
+                  <a href="product.html?id=umbra-01" class="btn-secondary btn--small" style="padding: 10px 16px;">View 3D</a>
                   <button class="btn-primary btn--small btn-acquire" 
                           data-product-id="umbra-01" 
                           data-product-name="Umbra No.1" 
@@ -348,22 +348,22 @@
                 <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 6px 14px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 03/100</span>
               </div>
               <div class="product-card__status" style="position: absolute; top: 20px; right: 20px;">
-                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--amber); font-weight: 600; text-transform: uppercase;">● Only 7 Remaining</span>
+                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--amber); font-weight: 600; text-transform: uppercase;">● Only 7 Left</span>
               </div>
             </div>
 
             <div class="product-card__content" style="padding-top: 28px;">
-              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Sculpted Umbrella Silhouette</span>
+              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Wide Umbrella Shade</span>
               <h2 style="font-family: var(--font-heading); font-size: 32px; color: var(--espresso); margin: 6px 0 10px;">
                 <a href="product.html?id=vela-03" style="color: inherit; text-decoration: none;">Vela No.3</a>
               </h2>
               <p style="font-family: var(--font-body); font-size: 14px; color: #72625C; line-height: 1.6; margin-bottom: 20px;">
-                Sculpted wide umbrella canopy dispersing downward luminescent rays over solid quarter-sawn white oak. Optical grade diffuser.
+                Wide umbrella shade that spreads warm reading light over a solid white oak wood base. Smooth matte diffuser.
               </p>
               <div class="collection-card__footer" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; border-top: 1px solid rgba(194, 155, 122, 0.25); padding-top: 20px;">
                 <span style="font-family: var(--font-heading); font-size: 26px; color: var(--espresso);">€ 2,850</span>
                 <div class="collection-card__actions" style="display: flex; flex-wrap: wrap; gap: 12px;">
-                  <a href="product.html?id=vela-03" class="btn-secondary btn--small" style="padding: 12px 20px;">Inspect 3D</a>
+                  <a href="product.html?id=vela-03" class="btn-secondary btn--small" style="padding: 12px 20px;">View 3D</a>
                   <button class="btn-primary btn--small btn-acquire" 
                           data-product-id="vela-03" 
                           data-product-name="Vela No.3" 
@@ -391,22 +391,22 @@
                 <span class="scarcity-badge" style="background: #6B5E59; color: var(--ivory); padding: 6px 14px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 02/100</span>
               </div>
               <div class="product-card__status" style="position: absolute; top: 20px; right: 20px;">
-                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: #8A7A72; font-weight: 600; text-transform: uppercase;">Closed Edition</span>
+                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: #8A7A72; font-weight: 600; text-transform: uppercase;">Sold Out</span>
               </div>
             </div>
 
             <div class="product-card__content" style="padding-top: 28px;">
-              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #8A7A72;">Flared Dome Silhouette</span>
+              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #8A7A72;">Dome Shade</span>
               <h2 style="font-family: var(--font-heading); font-size: 32px; color: var(--espresso); margin: 6px 0 10px;">
                 <a href="product.html?id=solum-02" style="color: inherit; text-decoration: none;">Solum No.2</a>
               </h2>
               <p style="font-family: var(--font-body); font-size: 14px; color: #8A7A72; line-height: 1.6; margin-bottom: 20px;">
-                Deep smoked ebony turned base with an architectural parabolic dome canopy. All 100 editions held in private provenance.
+                Dark smoked ebony base with a rounded dome shade. All 100 numbered lamps have already been claimed by owners.
               </p>
               <div class="collection-card__footer" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; border-top: 1px solid rgba(194, 155, 122, 0.2); padding-top: 20px;">
                 <span style="font-family: var(--font-heading); font-size: 26px; color: #8A7A72;">€ 2,200</span>
                 <div class="collection-card__actions" style="display: flex; flex-wrap: wrap; gap: 10px;">
-                  <a href="product.html?id=solum-02" class="btn-secondary btn--small" style="padding: 12px 18px; border-color: #8A7A72; color: #8A7A72;">Inspect 3D</a>
+                  <a href="product.html?id=solum-02" class="btn-secondary btn--small" style="padding: 12px 18px; border-color: #8A7A72; color: #8A7A72;">View 3D</a>
                   <a href="#waitlist" class="btn-secondary btn--small" style="padding: 12px 18px; border-color: #8A7A72; color: #8A7A72;">
                     Join the Waitlist
                   </a>
@@ -435,25 +435,25 @@
                 </defs>
               </svg>
               <div class="product-card__badge" style="position: absolute; top: 20px; left: 20px;">
-                <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 6px 14px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 04/100 · New Release</span>
+                <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 6px 14px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;">Batch 04/100 · New</span>
               </div>
               <div class="product-card__status" style="position: absolute; top: 20px; right: 20px;">
-                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--amber); font-weight: 600; text-transform: uppercase;">● 100 Remaining</span>
+                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--amber); font-weight: 600; text-transform: uppercase;">● 100 Left</span>
               </div>
             </div>
 
             <div class="product-card__content" style="padding-top: 28px;">
-              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Precision Bell Silhouette</span>
+              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Smooth Bell Shade</span>
               <h2 style="font-family: var(--font-heading); font-size: 32px; color: var(--espresso); margin: 6px 0 10px;">
                 <a href="product.html?id=luma-04" style="color: inherit; text-decoration: none;">Luma No.4</a>
               </h2>
               <p style="font-family: var(--font-body); font-size: 14px; color: #72625C; line-height: 1.6; margin-bottom: 20px;">
-                Precision-sculpted bell silhouette seated upon sustainably sourced Canadian Sugar Maple. Adjustable kelvin warmth calibration.
+                Smooth bell-shaped shade on light Canadian maple wood, with simple touch controls to warm or dim the glow.
               </p>
               <div class="collection-card__footer" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; border-top: 1px solid rgba(194, 155, 122, 0.25); padding-top: 20px;">
                 <span style="font-family: var(--font-heading); font-size: 26px; color: var(--espresso);">€ 3,100</span>
                 <div class="collection-card__actions" style="display: flex; flex-wrap: wrap; gap: 12px;">
-                  <a href="product.html?id=luma-04" class="btn-secondary btn--small" style="padding: 12px 20px;">Inspect 3D</a>
+                  <a href="product.html?id=luma-04" class="btn-secondary btn--small" style="padding: 12px 20px;">View 3D</a>
                   <button class="btn-primary btn--small btn-acquire" 
                           data-product-id="luma-04" 
                           data-product-name="Luma No.4" 
@@ -476,27 +476,27 @@
                 <ellipse cx="98" cy="225" rx="46" ry="12" fill="#2E2219" />
               </svg>
               <div class="product-card__badge" style="position: absolute; top: 20px; left: 20px;">
-                <span class="scarcity-badge" style="background: var(--amber); color: var(--ivory); padding: 6px 14px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 05/100 · Studio Concept</span>
+                <span class="scarcity-badge" style="background: var(--amber); color: var(--ivory); padding: 6px 14px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;">Batch 05/100 · Coming Soon</span>
               </div>
               <div class="product-card__status" style="position: absolute; top: 20px; right: 20px;">
-                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--caramel); font-weight: 600; text-transform: uppercase;">Allocations Opening Soon</span>
+                <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 1.5px; color: var(--caramel); font-weight: 600; text-transform: uppercase;">Opening Soon</span>
               </div>
             </div>
 
             <div class="product-card__content" style="padding-top: 28px;">
-              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Cantilever Wave Silhouette</span>
+              <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">Angled Wave Shade</span>
               <h2 style="font-family: var(--font-heading); font-size: 32px; color: var(--espresso); margin: 6px 0 10px;">
                 <a href="product.html?id=aethel-05" style="color: inherit; text-decoration: none;">Aethel No.5</a>
               </h2>
               <p style="font-family: var(--font-body); font-size: 14px; color: #72625C; line-height: 1.6; margin-bottom: 20px;">
-                Upcoming atelier exploration challenging gravitational balance. Asymmetric wave hovering above torrefied ash.
+                Our next workshop design featuring an angled shade resting over a heat-treated solid ash wood base.
               </p>
               <div class="collection-card__footer" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; border-top: 1px solid rgba(194, 155, 122, 0.25); padding-top: 20px;">
                 <span style="font-family: var(--font-heading); font-size: 26px; color: var(--espresso);">€ 3,450</span>
                 <div class="collection-card__actions" style="display: flex; flex-wrap: wrap; gap: 12px;">
-                  <a href="product.html?id=aethel-05" class="btn-secondary btn--small" style="padding: 12px 20px;">Inspect 3D</a>
+                  <a href="product.html?id=aethel-05" class="btn-secondary btn--small" style="padding: 12px 20px;">View 3D</a>
                   <a href="#waitlist" class="btn-primary btn--small" style="padding: 12px 20px; text-decoration: none; display: inline-flex; align-items: center;">
-                    Request Private Access
+                    Get Early Access
                   </a>
                 </div>
               </div>
@@ -512,13 +512,13 @@
     ========================================================== -->
     <section id="waitlist" class="section-waitlist" style="background: var(--espresso); color: var(--ivory); padding: 140px 0; text-align: center;">
       <div class="container container--narrow" style="max-width: 680px; margin: auto;">
-        <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--caramel);">Private Allocation</span>
+        <span style="font-family: var(--font-body); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--caramel);">Early Access</span>
         <h2 style="font-family: var(--font-heading); font-size: clamp(36px, 5vw, 56px); margin: 16px 0 24px; color: var(--ivory);">Request Private Access</h2>
         <p style="font-family: var(--font-body); font-size: 15px; color: #B3A59E; line-height: 1.8; margin-bottom: 40px;">
-          Be privately notified 48 hours prior to public edition drops. Reserved exclusively for architectural collectors, galleries, and private patrons.
+          Get notified 48 hours before new lamp designs open to the public. No spam — only early release alerts.
         </p>
         <form class="waitlist-form" data-waitlist style="display: flex; gap: 12px; max-width: 500px; margin: auto;">
-          <input type="email" class="waitlist-input" placeholder="Enter your private email" required 
+          <input type="email" class="waitlist-input" placeholder="Enter your email" required 
                  style="flex: 1; padding: 16px 20px; background: rgba(251, 249, 246, 0.08); border: 1px solid rgba(194, 155, 122, 0.4); color: var(--ivory); outline: none;" />
           <button type="submit" class="btn-primary btn-waitlist" style="padding: 16px 32px; white-space: nowrap;">
             Join the Waitlist
@@ -544,29 +544,29 @@
           </p>
         </div>
         <div class="footer__col">
-          <span class="footer__col-title" style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); display: block; margin-bottom: 16px;">Collection</span>
+          <span class="footer__col-title" style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); display: block; margin-bottom: 16px;">Lamps</span>
           <ul class="footer__links" style="list-style: none; padding: 0; margin: 0; line-height: 2.2; font-size: 13px;">
             <li><a href="product.html" style="color: #DDD4CE; text-decoration: none;">Umbra No.1</a></li>
             <li><a href="collection.html" style="color: #DDD4CE; text-decoration: none;">Vela No.3</a></li>
             <li><a href="collection.html" style="color: #DDD4CE; text-decoration: none;">Luma No.4</a></li>
-            <li><a href="collection.html" style="color: #8A7A72; text-decoration: none;">Solum No.2 (Archived)</a></li>
+            <li><a href="collection.html" style="color: #8A7A72; text-decoration: none;">Solum No.2 (Sold Out)</a></li>
           </ul>
         </div>
         <div class="footer__col">
-          <span class="footer__col-title" style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); display: block; margin-bottom: 16px;">Services</span>
+          <span class="footer__col-title" style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); display: block; margin-bottom: 16px;">Support</span>
           <ul class="footer__links" style="list-style: none; padding: 0; margin: 0; line-height: 2.2; font-size: 13px;">
-            <li><a href="vault.html" style="color: #DDD4CE; text-decoration: none;">Atelier Vault</a></li>
-            <li><a href="#waitlist" style="color: #DDD4CE; text-decoration: none;">Private Acquisition</a></li>
-            <li><a href="index.html#craftsmanship" style="color: #DDD4CE; text-decoration: none;">Artisan Atelier</a></li>
-            <li><a href="index.html#philosophy" style="color: #DDD4CE; text-decoration: none;">Design Manifesto</a></li>
+            <li><a href="vault.html" style="color: #DDD4CE; text-decoration: none;">Verify Lamp / QR Scan</a></li>
+            <li><a href="#waitlist" style="color: #DDD4CE; text-decoration: none;">Early Access</a></li>
+            <li><a href="index.html#craftsmanship" style="color: #DDD4CE; text-decoration: none;">How It's Made</a></li>
+            <li><a href="index.html#philosophy" style="color: #DDD4CE; text-decoration: none;">Our Story</a></li>
           </ul>
         </div>
         <div class="footer__col">
-          <span class="footer__col-title" style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); display: block; margin-bottom: 16px;">Atelier Inquiries</span>
+          <span class="footer__col-title" style="font-family: var(--font-body); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); display: block; margin-bottom: 16px;">Contact</span>
           <p style="font-family: var(--font-body); font-size: 13px; color: #DDD4CE; line-height: 1.8;">
             concierge@mhasmic.com<br />
             Zurich · Milan · Tokyo<br />
-            Private viewings by appointment
+            Studio visits by appointment
           </p>
         </div>
       </div>
@@ -593,8 +593,8 @@
     </div>
     <div class="cart-drawer__body">
       <div class="cart-drawer__empty" id="cart-empty">
-        <p>No pieces selected.</p>
-        <a href="collection.html" class="btn-secondary cart-drawer__browse">Explore Collection</a>
+        <p>No lamps selected yet.</p>
+        <a href="collection.html" class="btn-secondary cart-drawer__browse">View Lamps</a>
       </div>
       <ul class="cart-drawer__items" id="cart-items" role="list"></ul>
     </div>
@@ -604,10 +604,10 @@
         <span id="cart-total">—</span>
       </div>
       <button class="btn-primary cart-drawer__checkout" style="width: 100%;" disabled>
-        Secure Your Piece
+        Reserve Now
       </button>
       <p class="cart-drawer__note">
-        All acquisitions are handled through white-glove private consultation.
+        We will confirm wood finish and free delivery by email.
       </p>
     </div>
   </aside>

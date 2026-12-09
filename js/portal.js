@@ -13,111 +13,111 @@
     'MHA-SAHARA-014': {
       code: 'MHA-SAHARA-014',
       catalogId: 'lumina-sahara',
-      editionLabel: 'Edition 14/100',
-      statusLabel: 'Registered in Private Collection',
-      timberLot: 'American Black Walnut · Lot #AW-26-04',
-      shadeBatch: 'Translucent Matte Cellular Wave Resin · Optical Batch #CW-14',
-      ledSpec: '24-bit Full-Spectrum LED · 16.7M Color Combinations (2200K Default)',
-      controlSpec: 'Base Power Switch · Dual Capacitive Touch',
-      certId: 'MHAS-VAULT-2026-014 · Signed by Master Artisan',
+      editionLabel: 'Batch 14/100',
+      statusLabel: 'Verified Authentic Lamp',
+      timberLot: 'American Black Walnut · Batch #AW-26-04',
+      shadeBatch: 'Matte Textured Shade · Batch #CW-14',
+      ledSpec: '16.7M Color LEDs · Warm 2200K Default',
+      controlSpec: 'Base Power Switch · Two Touch Pads',
+      certId: 'MHAS-VAULT-2026-014 · Signed by Maker',
       completedSteps: 5,
       activeStep: -1,
       dates: [
-        'Logged 12 Sep 2026 · Registry #01-014',
-        'Completed 19 Sep 2026 · Bench #02, Zurich',
-        'Calibrated 24 Sep 2026 · Zero-hotspot verified',
-        'Dispatched 26 Sep 2026 · Timber-crated air transit',
-        'Activated 02 Oct 2026 · Private Residence Custody'
+        'Order logged · 12 Sep 2026',
+        'Wood turned & assembled · 19 Sep 2026 (Zurich)',
+        'Light & touch checked · 24 Sep 2026',
+        'Packed in wood crate & shipped · 26 Sep 2026',
+        'Delivered & activated · 02 Oct 2026'
       ]
     },
     'UMBRA-007': {
       code: 'UMBRA-007',
       catalogId: 'umbra-01',
-      editionLabel: 'Edition 07/100',
-      statusLabel: 'On Wood Artisan Bench',
-      timberLot: 'Single-Billet Appalachian Walnut · Lot #AW-26-11',
-      shadeBatch: 'Parabolic Flared Matte Resin · Optical Batch #PF-07',
-      ledSpec: '24-bit Full-Spectrum LED · 16.7M Color Combinations (2200K Amber)',
-      controlSpec: 'Tactile Base Switch · Color & Brightness Touch',
-      certId: 'MHAS-VAULT-2026-007 · Pending Final Optical Seal',
+      editionLabel: 'Batch 07/100',
+      statusLabel: 'Being Built in Workshop',
+      timberLot: 'American Black Walnut · Batch #AW-26-11',
+      shadeBatch: 'Curved Tulip Matte Shade · Batch #PF-07',
+      ledSpec: '16.7M Color LEDs · Warm 2200K Amber',
+      controlSpec: 'Base Power Switch · Color & Dim Touch',
+      certId: 'MHAS-VAULT-2026-007 · Awaiting Final Check',
       completedSteps: 1,
       activeStep: 1,
       dates: [
-        'Logged 28 Nov 2026 · Registry #02-007',
-        'In Progress · Hand-turning & beeswax sealing (Est. 3 days)',
-        'Scheduled · Touch calibration & photometric check',
-        'Scheduled · Custom timber crate preparation',
-        'Awaiting collector activation upon arrival'
+        'Order logged · 28 Nov 2026',
+        'In progress · Wood shaping & beeswax finish (~3 days left)',
+        'Next · LED & touch sensor testing',
+        'Next · Custom wood box packing',
+        'Pending delivery & activation'
       ]
     },
     'VELA-003': {
       code: 'VELA-003',
       catalogId: 'vela-03',
-      editionLabel: 'Edition 03/100',
-      statusLabel: 'White-Glove Courier Transit',
-      timberLot: 'Quarter-Sawn Solid White Oak · Lot #WO-26-02',
-      shadeBatch: 'Wide Umbrella Optical Diffuser · Batch #WU-03',
-      ledSpec: '24-bit Full-Spectrum LED · 16.7M Color Combinations (2400K Warm Sand)',
-      controlSpec: 'Power Switch · Capacitive Color & 4-Step Dimming',
-      certId: 'MHAS-VAULT-2026-003 · Signed by Master Artisan',
+      editionLabel: 'Batch 03/100',
+      statusLabel: 'Out for Delivery',
+      timberLot: 'Solid White Oak · Batch #WO-26-02',
+      shadeBatch: 'Wide Matte Shade · Batch #WU-03',
+      ledSpec: '16.7M Color LEDs · Warm 2400K Sand',
+      controlSpec: 'Power Switch · Color & 4-Step Dimming',
+      certId: 'MHAS-VAULT-2026-003 · Signed by Maker',
       completedSteps: 3,
       activeStep: 3,
       dates: [
-        'Logged 09 Nov 2026 · Registry #03-003',
-        'Completed 18 Nov 2026 · Medullary grain hand-oiled',
-        'Calibrated 25 Nov 2026 · Photometric seal passed',
-        'In Transit · Courier Waybill #ZRH-8841-CH',
-        'Pending · Signature release at destination'
+        'Order logged · 09 Nov 2026',
+        'White oak base finished · 18 Nov 2026',
+        'Light & touch checked · 25 Nov 2026',
+        'In transit · Tracking #ZRH-8841-CH',
+        'Pending signature on arrival'
       ]
     },
     'LUMA-019': {
       code: 'LUMA-019',
       catalogId: 'luma-04',
-      editionLabel: 'Edition 19/100',
-      statusLabel: 'Optical & Touch Calibration',
-      timberLot: 'Solid Canadian Sugar Maple · Lot #SM-26-09',
-      shadeBatch: 'Precision Bell Matte Canopy · Batch #PB-19',
-      ledSpec: '24-bit Full-Spectrum LED · 16.7M Color Combinations (2700K Gold)',
-      controlSpec: 'Power Switch · One-Touch Brightness & Tone',
-      certId: 'MHAS-VAULT-2026-019 · Calibration Bench #04',
+      editionLabel: 'Batch 19/100',
+      statusLabel: 'Light & Touch Testing',
+      timberLot: 'Solid Canadian Maple · Batch #SM-26-09',
+      shadeBatch: 'Smooth Bell Matte Shade · Batch #PB-19',
+      ledSpec: '16.7M Color LEDs · Warm 2700K Gold',
+      controlSpec: 'Power Switch · 4-Step Brightness & Color',
+      certId: 'MHAS-VAULT-2026-019 · Testing Bench #04',
       completedSteps: 2,
       activeStep: 2,
       dates: [
-        'Logged 18 Nov 2026 · Registry #04-019',
-        'Completed 26 Nov 2026 · Maple plinth & spindle sealed',
-        'In Progress · 24-hour burn-in & touch sensor tuning',
-        'Scheduled · Timber-crated dispatch',
-        'Pending collector delivery'
+        'Order logged · 18 Nov 2026',
+        'Maple base oiled & sealed · 26 Nov 2026',
+        'In progress · 24-hour LED & touch check',
+        'Next · Wood crate shipping',
+        'Pending delivery'
       ]
     },
     'SOLUM-088': {
       code: 'SOLUM-088',
       catalogId: 'solum-02',
-      editionLabel: 'Edition 88/100 · Closed Series',
-      statusLabel: 'Archival Sealed Edition',
-      timberLot: 'Fumed European Ebony · Lot #EE-25-19',
-      shadeBatch: 'Parabolic Dome Matte Canopy · Batch #PD-88',
-      ledSpec: '24-bit Full-Spectrum LED · 16.7M Color Combinations (2000K Ember)',
-      controlSpec: 'Tactile Switch · Dual Capacitive Touch',
-      certId: 'MHAS-VAULT-2025-088 · Closed Archive Vault',
+      editionLabel: 'Batch 88/100 · Sold Out Series',
+      statusLabel: 'Archived Authentic Lamp',
+      timberLot: 'Smoked European Ebony · Batch #EE-25-19',
+      shadeBatch: 'Dome Matte Shade · Batch #PD-88',
+      ledSpec: '16.7M Color LEDs · Warm 2000K Ember',
+      controlSpec: 'Base Power Switch · Two Touch Pads',
+      certId: 'MHAS-VAULT-2025-088 · Archived Record',
       completedSteps: 5,
       activeStep: -1,
       dates: [
-        'Logged 04 Oct 2025 · Registry #02-088',
-        'Completed 16 Oct 2025 · Chamber-fumed ebony',
-        'Calibrated 22 Oct 2025 · Deep ember photometric tune',
-        'Delivered 30 Oct 2025 · Milan Private Collection',
-        'Closed Archive · Molds sealed in Zurich vault'
+        'Order logged · 04 Oct 2025',
+        'Smoked wood base finished · 16 Oct 2025',
+        'Warm ember light checked · 22 Oct 2025',
+        'Delivered · 30 Oct 2025 (Milan)',
+        'Series complete · Design retired'
       ]
     }
   };
 
   const TIMELINE_TITLES = [
-    'Acquisition & Archive Entry',
-    'Artisan Sculpting & Hand-Turning',
-    'LED Calibration & Optical Inspection',
-    'White-Glove Courier Dispatch',
-    'Collector Registry Activation'
+    'Order Logged',
+    'Wood Shaping & Assembly',
+    'Light & Touch Testing',
+    'Packed & Shipped',
+    'Delivered & Active'
   ];
 
   /* ─────────────────────────────────────────────────────────────
@@ -233,7 +233,7 @@
       }
 
       this.stopCamera({ preserveStatus: true });
-      this._setQrStatus('Initializing optical camera sensor...', 'info');
+      this._setQrStatus('Starting camera...', 'info');
 
       try {
         const videoConstraints = preferredDeviceId
@@ -255,13 +255,13 @@
         if (this.stopBtn) this.stopBtn.style.display = 'inline-flex';
 
         await this._refreshCameraList();
-        this._setQrStatus('Scanner active. Align provenance QR badge inside the amber frame.', 'info');
+        this._setQrStatus('Camera active. Hold the QR code inside the frame.', 'info');
         this._scanLoop();
       } catch (err) {
         const isPermissionBlock = err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError');
         const msg = isPermissionBlock
-          ? 'Live camera permission was blocked by Android/browser (often caused by a hidden sidebar, screen dimmer, or overlay). Tap "Snap QR with Camera" or "Upload QR Photo" to scan immediately.'
-          : 'No active live camera detected. Use "Snap QR with Camera" or "Upload QR Photo" below.';
+          ? 'Camera permission was blocked by Android/browser (often due to a screen overlay or dimmer). Tap "Snap QR with Camera" or "Upload QR Photo" instead.'
+          : 'No live camera found. Use "Snap QR with Camera" or "Upload QR Photo" below.';
         this._setQrStatus(msg, 'error');
         if (this.captureBtn) {
           this.captureBtn.style.display = 'inline-flex';
@@ -557,35 +557,35 @@
         record = {
           code: meta.rawPayload || rawCode,
           catalogId: 'lumina-sahara',
-          editionLabel: `Reference ${normalized || 'CUSTOM'}`,
+          editionLabel: `Code ${normalized || 'CUSTOM'}`,
           statusLabel: meta.sourceLabel && meta.sourceLabel.includes('QR')
-            ? 'Decoded QR Tag · Unregistered Serial'
-            : 'Provisional Archive Match',
-          timberLot: fallbackItem ? fallbackItem.wood : 'Hand-Turned Solid American Walnut',
-          shadeBatch: fallbackItem ? fallbackItem.shadeMaterial : 'Translucent Matte Cellular Wave Resin',
-          ledSpec: '24-bit Full-Spectrum LED · 16.7M Color Combinations',
-          controlSpec: 'Base Power Switch · Dual Capacitive Touch',
+            ? 'QR Scanned · Custom Code'
+            : 'Matched Standard Model',
+          timberLot: fallbackItem ? fallbackItem.wood : 'Hand-Turned American Walnut',
+          shadeBatch: fallbackItem ? fallbackItem.shadeMaterial : 'Matte Textured Shade',
+          ledSpec: '16.7M Color LEDs',
+          controlSpec: 'Base Power Switch · Two Touch Pads',
           certId: `MHAS-VERIFY-${normalized.replace(/[^A-Z0-9]/g, '').slice(0, 10) || 'TAG'}`,
           completedSteps: 2,
           activeStep: 2,
           dates: [
-            'Tag scanned and parsed cleanly',
-            'Matched to Atelier specification baseline',
-            'Awaiting master registry cross-check',
-            'White-glove dispatch logged upon confirmation',
-            'Register via Atelier Concierge below if newly gifted'
+            'QR tag scanned cleanly',
+            'Matched to lamp model specs',
+            'Waiting for final manual check',
+            'Shipping details updated on dispatch',
+            'Use Support below if registering a gift'
           ],
           customName: meta.sourceLabel && meta.sourceLabel.includes('QR')
-            ? 'Decoded QR Provenance Payload'
-            : `Atelier Piece — ${normalized}`
+            ? 'Scanned QR Lamp Code'
+            : `Lamp — ${normalized}`
         };
       }
 
       const catalogItem = catalog ? catalog.getById(record.catalogId) : null;
       const displayName = record.customName || `${catalogItem ? catalogItem.name : 'Lumina Sahara'} — ${record.editionLabel}`;
       const displaySubtitle = catalogItem
-        ? `${catalogItem.subtitle} · ${isExactRegistryMatch ? 'Verified Archive Entry' : 'Provisional Tag Inspection'}`
-        : 'Limited Atelier Edition';
+        ? `${catalogItem.subtitle} · ${isExactRegistryMatch ? 'Verified Record' : 'QR Tag Preview'}`
+        : 'Limited Edition Lamp';
 
       this.activeRecord = {
         ...record,
@@ -620,7 +620,7 @@
       setText('vault-res-shade', dossier.shadeBatch);
       setText('vault-res-led', dossier.ledSpec);
       setText('vault-res-control', dossier.controlSpec);
-      setText('vault-res-cert', `Registry Seal: ${dossier.certId}`);
+      setText('vault-res-cert', `Certificate ID: ${dossier.certId}`);
 
       const inspectLink = document.getElementById('vault-inspect-link');
       if (inspectLink) {
@@ -661,7 +661,7 @@
         const serial = serialEl ? serialEl.value.trim().toUpperCase() : 'EDITION';
 
         if (feedbackEl) {
-          feedbackEl.textContent = `Request logged (${ticket}) for ${serial} — ${serviceType}. Our Zurich concierge will reply to ${emailEl ? emailEl.value.trim() : 'your email'}.`;
+          feedbackEl.textContent = `Request sent (${ticket}) for ${serial} — ${serviceType}. We will reply to ${emailEl ? emailEl.value.trim() : 'your email'}.`;
           feedbackEl.classList.add('is-visible');
         }
         this.conciergeForm.reset();
@@ -679,17 +679,17 @@
 
         const text = [
           '====================================================',
-          'MHASMIC ATELIER — PROVENANCE & AUTHENTICITY RECORD',
+          'MHASMIC — LAMP AUTHENTICITY CERTIFICATE',
           '====================================================',
-          `Edition:            ${rec.displayName}`,
-          `Tag / Serial:       ${rec.rawPayload || rec.code}`,
-          `Status:             ${rec.statusLabel}`,
-          `Timber Provenance:  ${rec.timberLot}`,
-          `Optical Canopy:     ${rec.shadeBatch}`,
-          `Illumination:       ${rec.ledSpec}`,
-          `Tactile Controls:   ${rec.controlSpec}`,
-          `Certificate Seal:   ${rec.certId}`,
-          `Verified At:        ${new Date().toISOString()}`,
+          `Lamp:           ${rec.displayName}`,
+          `Serial / QR:    ${rec.rawPayload || rec.code}`,
+          `Status:         ${rec.statusLabel}`,
+          `Wood Base:      ${rec.timberLot}`,
+          `Shade:          ${rec.shadeBatch}`,
+          `Light Engine:   ${rec.ledSpec}`,
+          `Controls:       ${rec.controlSpec}`,
+          `Certificate ID: ${rec.certId}`,
+          `Checked On:     ${new Date().toISOString()}`,
           '===================================================='
         ].join('\n');
 

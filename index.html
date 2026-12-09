@@ -145,7 +145,7 @@
     <div class="skel-status-pill" role="status" aria-live="polite">
       <div class="skel-status-row">
         <span class="skel-status-dot"></span>
-        <span class="skel-status-text">Sculpting Atelier…</span>
+        <span class="skel-status-text">Loading Studio…</span>
       </div>
       <div class="skel-progress-track">
         <div class="skel-progress-fill"></div>
@@ -167,22 +167,22 @@
       </a>
 
       <ul class="nav__links" role="list">
-        <li><a href="collection.html" class="nav__link">Collection</a></li>
-        <li><a href="#craftsmanship" class="nav__link">Craft</a></li>
+        <li><a href="collection.html" class="nav__link">Lamps</a></li>
+        <li><a href="#craftsmanship" class="nav__link">How It's Made</a></li>
         <li><a href="#philosophy" class="nav__link">Story</a></li>
-        <li><a href="vault.html" class="nav__link">Atelier Vault</a></li>
-        <li><a href="#waitlist" class="nav__link">Reserve</a></li>
+        <li><a href="vault.html" class="nav__link">Verify QR</a></li>
+        <li><a href="#waitlist" class="nav__link">Waitlist</a></li>
       </ul>
 
       <div class="nav__actions">
         <!-- Interactive Lamp State Toggle in Header -->
         <button id="lamp-toggle-btn" class="lamp-toggle is-active" aria-pressed="true"
-          aria-label="Toggle ambient 3D lamp lighting" title="Toggle 3D ambient lighting & cinematic theme">
+          aria-label="Toggle ambient 3D lamp lighting" title="Turn lamp light on or off">
           <span class="lamp-toggle-dot"></span>
           <span class="lamp-toggle-text">Lamp On</span>
         </button>
 
-        <a href="#waitlist" class="btn-primary btn--small nav__cta">Request Private Access</a>
+        <a href="#waitlist" class="btn-primary btn--small nav__cta">Early Access</a>
         <button class="nav__cart-toggle" aria-label="Open cart" aria-controls="cart-drawer" aria-expanded="false">
           <span class="nav__cart-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -205,13 +205,13 @@
   <!-- Mobile nav drawer -->
   <div id="mobile-nav" class="mobile-nav" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
     <ul class="mobile-nav__links" role="list">
-      <li><a href="collection.html" class="mobile-nav__link">Collection</a></li>
-      <li><a href="#craftsmanship" class="mobile-nav__link">Craft</a></li>
+      <li><a href="collection.html" class="mobile-nav__link">Lamps</a></li>
+      <li><a href="#craftsmanship" class="mobile-nav__link">How It's Made</a></li>
       <li><a href="#philosophy" class="mobile-nav__link">Story</a></li>
-      <li><a href="vault.html" class="mobile-nav__link">Atelier Vault</a></li>
-      <li><a href="#waitlist" class="mobile-nav__link">Reserve</a></li>
+      <li><a href="vault.html" class="mobile-nav__link">Verify QR</a></li>
+      <li><a href="#waitlist" class="mobile-nav__link">Waitlist</a></li>
     </ul>
-    <a href="#waitlist" class="btn-primary mobile-nav__cta">Request Private Access</a>
+    <a href="#waitlist" class="btn-primary mobile-nav__cta">Early Access</a>
   </div>
 
   <!-- =========================================================
@@ -229,10 +229,10 @@
         <div class="hero__col-left">
           <div class="hero__badge-wrap">
             <span class="scarcity-badge">
-              Atelier Series · Handcrafted
+              Handcrafted · Solid Wood
             </span>
             <span class="scarcity-dot-label">
-              ● Limited Studio Editions
+              ● Limited to 100 Each
             </span>
           </div>
 
@@ -241,22 +241,22 @@
           </h1>
 
           <p class="hero__tagline">
-            Tactile Switch &amp; Dual Touch Control. Housed in Solid Wood.
+            Physical switch and two touch controls, built into solid wood.
           </p>
 
           <p class="hero__subtext">
-            Sculpted organic cellular wave canopy seated upon a solid hand-turned American walnut pedestal.
-            Precision-crafted in numbered artisan editions with seamless geometry and a translucent matte finish.
+            Precision-crafted in small numbered batches of 100. Each sculpted lamp pairs a hand-turned American walnut base
+            with seamless geometry and a translucent matte finish for soft, glare-free light.
           </p>
 
           <div class="hero__actions">
             <button class="btn-primary hero__cta btn-acquire" data-product-id="lumina-sahara"
-              data-product-name="Lumina Sahara Cellular Wave" data-product-edition="Atelier Edition"
+              data-product-name="Lumina Sahara" data-product-edition="Edition 01/100"
               data-product-price="2650">
               Acquire Edition
             </button>
             <a href="collection.html" class="hero__link-explore">
-              <span>Explore Collection</span>
+              <span>View All Lamps</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -271,11 +271,11 @@
               <span class="hero__meta-value">American Walnut</span>
             </div>
             <div>
-              <span class="hero__meta-label">Control</span>
-              <span class="hero__meta-value">Switch + Dual Touch</span>
+              <span class="hero__meta-label">Controls</span>
+              <span class="hero__meta-value">Switch + 2 Touch Pads</span>
             </div>
             <div>
-              <span class="hero__meta-label">Calibration</span>
+              <span class="hero__meta-label">Warm Glow</span>
               <span class="hero__meta-value">2200K Amber</span>
             </div>
           </div>
@@ -366,7 +366,7 @@
       <div class="container">
 
         <header class="section-header fade-in-up">
-          <p class="section-overline">Featured Edition</p>
+          <p class="section-overline">Featured Lamp</p>
           <h2 id="featured-heading">The Meridian Arc</h2>
         </header>
 
@@ -386,35 +386,34 @@
               </svg>
             </div>
             <div class="featured-card__badge">
-              <span class="scarcity-badge">Edition 07/100 — 12 Remaining</span>
+              <span class="scarcity-badge">Batch 07 of 100 · 12 Left</span>
             </div>
           </div>
 
           <div class="featured-card__details">
-            <p class="featured-card__material">Solid American Walnut &amp; Translucent Matte Resin</p>
+            <p class="featured-card__material">Solid Walnut Wood &amp; Matte Shade</p>
             <h3 id="featured-product-name" class="featured-card__name">The Meridian Arc</h3>
             <p class="featured-card__desc">
-              An exploration of organic geometry and architectural balance. The Meridian sweeps upward in a single
-              seamless silhouette, pairing a tactile power switch with dedicated touch nodes for color selection and
-              one-touch brightness control within hand-turned solid walnut. A timeless sculptural edition.
+              Designed around clean shape and calm, warm lighting. Flip the switch on the solid walnut base to turn it
+              on or off, tap once to change color, or tap the brightness pad to dim the room.
             </p>
 
             <dl class="featured-card__specs">
               <div class="spec-row">
-                <dt>Form</dt>
-                <dd>Parabolic Tulip Canopy</dd>
+                <dt>Shape</dt>
+                <dd>Curved Tulip Shade</dd>
               </div>
               <div class="spec-row">
-                <dt>Material</dt>
-                <dd>Solid Walnut · Matte Resin</dd>
+                <dt>Materials</dt>
+                <dd>Solid Walnut · Matte Shade</dd>
               </div>
               <div class="spec-row">
-                <dt>Control</dt>
-                <dd>Power Switch · Color &amp; Brightness Touch</dd>
+                <dt>Controls</dt>
+                <dd>Power Switch · Color &amp; Dim Touch</dd>
               </div>
               <div class="spec-row">
-                <dt>Edition</dt>
-                <dd>07 of 100 — Only 12 Remaining</dd>
+                <dt>Availability</dt>
+                <dd>Batch 07 of 100 — 12 Left</dd>
               </div>
             </dl>
 
@@ -425,7 +424,7 @@
               </button>
               <a href="product.html" class="btn-secondary featured-card__wishlist"
                 style="text-decoration: none; text-align: center;">
-                Inspect 3D Model
+                View in 3D
               </a>
             </div>
           </div>
@@ -445,18 +444,16 @@
         </h2>
         <div class="philosophy__body fade-in-up">
           <p class="philosophy__text">
-            mhasmic was born in a workshop on the edge of a forest. The question was
-            simple: what happens when a sculptor decides to make lamps? The answer
-            became an obsession — and then a practice.
+            mhasmic started in a quiet workshop near the forest with a simple
+            question: what happens when a sculptor builds a lamp?
           </p>
           <p class="philosophy__text">
-            Every piece begins as a sketch, becomes a form in clay, and ends as
-            something that cannot be described as a product. It is an object that
-            holds light the way a cathedral holds silence.
+            Each piece starts as a hand sketch, takes shape in wood and matte shade,
+            and fills your room with calm, warm light.
           </p>
         </div>
         <a href="#craftsmanship" class="btn-secondary btn--light philosophy__cta fade-in-up">
-          Discover the Process
+          See How It's Made
         </a>
       </div>
       <!-- Cinematic background grain overlay -->
@@ -470,11 +467,11 @@
       <div class="container">
 
         <header class="section-header fade-in-up">
-          <p class="section-overline">The Collection</p>
+          <p class="section-overline">Our Lamps</p>
           <h2 id="collection-heading">Current Editions</h2>
           <p class="section-subtext">
-            Each edition is limited to one hundred pieces worldwide.<br />
-            Once closed, it is closed forever.
+            Each design is limited to 100 numbered lamps worldwide.<br />
+            Once a design sells out, it is retired forever.
           </p>
         </header>
 
@@ -496,16 +493,16 @@
               <span class="product-card__edition-tag">Edition 01/100</span>
             </div>
             <div class="product-card__info">
-              <p class="product-card__material">Solid American Walnut &amp; Matte Resin</p>
+              <p class="product-card__material">Solid Walnut &amp; Matte Shade</p>
               <h3 id="product-1-name" class="product-card__name">
                 <a href="product.html?id=umbra-01" style="color: inherit; text-decoration: none;">Umbra No.1</a>
               </h3>
-              <p class="product-card__availability" style="color: var(--amber);">23 of 100 Remaining</p>
+              <p class="product-card__availability" style="color: var(--amber);">23 of 100 Left</p>
               <div class="product-card__actions">
-                <a href="product.html?id=umbra-01" class="btn-secondary btn--small">Inspect</a>
+                <a href="product.html?id=umbra-01" class="btn-secondary btn--small">View 3D</a>
                 <button class="btn-primary btn--small btn-acquire" data-product-id="umbra-01"
                   data-product-name="Umbra No.1" data-product-edition="Edition 01/100" data-product-price="2400">
-                  Acquire — € 2,400
+                  Reserve — € 2,400
                 </button>
               </div>
             </div>
@@ -527,16 +524,16 @@
               <span class="product-card__edition-tag">Edition 03/100</span>
             </div>
             <div class="product-card__info">
-              <p class="product-card__material">Solid White Oak &amp; Optical Diffuser</p>
+              <p class="product-card__material">Solid White Oak &amp; Wide Shade</p>
               <h3 id="product-2-name" class="product-card__name">
                 <a href="product.html?id=vela-03" style="color: inherit; text-decoration: none;">Vela No.3</a>
               </h3>
-              <p class="product-card__availability" style="color: var(--amber);">7 of 100 Remaining</p>
+              <p class="product-card__availability" style="color: var(--amber);">7 of 100 Left</p>
               <div class="product-card__actions">
-                <a href="product.html?id=vela-03" class="btn-secondary btn--small">Inspect</a>
+                <a href="product.html?id=vela-03" class="btn-secondary btn--small">View 3D</a>
                 <button class="btn-primary btn--small btn-acquire" data-product-id="vela-03"
                   data-product-name="Vela No.3" data-product-edition="Edition 03/100" data-product-price="2850">
-                  Acquire — € 2,850
+                  Reserve — € 2,850
                 </button>
               </div>
             </div>
@@ -553,17 +550,16 @@
                 <path d="M96 125 L94 220 L106 220 L104 125 Z" fill="#2E2421" />
                 <ellipse cx="100" cy="225" rx="44" ry="12" fill="#1E1715" />
               </svg>
-              <span class="product-card__edition-tag product-card__edition-tag--closed">Edition 02/100 — Closed</span>
+              <span class="product-card__edition-tag product-card__edition-tag--closed">Edition 02/100 — Sold Out</span>
             </div>
             <div class="product-card__info">
-              <p class="product-card__material">Smoked European Ebony &amp; Parabolic Dome</p>
+              <p class="product-card__material">Dark Smoked Ebony &amp; Dome Shade</p>
               <h3 id="product-3-name" class="product-card__name">
                 <a href="product.html?id=solum-02" style="color: inherit; text-decoration: none;">Solum No.2</a>
               </h3>
-              <p class="product-card__availability product-card__availability--closed">Edition Closed · 100/100
-                Allocated</p>
+              <p class="product-card__availability product-card__availability--closed">Sold Out · 100/100 Claimed</p>
               <div class="product-card__actions">
-                <a href="product.html?id=solum-02" class="btn-secondary btn--small">Inspect</a>
+                <a href="product.html?id=solum-02" class="btn-secondary btn--small">View 3D</a>
                 <a href="#waitlist" class="btn-secondary btn--small" style="flex: 1; text-align: center;">Waitlist</a>
               </div>
             </div>
@@ -582,19 +578,19 @@
                 <path d="M96 132 L94 220 L106 220 L104 132 Z" fill="#806248" />
                 <ellipse cx="100" cy="225" rx="44" ry="12" fill="#5E4734" />
               </svg>
-              <span class="product-card__edition-tag">Edition 04/100 · New Release</span>
+              <span class="product-card__edition-tag">Edition 04/100 · New</span>
             </div>
             <div class="product-card__info">
-              <p class="product-card__material">Solid Canadian Maple &amp; Bell Canopy</p>
+              <p class="product-card__material">Solid Maple Wood &amp; Bell Shade</p>
               <h3 id="product-4-name" class="product-card__name">
                 <a href="product.html?id=luma-04" style="color: inherit; text-decoration: none;">Luma No.4</a>
               </h3>
-              <p class="product-card__availability" style="color: var(--amber);">100 Remaining</p>
+              <p class="product-card__availability" style="color: var(--amber);">100 Left</p>
               <div class="product-card__actions">
-                <a href="product.html?id=luma-04" class="btn-secondary btn--small">Inspect</a>
+                <a href="product.html?id=luma-04" class="btn-secondary btn--small">View 3D</a>
                 <button class="btn-primary btn--small btn-acquire" data-product-id="luma-04"
                   data-product-name="Luma No.4" data-product-edition="Edition 04/100" data-product-price="3100">
-                  Acquire — € 3,100
+                  Reserve — € 3,100
                 </button>
               </div>
             </div>
@@ -612,35 +608,34 @@
       <div class="container">
 
         <header class="section-header fade-in-up">
-          <p class="section-overline">The Making</p>
-          <h2 id="craft-heading">Tactile Precision.<br />Solid Wood.</h2>
+          <p class="section-overline">How It's Made</p>
+          <h2 id="craft-heading">Simple Controls.<br />Real Solid Wood.</h2>
         </header>
 
         <!-- Alternating layout: text left, architectural diagram right -->
         <div class="craft-block craft-block--text-left fade-in-up">
           <div class="craft-block__text">
-            <span class="craft-block__eyebrow">01 · Timber Engineering</span>
-            <h3 class="craft-block__heading">Solid American Walnut Pedestal</h3>
+            <span class="craft-block__eyebrow">01 · Wood Craftsmanship</span>
+            <h3 class="craft-block__heading">Hand-Turned Walnut Wood Base</h3>
             <p class="craft-block__body">
-              Every timber base is artisan-made and hand-turned from sustainably harvested American black walnut. Grain
-              density is acoustically verified before shaping. Pure solid hardwood, seamless geometry, and a translucent
-              matte finish that diffuses ambient glow with quiet architectural poise.
+              Every base is artisan-made from real American black walnut wood and checked for clean grain before shaping.
+              Smooth wooden parts lock gently without visible screws, paired with a soft matte shade for warm room light.
             </p>
             <ul class="craft-specs-list" role="list">
               <li class="craft-spec-row">
                 <span class="craft-spec-row__num">01</span>
-                <span class="craft-spec-row__title">Hand-Turned Walnut</span>
-                <span class="craft-spec-row__meta">Solid hardwood plinth &amp; stem</span>
+                <span class="craft-spec-row__title">Real Walnut Wood</span>
+                <span class="craft-spec-row__meta">Solid wood base and neck</span>
               </li>
               <li class="craft-spec-row">
                 <span class="craft-spec-row__num">02</span>
-                <span class="craft-spec-row__title">Natural Wax Sealing</span>
-                <span class="craft-spec-row__meta">Hand-rubbed satin grain protection</span>
+                <span class="craft-spec-row__title">Beeswax Wood Finish</span>
+                <span class="craft-spec-row__meta">Hand-rubbed for smooth protection</span>
               </li>
               <li class="craft-spec-row">
                 <span class="craft-spec-row__num">03</span>
-                <span class="craft-spec-row__title">Concealed Friction Joint</span>
-                <span class="craft-spec-row__meta">Fastener-free canopy interlock</span>
+                <span class="craft-spec-row__title">No Visible Screws</span>
+                <span class="craft-spec-row__meta">Clean lift-off shade fit</span>
               </li>
             </ul>
           </div>
@@ -686,18 +681,18 @@
               <polyline points="206,39 248,39 262,39" stroke="#C29B7A" stroke-opacity="0.6" stroke-width="1" />
               <circle cx="206" cy="39" r="2" fill="#D97532" />
               <text x="268" y="42" fill="#DDD4CE" font-family="Montserrat, sans-serif" font-size="8.5"
-                letter-spacing="1.2">FRICTION JOINT</text>
+                letter-spacing="1.2">LIFT-OFF FIT</text>
               <polyline points="178,96 132,96 112,96" stroke="#C29B7A" stroke-opacity="0.6" stroke-width="1" />
               <circle cx="178" cy="96" r="2" fill="#D97532" />
               <text x="20" y="99" fill="#DDD4CE" font-family="Montserrat, sans-serif" font-size="8.5"
-                letter-spacing="1.2">WALNUT SPINDLE</text>
+                letter-spacing="1.2">WALNUT NECK</text>
               <polyline points="240,157 268,140 282,140" stroke="#C29B7A" stroke-opacity="0.6" stroke-width="1" />
               <text x="286" y="143" fill="#DDD4CE" font-family="Montserrat, sans-serif" font-size="8.5"
                 letter-spacing="1.2">POWER SWITCH</text>
             </svg>
             <div class="craft-media-card__caption">
               <span>American Black Walnut</span>
-              <span>Acoustically Verified Grain</span>
+              <span>Hand-Checked Wood Grain</span>
             </div>
           </div>
         </div>
@@ -741,40 +736,39 @@
             </div>
 
             <div class="craft-media-card__caption">
-              <span>Interactive Hardware Sync</span>
-              <span>Tap Any Node To Test</span>
+              <span>Live 3D Controls</span>
+              <span>Tap Any Button to Try</span>
             </div>
           </div>
 
           <div class="craft-block__text">
-            <span class="craft-block__eyebrow">02 · Tactile Electronics</span>
-            <h3 class="craft-block__heading">Power Switch &amp; Dual Touch Architecture</h3>
+            <span class="craft-block__eyebrow">02 · Easy Controls &amp; LED Light</span>
+            <h3 class="craft-block__heading">Power Switch &amp; Two Touch Sensors</h3>
             <p class="craft-block__body">
-              Engineered for intuitive tactile ritual: a dedicated physical switch on the walnut pedestal handles crisp
-              on/off power, one touch sensor shifts seamlessly across curated tones from an individually addressable
-              full-spectrum LED array capable of generating 16.7 million distinct color combinations, and a second
-              one-touch control adjusts brightness levels with smooth, even diffusion.
+              Built to be easy every day: a physical switch on the wood base turns the lamp on or off. One touch spot
+              changes colors using an LED system that can create 16.7 million distinct color combinations, and a second
+              touch spot adjusts brightness smoothly.
             </p>
             <ul class="craft-specs-list" role="list">
               <li class="craft-spec-row">
                 <span class="craft-spec-row__num">01</span>
-                <span class="craft-spec-row__title">Tactile Power Switch</span>
-                <span class="craft-spec-row__meta">Crisp base On / Off toggle</span>
+                <span class="craft-spec-row__title">Power Switch</span>
+                <span class="craft-spec-row__meta">Simple On / Off toggle on the base</span>
               </li>
               <li class="craft-spec-row">
                 <span class="craft-spec-row__num">02</span>
-                <span class="craft-spec-row__title">Touch Color Control</span>
-                <span class="craft-spec-row__meta">6-tone ambient spectrum</span>
+                <span class="craft-spec-row__title">Color Touch</span>
+                <span class="craft-spec-row__meta">Tap to switch between 6 colors</span>
               </li>
               <li class="craft-spec-row">
                 <span class="craft-spec-row__num">03</span>
-                <span class="craft-spec-row__title">One-Touch Brightness</span>
-                <span class="craft-spec-row__meta">25% · 50% · 75% · 100% dimming</span>
+                <span class="craft-spec-row__title">Brightness Touch</span>
+                <span class="craft-spec-row__meta">25% · 50% · 75% · 100% levels</span>
               </li>
               <li class="craft-spec-row">
                 <span class="craft-spec-row__num">04</span>
-                <span class="craft-spec-row__title">Full-Spectrum LED Engine</span>
-                <span class="craft-spec-row__meta">16.7M color combinations · 24-bit RGB</span>
+                <span class="craft-spec-row__title">16.7M Color LEDs</span>
+                <span class="craft-spec-row__meta">Millions of rich, smooth light shades</span>
               </li>
             </ul>
           </div>
@@ -782,17 +776,17 @@
 
         <!-- Exploded View Interactive Section -->
         <div class="craft-exploded fade-in-up">
-          <span class="craft-exploded__eyebrow">Architectural Breakdown</span>
-          <h3 class="craft-exploded__heading">Exploded Atelier Anatomy</h3>
+          <span class="craft-exploded__eyebrow">Inside View</span>
+          <h3 class="craft-exploded__heading">See Inside the Lamp</h3>
           <p class="craft-exploded__body">
-            Inspect how the cellular wave shade lifts effortlessly off the turned wooden spindle without fasteners.
+            Watch how the matte shade lifts cleanly off the wooden neck with no screws or tools.
           </p>
           <div class="craft-exploded__actions">
             <button class="btn-primary btn--small" id="craft-explode-btn">
-              <span>Trigger Exploded View in 3D</span>
+              <span>Open Inside 3D View</span>
             </button>
             <a href="product.html" class="btn-secondary btn--small">
-              Full Technical Blueprint
+              Full Details &amp; 3D
             </a>
           </div>
         </div>
@@ -806,14 +800,13 @@
     <section id="waitlist" class="section-waitlist" aria-labelledby="waitlist-heading">
       <div class="container">
         <div class="waitlist__inner fade-in-up">
-          <p class="section-overline">Limited Access</p>
+          <p class="section-overline">Early Access</p>
           <h2 id="waitlist-heading" class="waitlist__heading">
             Request<br />Private Access.
           </h2>
           <p class="waitlist__subtext">
-            mhasmic pieces are not sold through retail. Access to new editions is
-            offered exclusively to members of our private list — ahead of any
-            announcement.
+            Our lamps are not sold in retail stores. Leave your email to get early
+            notice before each new batch of 100 lamps opens.
           </p>
 
           <form class="waitlist__form" id="waitlist-form" action="#" method="POST" novalidate>
@@ -826,7 +819,7 @@
               </button>
             </div>
             <p class="waitlist__disclaimer">
-              No selling of your data. No newsletters. Only edition access.
+              No spam. No ads. Just a short note when a new lamp is ready.
             </p>
           </form>
 
@@ -859,24 +852,24 @@
 
         <nav class="footer__nav" aria-label="Footer navigation">
           <ul role="list">
-            <li><a href="#collection" class="footer__nav-link">Collection</a></li>
-            <li><a href="#craftsmanship" class="footer__nav-link">Craft</a></li>
+            <li><a href="#collection" class="footer__nav-link">Lamps</a></li>
+            <li><a href="#craftsmanship" class="footer__nav-link">How It's Made</a></li>
             <li><a href="#philosophy" class="footer__nav-link">Story</a></li>
-            <li><a href="#waitlist" class="footer__nav-link">Reserve</a></li>
+            <li><a href="#waitlist" class="footer__nav-link">Waitlist</a></li>
           </ul>
         </nav>
 
         <div class="footer__info">
           <ul role="list">
-            <li><a href="vault.html" class="footer__nav-link">Atelier Vault &amp; Provenance</a></li>
-            <li><a href="collection.html" class="footer__nav-link">The Collection</a></li>
-            <li><a href="#craftsmanship" class="footer__nav-link">Artisan Craft</a></li>
-            <li><a href="#waitlist" class="footer__nav-link">Private Consultation</a></li>
+            <li><a href="vault.html" class="footer__nav-link">Verify Lamp / QR Scan</a></li>
+            <li><a href="collection.html" class="footer__nav-link">All Lamps</a></li>
+            <li><a href="#craftsmanship" class="footer__nav-link">Wood &amp; Controls</a></li>
+            <li><a href="#waitlist" class="footer__nav-link">Contact &amp; Orders</a></li>
           </ul>
         </div>
 
         <div class="footer__social">
-          <p class="footer__social-label">Follow the Making</p>
+          <p class="footer__social-label">Follow Us</p>
           <ul class="footer__social-links" role="list">
             <li>
               <a href="#" class="footer__social-link" aria-label="mhasmic on Instagram">
@@ -934,8 +927,8 @@
 
     <div class="cart-drawer__body">
       <div class="cart-drawer__empty" id="cart-empty">
-        <p>No pieces selected.</p>
-        <a href="#collection" class="btn-secondary cart-drawer__browse">Explore Collection</a>
+        <p>No lamps selected yet.</p>
+        <a href="#collection" class="btn-secondary cart-drawer__browse">View Lamps</a>
       </div>
       <ul class="cart-drawer__items" id="cart-items" role="list" aria-live="polite"></ul>
     </div>
@@ -946,10 +939,10 @@
         <span id="cart-total" aria-live="polite">—</span>
       </div>
       <button type="button" class="btn-primary cart-drawer__checkout" style="width: 100%;" disabled>
-        Secure Your Piece
+        Reserve Now
       </button>
       <p class="cart-drawer__note">
-        All acquisitions are handled through private consultation.
+        We will confirm wood finish and free delivery by email.
       </p>
     </div>
   </aside>

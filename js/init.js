@@ -332,7 +332,7 @@
         if (window.mhasmicScene) {
           window.mhasmicScene.explodeShade();
           const span = craftExplodeBtn.querySelector('span');
-          if (span) span.textContent = 'Exploded View Active ↑';
+          if (span) span.textContent = 'Inside View Open ↑';
 
           const heroEl = document.getElementById('hero');
           if (heroEl) {
@@ -419,7 +419,7 @@
           errNote.className = 'waitlist-error';
           errNote.setAttribute('role', 'alert');
           errNote.style.cssText = 'color: #e06c53; font-size: 13px; letter-spacing: 0.5px; margin-top: 12px; font-family: var(--font-body);';
-          errNote.textContent = 'Please enter a valid email address for your private invitation.';
+          errNote.textContent = 'Please enter a valid email address.';
           form.parentElement.appendChild(errNote);
           if (input) input.focus();
           return;
@@ -428,13 +428,13 @@
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.dataset.originalText = submitBtn.textContent;
-          submitBtn.textContent = 'Allocating...';
+          submitBtn.textContent = 'Sending...';
         }
 
         setTimeout(() => {
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Access Requested ✓';
+            submitBtn.textContent = 'Added ✓';
           }
           if (input) input.value = '';
 
@@ -449,7 +449,7 @@
               note.style.cssText = 'color: var(--amber, #D97532); font-size: 13px; letter-spacing: 1px; margin-top: 16px; font-family: var(--font-body);';
               form.parentElement.appendChild(note);
             }
-            note.textContent = 'Your invitation has been cataloged. You will be privately alerted.';
+            note.textContent = 'You are on the list. We will email you before the next release.';
           }
 
           setTimeout(() => {

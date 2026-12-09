@@ -159,10 +159,10 @@ class MhasimicCart {
     const panel = document.createElement('div');
     panel.className = 'cart-confirmation';
     panel.innerHTML = [
-      '<span class="cart-confirmation__eyebrow">Allocation Logged</span>',
-      '<h3 class="cart-confirmation__title">Private Consultation Reserved</h3>',
+      '<span class="cart-confirmation__eyebrow">Request Saved</span>',
+      '<h3 class="cart-confirmation__title">Reservation Received</h3>',
       `<p class="cart-confirmation__ref">Reference: <strong>${this._escHtml(referenceId)}</strong></p>`,
-      `<p class="cart-confirmation__desc">${this._escHtml(piecesSummary)} (€ ${Number(subtotal).toLocaleString('en-US')}). Our atelier concierge will reach out within 2 hours to finalize timber selection and white-glove delivery.</p>`
+      `<p class="cart-confirmation__desc">${this._escHtml(piecesSummary)} (€ ${Number(subtotal).toLocaleString('en-US')}). We will email you within 2 hours to confirm wood finish and free delivery.</p>`
     ].join('');
     body.prepend(panel);
   }
