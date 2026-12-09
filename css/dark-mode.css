@@ -537,6 +537,46 @@ body {
   color: var(--amber, #D97532);
 }
 
+/* ─── Checkout Page (checkout.html) ──────────────────────── */
+.lamp-on .section-checkout {
+  background: radial-gradient(ellipse at 22% 16%, rgba(217, 117, 50, 0.12) 0%, #1C1513 72%) !important;
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .checkout-card {
+  background: rgba(40, 31, 28, 0.88) !important;
+  border-color: rgba(194, 155, 122, 0.28) !important;
+}
+
+.lamp-on .checkout-card__title,
+.lamp-on .checkout-input,
+.lamp-on .checkout-radio-card__body strong,
+.lamp-on .checkout-pay-tab,
+.lamp-on .checkout-mini-item__info strong,
+.lamp-on .checkout-mini-item__price {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .checkout-radio-card__body span,
+.lamp-on .checkout-pay-note p,
+.lamp-on .checkout-mini-item__info span {
+  color: #CFC3BC !important;
+}
+
+.lamp-on .checkout-input::placeholder {
+  color: rgba(251, 249, 246, 0.38);
+}
+
+.lamp-on .checkout-select option {
+  background: #2C2118;
+  color: #FBF9F6;
+}
+
+.lamp-on .checkout-error-banner {
+  background: rgba(192, 57, 43, 0.16);
+  color: #F5A89D;
+}
+
 .lamp-on .cart-summary-row--discount dd {
   color: #7CE095 !important;
 }

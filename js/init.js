@@ -135,22 +135,16 @@
       });
     });
 
-    // Checkout / "Secure Your Piece"
+    // Checkout / "Reserve Now" -> navigate cleanly to checkout.html
     document.addEventListener('click', (e) => {
       const checkoutBtn = e.target.closest('.cart-checkout, .cart-drawer__checkout');
       if (checkoutBtn) {
         e.preventDefault();
         if (!window.mhasimicCart || window.mhasimicCart.items.length === 0) return;
-
-        const subtotal = window.mhasimicCart.items.reduce((sum, i) => sum + (Number(i.price) || 0) * (i.quantity || 1), 0);
-        const pieces = window.mhasimicCart.items
-          .map(i => `${i.name}${i.edition ? ` (${i.edition})` : ''}${i.quantity > 1 ? ` × ${i.quantity}` : ''}`)
-          .join(', ');
-        const referenceId = 'MHA-REQ-' + Math.floor(100000 + Math.random() * 900000);
-
-        window.mhasimicCart.clear();
-        window.mhasimicCart.showConfirmation(referenceId, pieces, subtotal);
-        updateAllCartCounts();
+        if (window.mhasimicCart.isOpen) {
+          window.mhasimicCart.close();
+        }
+        window.location.href = 'checkout.html';
       }
     });
 

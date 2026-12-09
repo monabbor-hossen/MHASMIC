@@ -1,0 +1,345 @@
+/**
+ * mhasmic — Checkout Page Controller
+ * Handles live shipping calculations, promo toggle sync, card formatting,
+ * friendly validation, and localStorage order persistence for order-success/orders.
+ */
+(function (window) {
+  'use strict';
+
+  function escHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatEuro(amount) {
+    return '€ ' + Number(amount || 0).toLocaleString('en-US');
+  }
+
+  function initCheckoutPage() {
+    const form = document.getElementById('checkout-form');
+    if (!form) return;
+
+    const layoutEl = document.getElementById('checkout-layout');
+    const emptyEl = document.getElementById('checkout-empty');
+    const miniItemsEl = document.getElementById('checkout-mini-items');
+    const qtyEl = document.getElementById('chk-summary-qty');
+    const subEl = document.getElementById('chk-subtotal');
+    const discRow = document.getElementById('chk-discount-row');
+    const promoTagEl = document.getElementById('chk-promo-tag');
+    const discEl = document.getElementById('chk-discount');
+    const shipEl = document.getElementById('chk-shipping');
+    const totalEl = document.getElementById('chk-total');
+    const errBanner = document.getElementById('checkout-error-banner');
+    const submitBtn = document.getElementById('checkout-submit-btn');
+
+    let shippingCost = 0;
+    let deliveryLabel = 'Insured Wooden Box Shipping (5–7 business days)';
+    let paymentMethod = 'card';
+
+    function getCart() {
+      return window.mhasimicCart;
+    }
+
+    function renderCheckoutSummary() {
+      const cart = getCart();
+      const items = cart ? cart.items : [];
+
+      if (!items.length) {
+        if (layoutEl) layoutEl.hidden = true;
+        if (emptyEl) emptyEl.hidden = false;
+        return;
+      }
+
+      if (layoutEl) layoutEl.hidden = false;
+      if (emptyEl) emptyEl.hidden = true;
+
+      const totals = cart.getTotals ? cart.getTotals() : {
+        qty: items.reduce((s, i) => s + (i.quantity || 1), 0),
+        subtotal: items.reduce((s, i) => s + (Number(i.price) || 0) * (i.quantity || 1), 0),
+        discount: 0,
+        total: items.reduce((s, i) => s + (Number(i.price) || 0) * (i.quantity || 1), 0),
+        promo: null
+      };
+
+      if (miniItemsEl) {
+        miniItemsEl.innerHTML = items.map(item => {
+          const linePrice = (Number(item.price) || 0) * (Number(item.quantity) || 1);
+          const thumb = cart._getLampThumbSvg ? cart._getLampThumbSvg(item.id) : '';
+          return `
+            <li class="checkout-mini-item">
+              <div class="checkout-mini-item__thumb">${thumb}</div>
+              <div class="checkout-mini-item__info">
+                <strong>${escHtml(item.name)}</strong>
+                <span>Qty: ${item.quantity}${item.edition ? ' · ' + escHtml(item.edition) : ''}</span>
+              </div>
+              <span class="checkout-mini-item__price">${formatEuro(linePrice)}</span>
+            </li>
+          `;
+        }).join('');
+      }
+
+      if (qtyEl) qtyEl.textContent = String(totals.qty);
+      if (subEl) subEl.textContent = formatEuro(totals.subtotal);
+
+      if (discRow) {
+        const showDisc = Boolean(totals.promo && totals.discount > 0);
+        discRow.hidden = !showDisc;
+        if (showDisc) {
+          if (promoTagEl) promoTagEl.textContent = totals.promo.code;
+          if (discEl) discEl.textContent = '- ' + formatEuro(totals.discount);
+        }
+      }
+
+      if (shipEl) {
+        shipEl.textContent = shippingCost > 0 ? formatEuro(shippingCost) : 'Free';
+        shipEl.classList.toggle('cart-summary-free', shippingCost === 0);
+      }
+
+      const finalTotal = Math.max(0, totals.total + shippingCost);
+      if (totalEl) totalEl.textContent = formatEuro(finalTotal);
+    }
+
+    // Delivery option toggle
+    document.querySelectorAll('input[name="delivery"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        shippingCost = Number(radio.dataset.cost) || 0;
+        const bodyTitle = radio.closest('.checkout-radio-card')?.querySelector('strong');
+        deliveryLabel = bodyTitle ? bodyTitle.textContent.trim() : radio.value;
+
+        document.querySelectorAll('.checkout-radio-card').forEach(card => {
+          card.classList.toggle('is-selected', card.contains(radio));
+        });
+        renderCheckoutSummary();
+      });
+    });
+
+    // Payment method tabs
+    const payPanels = {
+      card: document.getElementById('pay-panel-card'),
+      wallet: document.getElementById('pay-panel-wallet'),
+      transfer: document.getElementById('pay-panel-transfer')
+    };
+    document.querySelectorAll('input[name="payment"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        paymentMethod = radio.value;
+        document.querySelectorAll('.checkout-pay-tab').forEach(tab => {
+          tab.classList.toggle('is-selected', tab.contains(radio));
+        });
+        Object.keys(payPanels).forEach(key => {
+          if (payPanels[key]) payPanels[key].hidden = key !== paymentMethod;
+        });
+      });
+    });
+
+    // Friendly Card Input Formatting
+    const cardNumInput = document.getElementById('chk-card-num');
+    const cardExpInput = document.getElementById('chk-card-exp');
+    const cardCvcInput = document.getElementById('chk-card-cvc');
+
+    if (cardNumInput) {
+      cardNumInput.addEventListener('input', () => {
+        const digits = cardNumInput.value.replace(/\D/g, '').slice(0, 16);
+        cardNumInput.value = digits.replace(/(.{4})/g, '$1 ').trim();
+      });
+    }
+    if (cardExpInput) {
+      cardExpInput.addEventListener('input', () => {
+        const digits = cardExpInput.value.replace(/\D/g, '').slice(0, 4);
+        cardExpInput.value = digits.length > 2 ? digits.slice(0, 2) + '/' + digits.slice(2) : digits;
+      });
+    }
+    if (cardCvcInput) {
+      cardCvcInput.addEventListener('input', () => {
+        cardCvcInput.value = cardCvcInput.value.replace(/\D/g, '').slice(0, 4);
+      });
+    }
+
+    // Collapsible Promo Toggle (synced with cart.js)
+    const promoToggle = document.getElementById('chk-promo-toggle');
+    const promoBox = document.getElementById('chk-promo-box');
+    const promoInput = document.getElementById('chk-promo-input');
+    const promoApply = document.getElementById('chk-promo-apply');
+    const promoFeedback = document.getElementById('chk-promo-feedback');
+    const promoRemove = document.getElementById('chk-promo-remove');
+
+    function setPromoOpen(open, focusInput) {
+      if (!promoBox || !promoToggle) return;
+      promoBox.hidden = !open;
+      promoToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      const icon = promoToggle.querySelector('.cart-promo-toggle__icon');
+      if (icon) icon.textContent = open ? '−' : '+';
+      if (open && focusInput && promoInput) promoInput.focus();
+    }
+
+    if (promoToggle) {
+      promoToggle.addEventListener('click', () => {
+        setPromoOpen(promoBox.hidden, promoBox.hidden);
+      });
+    }
+
+    function applyCheckoutPromo() {
+      const cart = getCart();
+      if (!cart || !cart.applyPromo) return;
+      const res = cart.applyPromo(promoInput ? promoInput.value : '');
+      if (promoFeedback) {
+        promoFeedback.textContent = res.message;
+        promoFeedback.dataset.tone = res.ok ? 'success' : 'error';
+      }
+      renderCheckoutSummary();
+    }
+
+    if (promoApply) {
+      promoApply.addEventListener('click', applyCheckoutPromo);
+    }
+    if (promoInput) {
+      promoInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyCheckoutPromo();
+        }
+      });
+    }
+    if (promoRemove) {
+      promoRemove.addEventListener('click', () => {
+        const cart = getCart();
+        if (cart && cart.clearPromo) cart.clearPromo();
+        if (promoInput) promoInput.value = '';
+        if (promoFeedback) {
+          promoFeedback.textContent = 'Promo code removed.';
+          promoFeedback.dataset.tone = '';
+        }
+        renderCheckoutSummary();
+      });
+    }
+
+    const cartOnInit = getCart();
+    if (cartOnInit && cartOnInit.promoCode && promoInput) {
+      promoInput.value = cartOnInit.promoCode;
+      setPromoOpen(true, false);
+    }
+
+    // Wrap cart.render so drawer removals update checkout summary live
+    if (cartOnInit && typeof cartOnInit.render === 'function') {
+      const origRender = cartOnInit.render.bind(cartOnInit);
+      cartOnInit.render = function () {
+        origRender();
+        renderCheckoutSummary();
+      };
+    }
+
+    // Form Submit & Validation
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cart = getCart();
+      const items = cart ? cart.items : [];
+      if (!items.length) return;
+
+      form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+      if (errBanner) errBanner.hidden = true;
+
+      const requiredIds = ['chk-name', 'chk-email', 'chk-phone', 'chk-address', 'chk-city', 'chk-postal', 'chk-country'];
+      if (paymentMethod === 'card') {
+        requiredIds.push('chk-card-num', 'chk-card-exp', 'chk-card-cvc');
+      }
+
+      let firstInvalid = null;
+      let errorMsg = 'Please fill in all required shipping and payment fields.';
+
+      for (const id of requiredIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const val = el.value.trim();
+        let valid = Boolean(val);
+
+        if (valid && id === 'chk-email') {
+          valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+          if (!valid) errorMsg = 'Please enter a valid email address.';
+        } else if (valid && id === 'chk-card-num') {
+          valid = val.replace(/\D/g, '').length >= 12;
+          if (!valid) errorMsg = 'Please enter a valid card number (at least 12 digits).';
+        } else if (valid && id === 'chk-card-exp') {
+          valid = /^\d{2}\/\d{2}$/.test(val);
+          if (!valid) errorMsg = 'Please enter card expiry in MM/YY format.';
+        } else if (valid && id === 'chk-card-cvc') {
+          valid = val.replace(/\D/g, '').length >= 3;
+          if (!valid) errorMsg = 'Please enter a valid 3-4 digit card security code.';
+        }
+
+        if (!valid) {
+          el.classList.add('is-invalid');
+          if (!firstInvalid) firstInvalid = el;
+        }
+      }
+
+      if (firstInvalid) {
+        if (errBanner) {
+          errBanner.textContent = errorMsg;
+          errBanner.hidden = false;
+        }
+        firstInvalid.focus();
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // Build order record
+      const totals = cart.getTotals ? cart.getTotals() : { qty: 0, subtotal: 0, discount: 0, total: 0, promo: null };
+      const orderId = 'MHA-ORD-' + Math.floor(100000 + Math.random() * 900000);
+      const valOf = id => (document.getElementById(id)?.value || '').trim();
+
+      const orderRecord = {
+        orderId,
+        createdAt: new Date().toISOString(),
+        status: 'Order Confirmed',
+        customer: {
+          name: valOf('chk-name'),
+          email: valOf('chk-email'),
+          phone: valOf('chk-phone')
+        },
+        address: {
+          street: valOf('chk-address'),
+          apartment: valOf('chk-apt'),
+          city: valOf('chk-city'),
+          postal: valOf('chk-postal'),
+          country: valOf('chk-country')
+        },
+        delivery: {
+          method: deliveryLabel,
+          cost: shippingCost
+        },
+        paymentMethod,
+        note: valOf('chk-note'),
+        items: items.map(i => ({ ...i })),
+        subtotal: totals.subtotal,
+        promoCode: totals.promo ? totals.promo.code : '',
+        discount: totals.discount,
+        shippingCost,
+        total: Math.max(0, totals.total + shippingCost)
+      };
+
+      try {
+        localStorage.setItem('mhasmic_last_order', JSON.stringify(orderRecord));
+        const existing = JSON.parse(localStorage.getItem('mhasmic_orders') || '[]');
+        const list = Array.isArray(existing) ? existing : [];
+        list.unshift(orderRecord);
+        localStorage.setItem('mhasmic_orders', JSON.stringify(list.slice(0, 20)));
+      } catch (err) {}
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Placing Order...';
+      }
+
+      cart.clear();
+      if (cart.clearPromo) cart.clearPromo();
+
+      window.location.href = 'order-success.html?order=' + encodeURIComponent(orderId);
+    });
+
+    renderCheckoutSummary();
+  }
+
+  document.addEventListener('DOMContentLoaded', initCheckoutPage);
+})(window);
