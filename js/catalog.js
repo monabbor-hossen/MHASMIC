@@ -228,6 +228,30 @@
   // Provide alias lookup for 'meridian-arc' -> 'lumina-sahara'
   MHASMIC_CATALOG['meridian-arc'] = MHASMIC_CATALOG['lumina-sahara'];
 
+  // Apply live price / stock / status overrides managed from Studio Admin
+  MHASMIC_CATALOG.applyOverrides = function() {
+    try {
+      const raw = localStorage.getItem('mhasmic_catalog_overrides');
+      if (!raw) return;
+      const overrides = JSON.parse(raw);
+      if (!overrides || typeof overrides !== 'object') return;
+      Object.keys(overrides).forEach(id => {
+        const entry = MHASMIC_CATALOG[id];
+        const ov = overrides[id];
+        if (!entry || !ov || typeof entry !== 'object') return;
+        if (typeof ov.price === 'number' && ov.price > 0) entry.price = ov.price;
+        if (typeof ov.remaining === 'number' && ov.remaining >= 0) {
+          entry.remaining = ov.remaining;
+          entry.remainingText = ov.remaining === 0
+            ? 'Sold Out · 100/100 Claimed'
+            : (ov.remaining <= 15 ? `Only ${ov.remaining} Left` : `${ov.remaining} of ${entry.totalEditions || 100} Left`);
+        }
+        if (ov.status) entry.status = ov.status;
+      });
+    } catch (e) {}
+  };
+  MHASMIC_CATALOG.applyOverrides();
+
   // Catalog Helper APIs
   MHASMIC_CATALOG.getAll = function() {
     // Return unique items (exclude meridian-arc duplicate alias)

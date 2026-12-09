@@ -251,18 +251,42 @@
           </ol>
         </nav>
 
-        <!-- Page Header -->
-        <header class="cart-page-header" style="margin-bottom: 1.75rem;">
-          <div class="cart-page-header__intro">
-            <span class="section-overline">Live Delivery Status</span>
-            <h1 id="orders-page-title" class="cart-page-header__title">Track Your Order</h1>
-            <p class="cart-page-header__sub">
-              Enter your Order ID, mobile number, or email to follow your lamp from Chattogram across all 64 districts.
-            </p>
+        <!-- Login Required Gate (Visible only when signed out) -->
+        <div id="orders-auth-gate" class="checkout-card orders-auth-gate">
+          <div class="orders-auth-gate__icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
           </div>
-        </header>
+          <span class="section-overline">Member-Only Access</span>
+          <h1 id="orders-page-title" class="cart-page-header__title" style="margin-bottom: 0.65rem;">Sign In to Track Your Order</h1>
+          <p class="legal-copy" style="max-width: 48ch; margin: 0 auto 1.5rem;">
+            Live shipment tracking is only accessible after signing in to your mhasmic account. Sign in to view your Chattogram &amp; nationwide order statuses.
+          </p>
+          <div class="auth-submit-actions" style="justify-content: center;">
+            <a href="account.html?redirect=orders.html" class="btn-primary">Sign In / Create Account</a>
+            <a href="collection.html" class="btn-secondary">Browse Lamps</a>
+          </div>
+        </div>
 
-        <!-- Lookup Search Bar -->
+        <!-- Logged-In Track Order Workspace -->
+        <div id="orders-workspace" hidden>
+          <!-- Page Header -->
+          <header class="cart-page-header" style="margin-bottom: 1.75rem;">
+            <div class="cart-page-header__intro">
+              <span class="section-overline">Signed-In Delivery Status</span>
+              <h2 class="cart-page-header__title">Track Your Order</h2>
+              <p class="cart-page-header__sub">
+                Search your Order ID, mobile number, or email to follow your lamp from Chattogram across all 64 districts.
+              </p>
+            </div>
+            <div class="cart-page-header__meta">
+              <a href="account.html" class="btn-secondary btn--small">Back to Dashboard</a>
+            </div>
+          </header>
+
+          <!-- Lookup Search Bar -->
         <div class="orders-search-card">
           <form class="orders-search-form" id="orders-search-form" novalidate>
             <label for="orders-query-input" class="sr-only">Order ID, Mobile Number, or Email</label>
@@ -368,6 +392,7 @@
           </aside>
 
         </div>
+        </div><!-- /#orders-workspace -->
 
       </div>
     </section>

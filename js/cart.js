@@ -4,10 +4,35 @@
  */
 
 const MHASMIC_PROMOS = {
-  MHASMIC10: { code: 'MHASMIC10', rate: 0.10, label: '10% off' },
-  EID10: { code: 'EID10', rate: 0.10, label: '10% off' },
-  WELCOME5: { code: 'WELCOME5', rate: 0.05, label: '5% off' }
+  MHASMIC10: { code: 'MHASMIC10', rate: 0.10, label: '10% off', active: true },
+  EID10: { code: 'EID10', rate: 0.10, label: '10% off', active: true },
+  WELCOME5: { code: 'WELCOME5', rate: 0.05, label: '5% off', active: true }
 };
+
+function getMhasmicPromos() {
+  const merged = {};
+  Object.keys(MHASMIC_PROMOS).forEach(k => { merged[k] = { ...MHASMIC_PROMOS[k] }; });
+  try {
+    const raw = localStorage.getItem('mhasmic_promo_overrides');
+    if (raw) {
+      const ov = JSON.parse(raw);
+      if (ov && typeof ov === 'object') {
+        Object.keys(ov).forEach(code => {
+          const item = ov[code];
+          if (item && typeof item.rate === 'number') {
+            merged[code.toUpperCase()] = {
+              code: code.toUpperCase(),
+              rate: item.rate,
+              label: item.label || `${Math.round(item.rate * 100)}% off`,
+              active: item.active !== false
+            };
+          }
+        });
+      }
+    }
+  } catch (e) {}
+  return merged;
+}
 
 class MhasimicCart {
   constructor() {
@@ -24,8 +49,9 @@ class MhasimicCart {
 
   _loadPromo() {
     try {
+      const promos = getMhasmicPromos();
       const saved = (localStorage.getItem(this.promoKey) || '').trim().toUpperCase();
-      return MHASMIC_PROMOS[saved] ? saved : '';
+      return promos[saved] && promos[saved].active !== false ? saved : '';
     } catch (e) {
       return '';
     }
@@ -39,23 +65,27 @@ class MhasimicCart {
   }
 
   getTotals() {
+    const promos = getMhasmicPromos();
     const qty = this.items.reduce((sum, i) => sum + (Number(i.quantity) || 1), 0);
     const subtotal = this.items.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.quantity) || 1), 0);
-    const promo = this.promoCode ? MHASMIC_PROMOS[this.promoCode] : null;
+    const candidate = this.promoCode ? promos[this.promoCode] : null;
+    const promo = candidate && candidate.active !== false ? candidate : null;
     const discount = promo ? Math.round(subtotal * promo.rate) : 0;
     const total = Math.max(0, subtotal - discount);
     return { qty, subtotal, discount, total, promo };
   }
 
   applyPromo(code) {
+    const promos = getMhasmicPromos();
     const clean = String(code || '').trim().toUpperCase();
-    if (!clean || !MHASMIC_PROMOS[clean]) {
-      return { ok: false, message: 'Code not recognized. Try MHASMIC10, EID10, or WELCOME5.' };
+    const promo = clean ? promos[clean] : null;
+    if (!promo || promo.active === false) {
+      return { ok: false, message: 'Code not active or recognized. Try MHASMIC10, EID10, or WELCOME5.' };
     }
     this.promoCode = clean;
     this._savePromo();
     this.render();
-    return { ok: true, message: `Promo ${clean} applied (${MHASMIC_PROMOS[clean].label}).` };
+    return { ok: true, message: `Promo ${clean} applied (${promo.label}).` };
   }
 
   clearPromo() {

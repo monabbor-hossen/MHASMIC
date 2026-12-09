@@ -196,13 +196,14 @@
   }
 
   function resolveStageIndex(order) {
-    if (typeof order.stageIndex === 'number' && order.stageIndex >= 0 && order.stageIndex < STAGES.length) {
+    const statusText = String(order.status || '').toLowerCase();
+    if (statusText.includes('cancel')) return -1;
+    if (statusText.includes('deliver') && !statusText.includes('out')) return 3;
+    if (statusText.includes('out') || statusText.includes('transit') || statusText.includes('ship') || statusText.includes('dispatch') || statusText.includes('courier')) return 2;
+    if (statusText.includes('pack') || statusText.includes('craft') || statusText.includes('ready') || statusText.includes('finish') || statusText.includes('inspect') || statusText.includes('box')) return 1;
+    if (typeof order.stageIndex === 'number' && order.stageIndex >= 0 && order.stageIndex < STAGES.length && !order.status) {
       return order.stageIndex;
     }
-    const statusText = String(order.status || '').toLowerCase();
-    if (statusText.includes('deliver')) return 3;
-    if (statusText.includes('out') || statusText.includes('transit') || statusText.includes('ship')) return 2;
-    if (statusText.includes('pack') || statusText.includes('craft') || statusText.includes('ready')) return 1;
 
     // Derive natural stage progress from age of saved order
     if (order.createdAt) {
@@ -215,15 +216,13 @@
   }
 
   function deriveCourier(order) {
-    if (order.courier) return order.courier;
-    const method = String(order.delivery && order.delivery.method || '').toLowerCase();
-    if (method.includes('express') || method.includes('same-day')) {
-      return 'mhasmic Express Rider (Chattogram City)';
-    }
-    if (method.includes('nationwide') || method.includes('outside')) {
-      return 'Steadfast / Pathao Nationwide Courier';
-    }
-    return 'Inside Chattogram Dedicated Dispatch';
+    const base = order.courier || (function () {
+      const method = String(order.delivery && order.delivery.method || '').toLowerCase();
+      if (method.includes('express') || method.includes('same-day')) return 'mhasmic Express Rider (Chattogram City)';
+      if (method.includes('nationwide') || method.includes('outside')) return 'Steadfast / Pathao Nationwide Courier';
+      return 'Inside Chattogram Dedicated Dispatch';
+    })();
+    return order.trackingCode ? `${base} · CN #${order.trackingCode}` : base;
   }
 
   function deriveEta(order, stageIdx) {
@@ -292,6 +291,19 @@
   }
 
   function initOrdersPage() {
+    const authGate = document.getElementById('orders-auth-gate');
+    const workspace = document.getElementById('orders-workspace');
+    const session = window.mhasmicAuth && window.mhasmicAuth.getSession ? window.mhasmicAuth.getSession() : null;
+
+    if (!session) {
+      if (authGate) authGate.hidden = false;
+      if (workspace) workspace.hidden = true;
+      return;
+    }
+
+    if (authGate) authGate.hidden = true;
+    if (workspace) workspace.hidden = false;
+
     const trackerCard = document.getElementById('orders-tracker-card');
     const searchForm = document.getElementById('orders-search-form');
     const queryInput = document.getElementById('orders-query-input');
@@ -349,8 +361,8 @@
 
       const badge = document.getElementById('ot-status-badge');
       if (badge) {
-        badge.textContent = stageObj.label;
-        badge.setAttribute('data-stage', stageObj.key);
+        badge.textContent = stageIdx === -1 ? 'Cancelled' : stageObj.label;
+        badge.setAttribute('data-stage', stageIdx === -1 ? 'cancelled' : stageObj.key);
       }
 
       if (timelineEl) {
@@ -380,7 +392,7 @@
           .join(' · ') || '—'
       );
       setText('ot-address', formatAddress(order.address));
-      setText('ot-payment', order.paymentMethod || 'Cash on Delivery (COD)');
+      setText('ot-payment', (order.paymentMethod || 'Cash on Delivery (COD)') + (order.paymentStatus ? ' · ' + order.paymentStatus : ''));
       setText('ot-total', formatBdt(order.total));
 
       const itemsList = document.getElementById('ot-items-list');

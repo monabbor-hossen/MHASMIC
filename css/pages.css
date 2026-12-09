@@ -5949,3 +5949,236 @@
     text-align: center;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   FULL CUSTOMER & ADMIN DASHBOARD CONTROLS + TRACK ORDER GATE
+══════════════════════════════════════════════════════════════ */
+.orders-auth-gate {
+  max-width: 580px;
+  margin: 1.5rem auto 0;
+  text-align: center;
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.orders-auth-gate__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(217, 117, 50, 0.12);
+  border: 1px solid rgba(217, 117, 50, 0.35);
+  color: var(--amber, #D97532);
+  margin-bottom: 1rem;
+}
+
+#orders-auth-gate[hidden],
+#orders-workspace[hidden] {
+  display: none !important;
+}
+
+.acc-stats-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.acc-latest-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem 1.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid rgba(194, 155, 122, 0.28);
+  background: rgba(217, 117, 50, 0.06);
+}
+
+.acc-latest-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.acc-order-card {
+  padding: 1.05rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid rgba(194, 155, 122, 0.28);
+  background: rgba(255, 255, 255, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.acc-order-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem 1rem;
+}
+
+.acc-order-card__top > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.acc-order-card__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+}
+
+.acc-status-pill {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(217, 117, 50, 0.14);
+  color: var(--amber-deep, #B85A1B);
+}
+
+.acc-status-pill[data-tone="done"] {
+  background: rgba(46, 133, 85, 0.14);
+  color: #1F6E43;
+}
+
+.acc-status-pill[data-tone="cancelled"] {
+  background: rgba(192, 57, 43, 0.14);
+  color: #a93226;
+}
+
+.acc-order-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed rgba(194, 155, 122, 0.28);
+}
+
+.acc-order-card__actions > * {
+  text-decoration: none;
+}
+
+.acc-wish-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.acc-wish-card {
+  padding: 1.05rem 1.15rem;
+  border-radius: 14px;
+  border: 1px solid rgba(194, 155, 122, 0.28);
+  background: rgba(255, 255, 255, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.acc-wish-card__title {
+  margin: 0;
+  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-size: 1.2rem;
+}
+
+.acc-wish-card__title a {
+  color: var(--espresso, #2C2118);
+  text-decoration: none;
+}
+
+.acc-wish-card__meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6E5D55;
+}
+
+.acc-wish-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.adm-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.adm-mini-select {
+  margin-top: 0.4rem;
+  padding-block: 0.38rem;
+  font-size: 0.76rem;
+}
+
+.adm-cn-row {
+  margin-top: 0.45rem;
+}
+
+.adm-cn-input {
+  padding: 0.42rem 0.65rem;
+  font-size: 0.76rem;
+}
+
+.adm-row-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.adm-row-btns a {
+  text-decoration: none;
+  text-align: center;
+}
+
+.adm-num-input {
+  width: 105px;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.adm-promo-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr) auto;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.adm-msg-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 940px) {
+  .acc-stats-grid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .adm-filter-bar,
+  .adm-promo-form,
+  .acc-wish-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .acc-order-card__right {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .acc-stats-grid--four {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

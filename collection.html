@@ -696,7 +696,25 @@
         card.dataset.origOrder = String(index);
         const btn = card.querySelector('.btn-acquire');
         const priceEl = card.querySelector('.collection-card__footer > span');
-        const statusEl = card.querySelector('.product-card__status');
+        const statusEl = card.querySelector('.product-card__status > span, .product-card__status');
+        const catId = btn ? btn.dataset.productId : null;
+        const catItem = (catId && window.MHASMIC_CATALOG && window.MHASMIC_CATALOG.getById)
+          ? window.MHASMIC_CATALOG.getById(catId)
+          : null;
+
+        if (catItem && btn) {
+          btn.dataset.productPrice = String(catItem.price);
+          if (priceEl) priceEl.textContent = '৳ ' + Number(catItem.price).toLocaleString('en-US');
+          if (statusEl) {
+            statusEl.textContent = catItem.status === 'closed' || catItem.remaining === 0
+              ? 'Sold Out'
+              : (catItem.status === 'upcoming' ? 'Opening Soon' : `● ${catItem.remaining} Left`);
+          }
+          if (catItem.status === 'closed') card.dataset.status = 'sold-out';
+          else if (catItem.status === 'upcoming') card.dataset.status = 'upcoming';
+          else card.dataset.status = 'available';
+        }
+
         const rawPrice = btn && btn.dataset.productPrice
           ? parseFloat(btn.dataset.productPrice)
           : parseFloat((priceEl ? priceEl.textContent : '0').replace(/[^\d]/g, '')) || 0;

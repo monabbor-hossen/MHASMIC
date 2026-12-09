@@ -213,45 +213,62 @@
           <!-- Live Stats -->
           <div class="adm-stats-grid">
             <div class="checkout-card acc-stat-card">
+              <strong id="adm-stat-revenue">৳ 0</strong>
+              <span>Active Revenue</span>
+            </div>
+            <div class="checkout-card acc-stat-card">
               <strong id="adm-stat-orders">0</strong>
               <span>Saved Orders</span>
             </div>
             <div class="checkout-card acc-stat-card">
-              <strong id="adm-stat-revenue">৳ 0</strong>
-              <span>Order Total Value</span>
+              <strong id="adm-stat-lowstock">0</strong>
+              <span>Low Stock Batches</span>
             </div>
             <div class="checkout-card acc-stat-card">
               <strong id="adm-stat-inquiries">0</strong>
-              <span>Studio Inquiries</span>
-            </div>
-            <div class="checkout-card acc-stat-card">
-              <strong id="adm-stat-waitlist">0</strong>
-              <span>Early Access Signups</span>
+              <span>Inbox &amp; Waitlist</span>
             </div>
           </div>
 
           <!-- Dashboard Section Tabs -->
           <div class="acc-portal-tabs" role="tablist" aria-label="Admin sections">
             <button type="button" class="contact-topic-btn is-active" data-adm-tab="adm-panel-orders" aria-pressed="true">Orders &amp; Dispatch</button>
-            <button type="button" class="contact-topic-btn" data-adm-tab="adm-panel-editions" aria-pressed="false">Catalog Stock</button>
+            <button type="button" class="contact-topic-btn" data-adm-tab="adm-panel-editions" aria-pressed="false">Products &amp; Stock</button>
+            <button type="button" class="contact-topic-btn" data-adm-tab="adm-panel-promos" aria-pressed="false">Promo Codes</button>
+            <button type="button" class="contact-topic-btn" data-adm-tab="adm-panel-customers" aria-pressed="false">Customers</button>
             <button type="button" class="contact-topic-btn" data-adm-tab="adm-panel-inbox" aria-pressed="false">Inquiries &amp; Waitlist</button>
           </div>
 
-          <!-- Tab 1: Orders -->
+          <!-- Tab 1: Orders & Dispatch -->
           <div id="adm-panel-orders" class="checkout-card adm-panel">
             <div class="checkout-card__head">
               <span class="checkout-card__num">01</span>
-              <h3 class="checkout-card__title">Customer Orders</h3>
+              <h3 class="checkout-card__title">Orders, Payments &amp; Courier CN</h3>
             </div>
+
+            <div class="adm-filter-bar">
+              <input type="search" id="adm-order-search" class="checkout-input" placeholder="Search Order ID, customer name, or mobile…" autocomplete="off" />
+              <select id="adm-order-status-filter" class="checkout-input checkout-select" aria-label="Filter orders by status">
+                <option value="all">All Statuses</option>
+                <option value="Order Confirmed">Order Confirmed</option>
+                <option value="Wood Inspection & Finishing">Wood Inspection &amp; Finishing</option>
+                <option value="Packed in Wood Box">Packed in Wood Box</option>
+                <option value="Dispatched via Courier">Dispatched via Courier</option>
+                <option value="Out for Delivery">Out for Delivery</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+
             <div class="adm-table-wrap">
               <table class="adm-table">
                 <thead>
                   <tr>
                     <th>Order &amp; Items</th>
                     <th>Customer</th>
-                    <th>Payment</th>
-                    <th>Fulfillment Status</th>
-                    <th>Receipt</th>
+                    <th>Payment &amp; Verify</th>
+                    <th>Status &amp; Tracking CN</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody id="adm-orders-body"></tbody>
@@ -259,21 +276,24 @@
             </div>
           </div>
 
-          <!-- Tab 2: Editions -->
+          <!-- Tab 2: Products & Stock Control -->
           <div id="adm-panel-editions" class="checkout-card adm-panel" hidden>
             <div class="checkout-card__head">
               <span class="checkout-card__num">02</span>
-              <h3 class="checkout-card__title">Active Lamp Editions</h3>
+              <h3 class="checkout-card__title">Live Price &amp; Edition Stock Control</h3>
             </div>
+            <p class="legal-copy" style="margin-bottom: 1rem;">
+              Updates saved here apply immediately to Product pages, Bag stock limits, and Checkout.
+            </p>
             <div class="adm-table-wrap">
               <table class="adm-table">
                 <thead>
                   <tr>
-                    <th>Lamp</th>
-                    <th>Timber Base</th>
-                    <th>Price</th>
-                    <th>Stock</th>
-                    <th>Page</th>
+                    <th>Lamp &amp; Wood</th>
+                    <th>Price (৳ BDT)</th>
+                    <th>Remaining Qty</th>
+                    <th>Status</th>
+                    <th>Update</th>
                   </tr>
                 </thead>
                 <tbody id="adm-catalog-body"></tbody>
@@ -281,11 +301,64 @@
             </div>
           </div>
 
-          <!-- Tab 3: Inbox & Waitlist -->
-          <div id="adm-panel-inbox" class="checkout-card adm-panel" hidden>
+          <!-- Tab 3: Promo Codes -->
+          <div id="adm-panel-promos" class="checkout-card adm-panel" hidden>
             <div class="checkout-card__head">
               <span class="checkout-card__num">03</span>
-              <h3 class="checkout-card__title">Custom Inquiries &amp; Early Access List</h3>
+              <h3 class="checkout-card__title">Discount &amp; Studio Promo Codes</h3>
+            </div>
+
+            <form id="adm-promo-form" class="adm-promo-form">
+              <input type="text" id="adm-new-promo-code" class="checkout-input" placeholder="Code (e.g. CTG15)" required maxlength="16" />
+              <input type="number" id="adm-new-promo-pct" class="checkout-input" placeholder="% Off (e.g. 15)" min="1" max="50" required />
+              <button type="submit" class="btn-primary btn--small">Add Promo</button>
+            </form>
+
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Discount</th>
+                    <th>State</th>
+                    <th>Control</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-promos-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 4: Customer Directory -->
+          <div id="adm-panel-customers" class="checkout-card adm-panel" hidden>
+            <div class="checkout-card__head">
+              <span class="checkout-card__num">04</span>
+              <h3 class="checkout-card__title">Registered Member Accounts</h3>
+            </div>
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr>
+                    <th>Member</th>
+                    <th>Mobile</th>
+                    <th>District</th>
+                    <th>Orders</th>
+                    <th>Total Spent</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-customers-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 5: Inbox & Waitlist -->
+          <div id="adm-panel-inbox" class="checkout-card adm-panel" hidden>
+            <div class="checkout-card__head" style="justify-content: space-between; width: 100%;">
+              <div style="display:flex; align-items:center; gap:0.65rem;">
+                <span class="checkout-card__num">05</span>
+                <h3 class="checkout-card__title">Custom Inquiries &amp; Early Access List</h3>
+              </div>
+              <button type="button" class="btn-secondary btn--small" id="adm-export-waitlist">Export Waitlist CSV</button>
             </div>
 
             <div class="adm-inbox-split">

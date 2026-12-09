@@ -322,33 +322,67 @@
           </header>
 
           <!-- Summary Stats -->
-          <div class="acc-stats-grid">
-            <a href="cart.html" class="checkout-card acc-stat-card">
-              <strong id="acc-stat-bag">0</strong>
-              <span>Lamps in Bag</span>
+          <div class="acc-stats-grid acc-stats-grid--four">
+            <a href="orders.html" class="checkout-card acc-stat-card">
+              <strong id="acc-stat-orders">0</strong>
+              <span>Orders</span>
             </a>
             <a href="wishlist.html" class="checkout-card acc-stat-card">
               <strong id="acc-stat-wish">0</strong>
-              <span>Saved Editions</span>
+              <span>Saved Lamps</span>
             </a>
-            <a href="orders.html" class="checkout-card acc-stat-card">
-              <strong id="acc-stat-orders">0</strong>
-              <span>Recent Orders</span>
+            <a href="cart.html" class="checkout-card acc-stat-card">
+              <strong id="acc-stat-bag">0</strong>
+              <span>In Bag</span>
             </a>
+            <div class="checkout-card acc-stat-card">
+              <strong id="acc-stat-district">Chattogram</strong>
+              <span>Default City</span>
+            </div>
           </div>
 
           <!-- Portal Tabs -->
           <div class="acc-portal-tabs" role="tablist" aria-label="Account sections">
-            <button type="button" class="contact-topic-btn is-active" data-acc-panel="panel-profile" aria-pressed="true">Delivery Address</button>
+            <button type="button" class="contact-topic-btn is-active" data-acc-panel="panel-overview" aria-pressed="true">Overview</button>
             <button type="button" class="contact-topic-btn" data-acc-panel="panel-orders" aria-pressed="false">My Orders</button>
-            <button type="button" class="contact-topic-btn" data-acc-panel="panel-care" aria-pressed="false">Lamp Care &amp; Shortcuts</button>
+            <button type="button" class="contact-topic-btn" data-acc-panel="panel-profile" aria-pressed="false">Address Book</button>
+            <button type="button" class="contact-topic-btn" data-acc-panel="panel-wishlist" aria-pressed="false">Wishlist</button>
+            <button type="button" class="contact-topic-btn" data-acc-panel="panel-security" aria-pressed="false">Security &amp; Care</button>
           </div>
 
-          <!-- Panel 1: Delivery Profile -->
-          <div id="panel-profile" class="checkout-card acc-tab-panel">
+          <!-- Panel 1: Overview -->
+          <div id="panel-overview" class="checkout-card acc-tab-panel">
+            <div class="checkout-card__head" style="justify-content: space-between; width: 100%;">
+              <div style="display:flex; align-items:center; gap:0.65rem;">
+                <span class="checkout-card__num">01</span>
+                <h2 class="checkout-card__title">Latest Shipment Activity</h2>
+              </div>
+              <button type="button" class="auth-inline-link" id="acc-overview-orders-link">View All Orders →</button>
+            </div>
+            <div id="acc-latest-shipment" class="acc-latest-shipment"></div>
+
+            <div class="contact-quick-links" style="margin-top: 1.5rem;">
+              <span class="orders-section-label">Active Member Offer</span>
+              <p class="legal-copy" style="margin-top: 0.35rem;">
+                Apply promo code <code>MHASMIC10</code> in your bag or checkout for <strong>10% off</strong> any in-stock solid wood lamp.
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel 2: Member Orders -->
+          <div id="panel-orders" class="checkout-card acc-tab-panel" hidden>
             <div class="checkout-card__head">
-              <span class="checkout-card__num">01</span>
-              <h2 class="checkout-card__title">Saved Delivery Profile</h2>
+              <span class="checkout-card__num">02</span>
+              <h2 class="checkout-card__title">Your Reservations &amp; Receipts</h2>
+            </div>
+            <div id="acc-orders-list" class="acc-orders-list"></div>
+          </div>
+
+          <!-- Panel 3: Delivery Profile & Address Book -->
+          <div id="panel-profile" class="checkout-card acc-tab-panel" hidden>
+            <div class="checkout-card__head">
+              <span class="checkout-card__num">03</span>
+              <h2 class="checkout-card__title">Bangladesh Delivery Addresses</h2>
             </div>
 
             <form id="acc-profile-form">
@@ -362,7 +396,7 @@
                   <input type="tel" id="prof-phone" class="checkout-input" required />
                 </div>
                 <div class="checkout-field">
-                  <label for="prof-city" class="checkout-label">District</label>
+                  <label for="prof-city" class="checkout-label">Primary District</label>
                   <select id="prof-city" class="checkout-input checkout-select">
                     <option value="Chattogram">Chattogram</option>
                     <option value="Dhaka">Dhaka</option>
@@ -378,43 +412,72 @@
                   <input type="text" id="prof-postal" class="checkout-input" />
                 </div>
                 <div class="checkout-field checkout-field--full">
-                  <label for="prof-address" class="checkout-label">Street / House / Area</label>
+                  <label for="prof-address" class="checkout-label">Primary Street / House / Area</label>
                   <input type="text" id="prof-address" class="checkout-input" />
                 </div>
                 <div class="checkout-field checkout-field--full">
                   <label for="prof-apt" class="checkout-label">Apartment / Floor / Landmark</label>
                   <input type="text" id="prof-apt" class="checkout-input" />
                 </div>
+                <div class="checkout-field checkout-field--full">
+                  <label for="prof-secondary" class="checkout-label">Secondary / Office Address (Optional)</label>
+                  <input type="text" id="prof-secondary" class="checkout-input" placeholder="e.g. Banani / Agrabad office delivery address" />
+                </div>
               </div>
 
               <p class="checkout-promo-feedback" id="acc-profile-status" hidden></p>
 
               <div class="contact-submit-row">
-                <button type="submit" class="btn-primary">Save Delivery Profile</button>
+                <button type="submit" class="btn-primary">Save Address Book</button>
                 <a href="checkout.html" class="btn-secondary btn--small">Go to Checkout</a>
               </div>
             </form>
           </div>
 
-          <!-- Panel 2: Member Orders -->
-          <div id="panel-orders" class="checkout-card acc-tab-panel" hidden>
+          <!-- Panel 4: Saved Wishlist -->
+          <div id="panel-wishlist" class="checkout-card acc-tab-panel" hidden>
             <div class="checkout-card__head">
-              <span class="checkout-card__num">02</span>
-              <h2 class="checkout-card__title">Your Reservations</h2>
+              <span class="checkout-card__num">04</span>
+              <h2 class="checkout-card__title">Saved Lamps</h2>
             </div>
-            <div id="acc-orders-list" class="acc-orders-list"></div>
+            <div id="acc-wishlist-grid" class="acc-wish-grid"></div>
           </div>
 
-          <!-- Panel 3: Care & Shortcuts -->
-          <div id="panel-care" class="checkout-card acc-tab-panel" hidden>
+          <!-- Panel 5: Password Security & Care -->
+          <div id="panel-security" class="checkout-card acc-tab-panel" hidden>
             <div class="checkout-card__head">
-              <span class="checkout-card__num">03</span>
-              <h2 class="checkout-card__title">Studio Tools &amp; Support</h2>
+              <span class="checkout-card__num">05</span>
+              <h2 class="checkout-card__title">Account Security &amp; Studio Care</h2>
             </div>
-            <div class="contact-shortcut-list">
-              <a href="vault.html" class="contact-shortcut-link">Scan QR / Verify Lamp Serial →</a>
-              <a href="faq.html" class="contact-shortcut-link">220V Adapter &amp; Beeswax Wood Care Guide →</a>
-              <a href="contact.html?topic=custom" class="contact-shortcut-link">Request Custom Wood or Gift Set →</a>
+
+            <form id="acc-pass-form" style="margin-bottom: 1.5rem;">
+              <div class="checkout-fields-grid">
+                <div class="checkout-field checkout-field--full">
+                  <label for="sec-cur-pass" class="checkout-label">Current Password *</label>
+                  <input type="password" id="sec-cur-pass" class="checkout-input" required autocomplete="current-password" />
+                </div>
+                <div class="checkout-field">
+                  <label for="sec-new-pass" class="checkout-label">New Password * (min 6)</label>
+                  <input type="password" id="sec-new-pass" class="checkout-input" required autocomplete="new-password" />
+                </div>
+                <div class="checkout-field">
+                  <label for="sec-cnf-pass" class="checkout-label">Confirm New Password *</label>
+                  <input type="password" id="sec-cnf-pass" class="checkout-input" required autocomplete="new-password" />
+                </div>
+              </div>
+              <p class="checkout-promo-feedback" id="acc-pass-status" hidden></p>
+              <div class="contact-submit-row">
+                <button type="submit" class="btn-primary btn--small">Update Password</button>
+              </div>
+            </form>
+
+            <div class="contact-quick-links">
+              <span class="orders-section-label">Workshop Tools</span>
+              <div class="contact-shortcut-list" style="margin-top: 0.5rem;">
+                <a href="vault.html" class="contact-shortcut-link">Scan QR / Verify Lamp Serial →</a>
+                <a href="faq.html" class="contact-shortcut-link">220V Adapter &amp; Beeswax Wood Care Guide →</a>
+                <a href="contact.html?topic=custom" class="contact-shortcut-link">Request Custom Wood or Gift Set →</a>
+              </div>
             </div>
           </div>
         </div>
