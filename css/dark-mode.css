@@ -582,6 +582,27 @@ body {
   color: #F5A89D;
 }
 
+/* ─── Order Confirmation Page (order-success.html) ──────── */
+.lamp-on .section-order-success {
+  background: radial-gradient(ellipse at 50% 12%, rgba(217, 117, 50, 0.12) 0%, #1C1513 72%) !important;
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .order-success-title,
+.lamp-on .order-id-pill-code,
+.lamp-on .order-meta-row dd {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .order-success-lead {
+  color: #CFC3BC !important;
+}
+
+.lamp-on .order-id-pill-row {
+  background: rgba(40, 31, 28, 0.88);
+  border-color: rgba(194, 155, 122, 0.34);
+}
+
 .lamp-on .cart-summary-row--discount dd {
   color: #7CE095 !important;
 }

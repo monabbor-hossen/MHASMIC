@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" class="lamp-on">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Order Confirmed — view your mhasmic lamp receipt, Order ID, Bangladesh delivery timeline, and download your summary." />
+  <meta name="theme-color" content="#3A2E2A" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="shortcut icon" href="favicon.png" />
+  <title>Order Confirmed — mhasmic | Sculpted Light &amp; Form</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/dark-mode.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body class="order-success-page is-loading lamp-on">
+  <script>(function(){try{var o=localStorage.getItem('mhasmic_lamp_on')!=='false';document.documentElement.classList.toggle('lamp-on',o);document.body.classList.toggle('lamp-on',o);}catch(e){}})();</script>
+
+  <!-- =========================================================
+       SITE LOADER (ARCHITECTURAL SITE SKELETON)
+  ========================================================== -->
+  <div id="site-loader" class="site-loader" aria-hidden="true">
+    <div class="skel-nav">
+      <div class="skel-nav__inner">
+        <div class="skel-nav__brand">
+          <img src="assets/logo-mark.png" alt="" class="skel-nav__logo" />
+          <span class="skel-block skel-nav__word"></span>
+        </div>
+        <div class="skel-nav__links">
+          <span class="skel-block skel-pill skel-nav__link"></span>
+          <span class="skel-block skel-pill skel-nav__link"></span>
+          <span class="skel-block skel-pill skel-nav__link"></span>
+          <span class="skel-block skel-pill skel-nav__link"></span>
+          <span class="skel-block skel-pill skel-nav__link"></span>
+        </div>
+        <div class="skel-nav__actions">
+          <span class="skel-block skel-pill skel-nav__toggle"></span>
+          <span class="skel-block skel-pill skel-nav__cta"></span>
+          <span class="skel-block skel-nav__icon"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skel-stage-shell">
+      <div class="skel-hero">
+        <div class="skel-col-left">
+          <div class="skel-badges">
+            <span class="skel-block skel-pill skel-badge-main"></span>
+            <span class="skel-block skel-pill skel-badge-dot"></span>
+          </div>
+          <div class="skel-block skel-title-lg"></div>
+          <div class="skel-block skel-title-md"></div>
+          <div class="skel-block skel-tagline"></div>
+          <div class="skel-lines">
+            <div class="skel-block skel-line skel-line--1"></div>
+            <div class="skel-block skel-line skel-line--2"></div>
+            <div class="skel-block skel-line skel-line--3"></div>
+          </div>
+          <div class="skel-actions">
+            <span class="skel-block skel-accent skel-btn-primary"></span>
+            <span class="skel-block skel-btn-ghost"></span>
+          </div>
+          <div class="skel-meta-row">
+            <div class="skel-meta-item">
+              <span class="skel-block skel-meta-label"></span>
+              <span class="skel-block skel-meta-val"></span>
+            </div>
+            <div class="skel-meta-item">
+              <span class="skel-block skel-meta-label"></span>
+              <span class="skel-block skel-meta-val"></span>
+            </div>
+            <div class="skel-meta-item">
+              <span class="skel-block skel-meta-label"></span>
+              <span class="skel-block skel-meta-val"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skel-col-right">
+          <div class="skel-niche">
+            <svg class="skel-lamp-svg" viewBox="0 0 180 240" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="skelCoreGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#D97532" stop-opacity="0.72" />
+                  <stop offset="65%" stop-color="#D97532" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#D97532" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse class="skel-lamp-glow-core" cx="90" cy="108" rx="46" ry="56" fill="url(#skelCoreGrad)" />
+              <path d="M62 42 C44 68 38 112 48 152 L132 152 C142 112 136 68 118 42 C104 34 76 34 62 42 Z" stroke="#D97532" stroke-opacity="0.48" stroke-width="1.4" />
+              <path d="M72 40 C58 70 55 112 62 152 M90 36 L90 152 M108 40 C122 70 125 112 118 152" stroke="#D97532" stroke-opacity="0.26" stroke-width="1.1" stroke-dasharray="3 3" />
+              <ellipse cx="90" cy="41" rx="28" ry="6" stroke="#D97532" stroke-opacity="0.38" stroke-width="1.2" />
+              <ellipse cx="90" cy="98" rx="44" ry="9" stroke="#D97532" stroke-opacity="0.22" stroke-width="1" />
+              <rect x="64" y="154" width="52" height="16" rx="4" stroke="#D97532" stroke-opacity="0.46" stroke-width="1.4" fill="#D97532" fill-opacity="0.08" />
+              <rect x="52" y="170" width="76" height="9" rx="3" stroke="#D97532" stroke-opacity="0.34" stroke-width="1.2" />
+            </svg>
+          </div>
+          <div class="skel-dock">
+            <span class="skel-block skel-pill skel-dock__power"></span>
+            <span class="skel-dock__dot" style="--dot-i: 0; --dot-c: #FF6B1A;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 1; --dot-c: #FF2000;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 2; --dot-c: #FF2D8D;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 3; --dot-c: #1E64FF;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 4; --dot-c: #FFE082;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 5; --dot-c: #00E599;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skel-peek">
+        <div class="skel-peek-card">
+          <span class="skel-block skel-peek-thumb"></span>
+          <div class="skel-peek-lines">
+            <span class="skel-block skel-peek-title"></span>
+            <span class="skel-block skel-peek-sub"></span>
+          </div>
+        </div>
+        <div class="skel-peek-card">
+          <span class="skel-block skel-peek-thumb"></span>
+          <div class="skel-peek-lines">
+            <span class="skel-block skel-peek-title"></span>
+            <span class="skel-block skel-peek-sub"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skel-status-pill" role="status" aria-live="polite">
+      <div class="skel-status-row">
+        <span class="skel-status-dot"></span>
+        <span class="skel-status-text">Loading Receipt…</span>
+      </div>
+      <div class="skel-progress-track">
+        <div class="skel-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVIGATION
+  ========================================================== -->
+  <header id="site-nav" role="banner">
+    <nav class="nav__container" aria-label="Primary navigation">
+      <a href="index.html" class="nav__logo" aria-label="mhasmic home"
+        style="display: flex; align-items: center; gap: 10px;">
+        <img src="assets/logo-mark.png" alt="mhasmic logo" class="nav__logo-img"
+          style="height: 34px; width: auto; display: block;" />
+        <span class="nav__logo-text">MHASMIC</span>
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="collection.html" class="nav__link">Lamps</a></li>
+        <li><a href="index.html#craftsmanship" class="nav__link">How It's Made</a></li>
+        <li><a href="index.html#philosophy" class="nav__link">Story</a></li>
+        <li><a href="vault.html" class="nav__link">Verify QR</a></li>
+        <li><a href="orders.html" class="nav__link">Track Order</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button id="lamp-toggle-btn" class="lamp-toggle is-active" aria-pressed="true"
+          aria-label="Toggle ambient 3D lamp lighting" title="Turn lamp light on or off">
+          <span class="lamp-toggle-dot"></span>
+          <span class="lamp-toggle-text">Lamp On</span>
+        </button>
+
+        <a href="collection.html" class="btn-primary btn--small nav__cta">Shop Lamps</a>
+        <button class="nav__cart-toggle" aria-label="Open cart" aria-controls="cart-drawer" aria-expanded="false">
+          <span class="nav__cart-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 01-8 0" />
+            </svg>
+          </span>
+          <span class="nav__cart-count" aria-live="polite" data-count="0">0</span>
+        </button>
+        <button class="nav__menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span class="nav__hamburger"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <div id="mobile-nav" class="mobile-nav" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <ul class="mobile-nav__links" role="list">
+      <li><a href="collection.html" class="mobile-nav__link">Lamps</a></li>
+      <li><a href="orders.html" class="mobile-nav__link">Track Order</a></li>
+      <li><a href="cart.html" class="mobile-nav__link">Shopping Bag</a></li>
+      <li><a href="vault.html" class="mobile-nav__link">Verify QR</a></li>
+      <li><a href="index.html#waitlist" class="mobile-nav__link">Waitlist</a></li>
+    </ul>
+    <a href="collection.html" class="btn-primary mobile-nav__cta">Shop Lamps</a>
+  </div>
+
+  <main id="main-content" role="main">
+
+    <!-- =========================================================
+         ORDER CONFIRMATION WORKSPACE
+    ========================================================== -->
+    <section class="section-order-success" aria-labelledby="order-success-title">
+      <div class="container">
+
+        <!-- Breadcrumb -->
+        <nav class="vault-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="cart.html">Shopping Bag</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="vault-breadcrumb__current" aria-current="page">Order Confirmed</li>
+          </ol>
+        </nav>
+
+        <!-- Progress Header -->
+        <div class="order-success-top-bar">
+          <ol class="checkout-steps-bar" aria-label="Order progress">
+            <li class="checkout-step is-done">
+              <span class="checkout-step__num">✓</span>
+              <span class="checkout-step__label">Bag</span>
+            </li>
+            <li class="checkout-step__line" aria-hidden="true"></li>
+            <li class="checkout-step is-done">
+              <span class="checkout-step__num">✓</span>
+              <span class="checkout-step__label">Checkout</span>
+            </li>
+            <li class="checkout-step__line" aria-hidden="true"></li>
+            <li class="checkout-step is-active">
+              <span class="checkout-step__num">3</span>
+              <span class="checkout-step__label">Confirmed</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- No-Order Fallback (shown if visited with no saved order) -->
+        <div class="cart-page-empty" id="order-empty" hidden>
+          <div class="cart-page-empty__icon" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </div>
+          <h1 class="cart-page-empty__title">No recent order found</h1>
+          <p class="cart-page-empty__copy">
+            Place an order from your shopping bag, look up an Order ID, or preview a sample confirmation receipt below.
+          </p>
+          <div class="cart-page-empty__actions">
+            <a href="collection.html" class="btn-primary">Browse All Lamps</a>
+            <button type="button" class="btn-secondary" id="order-demo-preview-btn">Preview Sample Receipt</button>
+            <a href="orders.html" class="btn-secondary">Track Existing Order</a>
+          </div>
+        </div>
+
+        <!-- Confirmed Order Receipt Container -->
+        <div id="order-success-content" hidden>
+
+          <!-- Hero Banner -->
+          <header class="order-success-banner">
+            <div class="order-success-seal" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <span class="section-overline">Thank You for Your Order</span>
+            <h1 id="order-success-title" class="order-success-title">Order Confirmed</h1>
+            <p class="order-success-lead" id="order-success-lead">
+              We have received your order and our Dhaka workshop team will call you before shipping.
+            </p>
+
+            <div class="order-id-pill-row">
+              <span class="order-id-pill-label">Order ID:</span>
+              <code class="order-id-pill-code" id="os-order-id">MHA-ORD-000000</code>
+              <button type="button" class="order-copy-btn" id="os-copy-id-btn">Copy</button>
+            </div>
+            <p class="order-eta-pill" id="os-eta-pill">Estimated Delivery: 24–48 Hours (Inside Dhaka)</p>
+          </header>
+
+          <!-- 2-Column Receipt Details -->
+          <div class="order-receipt-grid">
+
+            <!-- LEFT: Ordered Lamps & Price Breakdown -->
+            <div class="checkout-card order-receipt-items-card">
+              <div class="checkout-card__head">
+                <span class="checkout-card__num">01</span>
+                <h2 class="checkout-card__title">Items Ordered (<span id="os-items-count">0</span>)</h2>
+              </div>
+
+              <ul class="order-receipt-items" id="os-items-list" role="list"></ul>
+
+              <dl class="cart-summary-rows" style="margin-top: 1.25rem;">
+                <div class="cart-summary-row">
+                  <dt>Subtotal</dt>
+                  <dd id="os-subtotal">৳ 0</dd>
+                </div>
+                <div class="cart-summary-row cart-summary-row--discount" id="os-discount-row" hidden>
+                  <dt>Promo Discount (<span id="os-promo-code"></span>)</dt>
+                  <dd id="os-discount">- ৳ 0</dd>
+                </div>
+                <div class="cart-summary-row">
+                  <dt>Delivery Fee</dt>
+                  <dd id="os-shipping">Free</dd>
+                </div>
+              </dl>
+
+              <div class="cart-summary-total" style="padding-bottom: 0.25rem;">
+                <span>Total</span>
+                <strong id="os-total">৳ 0</strong>
+              </div>
+            </div>
+
+            <!-- RIGHT: Delivery & Payment Summary -->
+            <div class="checkout-card order-receipt-meta-card">
+              <div class="checkout-card__head">
+                <span class="checkout-card__num">02</span>
+                <h2 class="checkout-card__title">Delivery &amp; Payment</h2>
+              </div>
+
+              <dl class="order-meta-list">
+                <div class="order-meta-row">
+                  <dt>Customer</dt>
+                  <dd id="os-customer">—</dd>
+                </div>
+                <div class="order-meta-row">
+                  <dt>Mobile</dt>
+                  <dd id="os-phone">—</dd>
+                </div>
+                <div class="order-meta-row">
+                  <dt>Email</dt>
+                  <dd id="os-email">—</dd>
+                </div>
+                <div class="order-meta-row">
+                  <dt>Address</dt>
+                  <dd id="os-address">—</dd>
+                </div>
+                <div class="order-meta-row">
+                  <dt>Delivery Method</dt>
+                  <dd id="os-delivery">—</dd>
+                </div>
+                <div class="order-meta-row">
+                  <dt>Payment Method</dt>
+                  <dd id="os-payment">—</dd>
+                </div>
+                <div class="order-meta-row">
+                  <dt>Order Date</dt>
+                  <dd id="os-date">—</dd>
+                </div>
+                <div class="order-meta-row" id="os-note-row" hidden>
+                  <dt>Delivery Note</dt>
+                  <dd id="os-note">—</dd>
+                </div>
+              </dl>
+            </div>
+
+          </div>
+
+          <!-- Next Steps Action Bar -->
+          <div class="order-success-actions">
+            <a href="orders.html" class="btn-primary" id="os-track-link">Track My Order</a>
+            <button type="button" class="btn-secondary" id="os-download-btn">Download Receipt</button>
+            <a href="collection.html" class="btn-secondary">Continue Shopping</a>
+            <a href="vault.html" class="btn-secondary">QR Authenticity Check</a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer id="site-footer" class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+
+        <div class="footer__brand">
+          <a href="index.html" class="footer__logo" aria-label="mhasmic home"
+            style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+            <img src="assets/logo-mark.png" alt="mhasmic logo"
+              style="height: 38px; width: auto; filter: drop-shadow(0 0 12px rgba(217, 117, 50, 0.4));" />
+            <span
+              style="font-family: var(--font-heading); font-size: 1.5rem; letter-spacing: 0.15em; color: var(--ivory); text-transform: uppercase;">mhasmic</span>
+          </a>
+          <p class="footer__tagline">Sculpted lighting.<br />Made by hand, one at a time.</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <ul role="list">
+            <li><a href="collection.html" class="footer__nav-link">Lamps</a></li>
+            <li><a href="index.html#craftsmanship" class="footer__nav-link">How It's Made</a></li>
+            <li><a href="index.html#philosophy" class="footer__nav-link">Story</a></li>
+            <li><a href="index.html#waitlist" class="footer__nav-link">Waitlist</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__info">
+          <ul role="list">
+            <li><a href="cart.html" class="footer__nav-link">Shopping Bag</a></li>
+            <li><a href="orders.html" class="footer__nav-link">Track Order</a></li>
+            <li><a href="vault.html" class="footer__nav-link">Verify QR Code</a></li>
+            <li><a href="index.html#waitlist" class="footer__nav-link">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__social">
+          <p class="footer__social-label">Contact</p>
+          <p class="footer__tagline" style="margin-bottom: 0;">
+            concierge@mhasmic.com<br />
+            Dhaka, Bangladesh
+          </p>
+        </div>
+
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 mhasmic. Artisan-made. Limited edition.</p>
+        <div class="footer__legal">
+          <a href="vault.html" class="footer__legal-link">Verify Lamp</a>
+          <a href="collection.html" class="footer__legal-link">All Lamps</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CART DRAWER
+  ========================================================== -->
+  <div id="cart-overlay" class="cart-overlay" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer" role="complementary" aria-label="Cart" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your Selection</h2>
+      <button class="cart-drawer__close" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="cart-drawer__body">
+      <div class="cart-drawer__empty" id="cart-empty">
+        <p>No lamps selected yet.</p>
+        <a href="collection.html" class="btn-secondary cart-drawer__browse">View Lamps</a>
+      </div>
+      <ul class="cart-drawer__items" id="cart-items" role="list"></ul>
+    </div>
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__total">
+        <span>Total</span>
+        <span id="cart-total">—</span>
+      </div>
+      <button type="button" class="btn-primary cart-drawer__checkout" style="width: 100%;" disabled>
+        Reserve Now
+      </button>
+      <a href="cart.html" class="btn-secondary" style="width: 100%; margin-top: 8px; display: block; text-align: center; text-decoration: none;">
+        View Full Bag
+      </a>
+      <p class="cart-drawer__note">
+        We will confirm wood finish and free delivery by email.
+      </p>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       SCRIPTS
+  ========================================================== -->
+  <script src="js/catalog.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/order-success.js"></script>
+  <script src="js/portal.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/init.js"></script>
+</body>
+
+</html>

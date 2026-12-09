@@ -440,7 +440,8 @@ svg {
 
   .section-vault,
   .section-cart-page,
-  .section-checkout {
+  .section-checkout,
+  .section-order-success {
     padding-top: calc(var(--nav-height, 60px) + 2rem) !important;
     padding-bottom: 3.75rem !important;
   }

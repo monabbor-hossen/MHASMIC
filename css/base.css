@@ -367,6 +367,7 @@ em {
 
 /*  Section overlines / labels  */
 .section-overline {
+  display: block;
   font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: 600;
