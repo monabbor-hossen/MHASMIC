@@ -4586,3 +4586,213 @@
     width: 100%;
   }
 }
+
+/* =========================================================
+   CONTACT & CUSTOM WOOD ORDERS PAGE (contact.html)
+========================================================= */
+.section-contact {
+  padding: calc(var(--nav-height, 64px) + 2.75rem) 0 5.5rem;
+  min-height: 75vh;
+  background: var(--ivory, #FBF9F6);
+  overflow-x: clip;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: start;
+}
+
+.contact-form-col,
+.contact-info-col,
+.contact-info-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.contact-topic-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.contact-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.contact-topic-btn {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgba(194, 155, 122, 0.36);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--espresso, #3A2E2A);
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.contact-topic-btn:hover {
+  border-color: var(--amber, #D97532);
+}
+
+.contact-topic-btn.is-active {
+  background: rgba(217, 117, 50, 0.14);
+  border-color: var(--amber, #D97532);
+  color: var(--amber-deep, #B85A1B);
+  font-weight: 600;
+}
+
+.contact-topic-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #6E5D55;
+  line-height: 1.45;
+}
+
+.contact-textarea {
+  resize: vertical;
+  min-height: 112px;
+  line-height: 1.55;
+}
+
+.contact-submit-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.35rem;
+}
+
+.contact-response-note {
+  font-size: 0.78rem;
+  color: #6E5D55;
+}
+
+.contact-success-card:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: clamp(2rem, 5vw, 3rem);
+}
+
+#contact-form[hidden],
+#contact-success[hidden],
+#cnt-wood-wrap[hidden],
+#cnt-qty-wrap[hidden] {
+  display: none !important;
+}
+
+.contact-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.contact-success-actions > * {
+  text-decoration: none;
+  text-align: center;
+}
+
+/* Right Column: Chattogram Studio Details */
+.contact-detail-list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.contact-detail-item {
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid rgba(194, 155, 122, 0.2);
+}
+
+.contact-detail-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.contact-detail-item dt {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--caramel, #9C7856);
+  margin-bottom: 0.28rem;
+}
+
+.contact-detail-item dd {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.contact-detail-item dd strong,
+.contact-detail-item dd a {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--espresso, #2C2118);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-detail-item dd a:hover {
+  color: var(--amber, #D97532);
+}
+
+.contact-detail-item dd span {
+  font-size: 0.8rem;
+  color: #6E5D55;
+  line-height: 1.5;
+}
+
+.contact-quick-links {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(194, 155, 122, 0.24);
+}
+
+.contact-shortcut-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact-shortcut-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--amber-deep, #B85A1B);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-shortcut-link:hover {
+  color: var(--amber, #D97532);
+}
+
+@media (max-width: 940px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-textarea,
+  #contact-form .checkout-input {
+    font-size: 1rem;
+  }
+
+  .contact-submit-row > button,
+  .contact-success-actions > * {
+    width: 100%;
+  }
+}

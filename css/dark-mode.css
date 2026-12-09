@@ -821,6 +821,39 @@ body {
   border-color: var(--amber, #D97532);
 }
 
+/* ─── Contact Page (contact.html) ────────────────────────── */
+.lamp-on .section-contact {
+  background: radial-gradient(ellipse at 50% 8%, rgba(217, 117, 50, 0.12) 0%, #1C1513 72%) !important;
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .contact-topic-btn,
+.lamp-on .contact-detail-item dd strong,
+.lamp-on .contact-detail-item dd a {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .contact-topic-btn.is-active {
+  background: rgba(217, 117, 50, 0.18);
+  border-color: var(--amber, #D97532);
+  color: #F4A366 !important;
+}
+
+.lamp-on .contact-topic-hint,
+.lamp-on .contact-response-note,
+.lamp-on .contact-detail-item dd span {
+  color: #CFC3BC !important;
+}
+
+.lamp-on .contact-detail-item,
+.lamp-on .contact-quick-links {
+  border-color: rgba(194, 155, 122, 0.22);
+}
+
+.lamp-on .contact-shortcut-link {
+  color: #F4A366 !important;
+}
+
 /* ─── Footer (already dark, subtle tweak) ────────────────── */
 .lamp-on .footer {
   background: #1F1917;
