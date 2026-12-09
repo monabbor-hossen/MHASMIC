@@ -781,34 +781,44 @@ body {
 
 .lamp-on .about-hero-title,
 .lamp-on .about-hero-lead,
+.lamp-on .about-stage-tag,
+.lamp-on .about-wood-btn,
+.lamp-on .about-manifesto__quote,
 .lamp-on .about-section-title,
-.lamp-on .about-pillar-title,
-.lamp-on .about-promise-box h3,
+.lamp-on .about-process-content h3,
 .lamp-on .about-cta-title {
   color: var(--ivory, #FBF9F6) !important;
 }
 
 .lamp-on .about-hero-body,
-.lamp-on .about-stat-label,
-.lamp-on .about-pillar-copy,
-.lamp-on .about-promise-box p,
+.lamp-on .about-stage-foot,
+.lamp-on .about-metric span,
+.lamp-on .about-process-content p,
 .lamp-on .about-cta-copy {
   color: #CFC3BC !important;
 }
 
-.lamp-on .about-stage-card {
-  background: radial-gradient(circle at 50% 42%, rgba(217, 117, 50, 0.22) 0%, rgba(28, 21, 19, 0.94) 76%);
-  border-color: rgba(194, 155, 122, 0.3);
-}
-
-.lamp-on .about-pillar-card,
-.lamp-on .about-cta-band {
+.lamp-on .about-studio-stage,
+.lamp-on .about-end-band {
   background: rgba(40, 31, 28, 0.88) !important;
   border-color: rgba(194, 155, 122, 0.28) !important;
 }
 
-.lamp-on .about-promise-box {
-  background: rgba(194, 155, 122, 0.08);
+.lamp-on .about-stage-visual {
+  background: radial-gradient(circle at 50% 42%, rgba(217, 117, 50, 0.22) 0%, rgba(24, 18, 16, 0.96) 76%);
+  border-color: rgba(194, 155, 122, 0.24);
+}
+
+.lamp-on .about-manifesto,
+.lamp-on .about-process-row,
+.lamp-on .about-stage-foot,
+.lamp-on .about-metric {
+  border-color: rgba(194, 155, 122, 0.22);
+}
+
+.lamp-on .about-wood-btn.is-active {
+  background: rgba(217, 117, 50, 0.18);
+  border-color: var(--amber, #D97532);
 }
 
 /* ─── Footer (already dark, subtle tweak) ────────────────── */

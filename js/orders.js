@@ -7,7 +7,7 @@
   'use strict';
 
   const STAGES = [
-    { key: 'confirmed', label: 'Order Confirmed', sub: 'Logged at Dhaka workshop' },
+    { key: 'confirmed', label: 'Order Confirmed', sub: 'Logged at Chattogram workshop' },
     { key: 'packed', label: 'Packed in Wood Box', sub: '220V tested & sealed' },
     { key: 'transit', label: 'Out for Delivery', sub: 'With rider / courier' },
     { key: 'delivered', label: 'Delivered', sub: 'Handed over safely' }
@@ -44,22 +44,22 @@
         createdAt: hoursAgo(18),
         stageIndex: 2,
         status: 'Out for Delivery',
-        courier: 'mhasmic Rider · Dhaka Metro Hub',
-        eta: 'Today Before 7 PM (Banani / Gulshan)',
+        courier: 'mhasmic Rider · Chattogram City',
+        eta: 'Today Before 7 PM (Nasirabad / GEC)',
         customer: {
           name: 'Tahmid Hasan',
           email: 'tahmid@example.com',
           phone: '01711-000000'
         },
         address: {
-          street: 'House 24, Road 11, Block F',
-          apartment: 'Flat 4B',
-          postal: 'Banani',
-          city: 'Dhaka',
-          country: 'Inside Dhaka'
+          street: 'Plot 14, Zakir Hossain Road',
+          apartment: '2nd Floor',
+          postal: 'Nasirabad',
+          city: 'Chattogram',
+          country: 'Inside Chattogram'
         },
         delivery: {
-          method: 'Inside Dhaka Home Delivery',
+          method: 'Inside Chattogram Home Delivery',
           cost: 0
         },
         paymentMethod: 'Cash on Delivery (COD)',
@@ -85,21 +85,21 @@
         stageIndex: 1,
         status: 'Packed in Wood Box',
         courier: 'Steadfast Courier · CN #STF-904821',
-        eta: '1–2 Days (Chattogram Sorting Hub)',
+        eta: '1–2 Days (Chattogram to Dhaka Hub)',
         customer: {
           name: 'Nusrat Jahan',
-          email: 'nusrat.ctg@example.com',
+          email: 'nusrat.dhk@example.com',
           phone: '01819-442210'
         },
         address: {
-          street: 'Plot 14, Zakir Hossain Road',
-          apartment: '2nd Floor',
-          postal: 'Nasirabad',
-          city: 'Chattogram',
-          country: 'Outside Dhaka'
+          street: 'House 24, Road 11, Block F',
+          apartment: 'Flat 4B',
+          postal: 'Banani',
+          city: 'Dhaka',
+          country: 'Outside Chattogram'
         },
         delivery: {
-          method: 'Outside Dhaka Courier (Steadfast)',
+          method: 'Dhaka & Nationwide Courier (Steadfast)',
           cost: 0
         },
         paymentMethod: 'bKash (TrxID: BKS92A41X)',
@@ -135,18 +135,18 @@
         eta: 'Delivered on ' + new Date(daysAgo(3)).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }),
         customer: {
           name: 'Farhan Ahmed',
-          email: 'farhan.dmk@example.com',
+          email: 'farhan.ctg@example.com',
           phone: '01912-338844'
         },
         address: {
-          street: 'House 8/A, Satmasjid Road',
+          street: 'House 8/A, Sheikh Mujib Road',
           apartment: 'Apt 6C',
-          postal: 'Dhanmondi',
-          city: 'Dhaka',
-          country: 'Inside Dhaka'
+          postal: 'Agrabad',
+          city: 'Chattogram',
+          country: 'Inside Chattogram'
         },
         delivery: {
-          method: 'Express Same-Day (Inside Dhaka)',
+          method: 'Same-Day Express (Chattogram City)',
           cost: 150
         },
         paymentMethod: 'Nagad (TrxID: NGD77K20P)',
@@ -218,12 +218,12 @@
     if (order.courier) return order.courier;
     const method = String(order.delivery && order.delivery.method || '').toLowerCase();
     if (method.includes('express') || method.includes('same-day')) {
-      return 'mhasmic Express Rider (Dhaka Metro)';
+      return 'mhasmic Express Rider (Chattogram City)';
     }
-    if (method.includes('outside')) {
+    if (method.includes('nationwide') || method.includes('outside')) {
       return 'Steadfast / Pathao Nationwide Courier';
     }
-    return 'Inside Dhaka Dedicated Dispatch';
+    return 'Inside Chattogram Dedicated Dispatch';
   }
 
   function deriveEta(order, stageIdx) {
@@ -231,12 +231,12 @@
     if (stageIdx === 3) return 'Delivered to Customer';
     const method = String(order.delivery && order.delivery.method || '').toLowerCase();
     if (method.includes('express') || method.includes('same-day')) {
-      return 'Same-Day Before 9 PM (Dhaka Metro)';
+      return 'Same-Day Before 9 PM (Chattogram City)';
     }
-    if (method.includes('outside')) {
-      return '2–4 Days (All 64 Districts)';
+    if (method.includes('nationwide') || method.includes('outside')) {
+      return '2–4 Days (Dhaka & All 64 Districts)';
     }
-    return '24–48 Hours (Inside Dhaka)';
+    return 'Within 24 Hours (Inside Chattogram)';
   }
 
   function formatDate(iso) {
@@ -250,7 +250,7 @@
   }
 
   function formatAddress(addr) {
-    if (!addr) return 'Dhaka, Bangladesh';
+    if (!addr) return 'Chattogram, Bangladesh';
     return [addr.street, addr.apartment, addr.postal, addr.city, addr.country]
       .filter(Boolean)
       .join(', ');

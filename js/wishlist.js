@@ -273,7 +273,7 @@
 
                 <div class="wishlist-card__price-row">
                   <span class="wishlist-card__price">${escHtml(formatBdt(item.price))}</span>
-                  <span class="wishlist-card__delivery">Free Dhaka Delivery</span>
+                  <span class="wishlist-card__delivery">Free Nationwide Delivery</span>
                 </div>
 
                 <div class="wishlist-card__actions">

@@ -24,7 +24,7 @@
       activeStep: -1,
       dates: [
         'Order logged · 12 Sep 2026',
-        'Wood turned & assembled · 19 Sep 2026 (Zurich)',
+        'Wood turned & assembled · 19 Sep 2026 (Chattogram)',
         'Light & touch checked · 24 Sep 2026',
         'Packed in wood crate & shipped · 26 Sep 2026',
         'Delivered & activated · 02 Oct 2026'
@@ -106,7 +106,7 @@
         'Order logged · 04 Oct 2025',
         'Smoked wood base finished · 16 Oct 2025',
         'Warm ember light checked · 22 Oct 2025',
-        'Delivered · 30 Oct 2025 (Milan)',
+        'Delivered · 30 Oct 2025 (Dhaka)',
         'Series complete · Design retired'
       ]
     }

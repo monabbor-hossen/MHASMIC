@@ -29,14 +29,14 @@
         phone: '01711-000000'
       },
       address: {
-        street: 'House 24, Road 11, Block F',
+        street: 'Plot 14, Zakir Hossain Road',
         apartment: 'Flat 4B',
-        postal: 'Banani',
-        city: 'Dhaka',
-        country: 'Inside Dhaka'
+        postal: 'Nasirabad',
+        city: 'Chattogram',
+        country: 'Inside Chattogram'
       },
       delivery: {
-        method: 'Inside Dhaka Home Delivery',
+        method: 'Inside Chattogram Home Delivery',
         cost: 0
       },
       paymentMethod: 'Cash on Delivery (COD)',
@@ -83,12 +83,12 @@
   function getEtaText(order) {
     const method = String(order.delivery && order.delivery.method || '').toLowerCase();
     if (method.includes('express') || method.includes('same-day')) {
-      return 'Estimated Delivery: Today Before 9 PM (Dhaka Metro)';
+      return 'Estimated Delivery: Today Before 9 PM (Chattogram City)';
     }
-    if (method.includes('outside')) {
-      return 'Estimated Delivery: 2–4 Days (Nationwide Courier · Steadfast / Pathao)';
+    if (method.includes('nationwide') || method.includes('outside')) {
+      return 'Estimated Delivery: 2–4 Days (Dhaka & 64 Districts · Steadfast / Pathao)';
     }
-    return 'Estimated Delivery: 24–48 Hours (Inside Dhaka)';
+    return 'Estimated Delivery: Within 24 Hours (Inside Chattogram)';
   }
 
   function formatOrderDate(iso) {
@@ -128,7 +128,7 @@
       setText('order-success-title', firstName ? `Thank You, ${firstName}` : 'Order Confirmed');
       setText(
         'order-success-lead',
-        `Your order is confirmed. We will call ${order.customer?.phone || 'you'} before dispatch from our Dhaka workshop.`
+        `Your order is confirmed. We will call ${order.customer?.phone || 'you'} before dispatch from our Chattogram workshop.`
       );
       setText('os-order-id', order.orderId);
       setText('os-eta-pill', getEtaText(order));

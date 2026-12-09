@@ -36,7 +36,7 @@
     const submitBtn = document.getElementById('checkout-submit-btn');
 
     let shippingCost = 0;
-    let deliveryLabel = 'Inside Dhaka Home Delivery (24–48 hours)';
+    let deliveryLabel = 'Inside Chattogram Home Delivery (Within 24 hours)';
     let paymentMethod = 'cod';
     let mfsProvider = 'bKash';
 
@@ -120,23 +120,23 @@
     }
     if (zoneSelect) {
       zoneSelect.addEventListener('change', () => {
-        if (zoneSelect.value === 'Outside Dhaka') {
-          if (districtSelect && districtSelect.value === 'Dhaka') districtSelect.value = 'Chattogram';
-          selectDeliveryByValue('outside-dhaka');
+        if (zoneSelect.value === 'Outside Chattogram') {
+          if (districtSelect && districtSelect.value === 'Chattogram') districtSelect.value = 'Dhaka';
+          selectDeliveryByValue('nationwide-courier');
         } else {
-          if (districtSelect) districtSelect.value = 'Dhaka';
-          selectDeliveryByValue('dhaka-standard');
+          if (districtSelect) districtSelect.value = 'Chattogram';
+          selectDeliveryByValue('ctg-standard');
         }
       });
     }
     if (districtSelect && zoneSelect) {
       districtSelect.addEventListener('change', () => {
-        if (districtSelect.value === 'Dhaka') {
-          zoneSelect.value = 'Inside Dhaka';
-          selectDeliveryByValue('dhaka-standard');
+        if (districtSelect.value === 'Chattogram') {
+          zoneSelect.value = 'Inside Chattogram';
+          selectDeliveryByValue('ctg-standard');
         } else {
-          zoneSelect.value = 'Outside Dhaka';
-          selectDeliveryByValue('outside-dhaka');
+          zoneSelect.value = 'Outside Chattogram';
+          selectDeliveryByValue('nationwide-courier');
         }
       });
     }
