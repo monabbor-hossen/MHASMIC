@@ -295,9 +295,20 @@
         return;
       }
 
+      // Save waitlist request locally so user signups are preserved
+      try {
+        const key = 'mhasmic_waitlist';
+        const list = JSON.parse(localStorage.getItem(key) || '[]');
+        const next = Array.isArray(list) ? list : [];
+        if (!next.some(entry => entry && entry.email === email)) {
+          next.unshift({ email, requestedAt: new Date().toISOString() });
+          localStorage.setItem(key, JSON.stringify(next.slice(0, 50)));
+        }
+      } catch (err) {}
+
       // Success
       emailInput.value = '';
-      showFormMessage(form, 'Your access has been requested.', 'success');
+      showFormMessage(form, 'Your early access request has been saved.', 'success');
     });
   }
 

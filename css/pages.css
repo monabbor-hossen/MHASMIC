@@ -2852,6 +2852,17 @@
   box-shadow: 0 0 0 2px rgba(192, 57, 43, 0.14);
 }
 
+.checkout-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.35rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C29B7A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 13px 13px;
+  cursor: pointer;
+}
+
 .checkout-select option {
   background: #FAF8F4;
   color: #2C2118;
@@ -5272,5 +5283,239 @@
   .legal-copy,
   .legal-list {
     font-size: 0.87rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   404 PAGE, WOOD PICKER & COLLECTION TOOLS
+══════════════════════════════════════════════════════════════ */
+.section-404 {
+  padding: calc(var(--nav-height, 64px) + 3.5rem) 0 5.5rem;
+  min-height: 75vh;
+  background: var(--ivory, #FBF9F6);
+  display: flex;
+  align-items: center;
+}
+
+.notfound-card {
+  max-width: 620px;
+  margin-inline: auto;
+  text-align: center;
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.notfound-visual {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.notfound-title {
+  margin: 0.4rem 0 0.75rem;
+  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-size: clamp(1.75rem, 4vw, 2.45rem);
+  color: var(--espresso, #2C2118);
+  line-height: 1.2;
+}
+
+.notfound-copy {
+  margin: 0 auto 1.75rem;
+  max-width: 44ch;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #5C4E47;
+}
+
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 1.75rem;
+}
+
+.notfound-actions > * {
+  text-decoration: none;
+}
+
+.notfound-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem 0.75rem;
+  font-size: 0.78rem;
+  color: var(--caramel, #9C7856);
+}
+
+.notfound-shortcuts a {
+  color: var(--amber-deep, #B85A1B);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.notfound-shortcuts a:hover {
+  text-decoration: underline;
+}
+
+/* Cart drawer wood finish subtitle */
+.cart-item__wood {
+  display: block;
+  font-size: 0.72rem;
+  color: #7A6A5F;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.cart-qty-btn:disabled,
+.cart-bag-qty-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Product page wood finish selector */
+.product-wood-picker {
+  margin: 1.25rem 0 1.4rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 14px;
+  background: rgba(194, 155, 122, 0.08);
+  border: 1px solid rgba(194, 155, 122, 0.28);
+}
+
+.product-wood-picker__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.product-wood-picker__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--caramel, #9C7856);
+}
+
+.product-wood-picker__current {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--espresso, #2C2118);
+}
+
+.product-wood-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.wood-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.58rem 0.78rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(194, 155, 122, 0.32);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--espresso, #2C2118);
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.wood-chip__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.wood-chip.is-active {
+  border-color: var(--amber, #D97532);
+  background: rgba(217, 117, 50, 0.12);
+  font-weight: 600;
+}
+
+/* Collection Search & Sort Bar */
+.collection-tools-bar {
+  padding: 0 0 1.75rem;
+  margin: 0;
+}
+
+.collection-tools-bar__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+.collection-search-wrap {
+  width: 100%;
+  max-width: 420px;
+}
+
+.collection-sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.collection-results-count {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #6E5D55;
+  white-space: nowrap;
+}
+
+.collection-sort-select {
+  width: auto;
+  min-width: 190px;
+}
+
+.collection-empty-state {
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 720px) {
+  .collection-tools-bar__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .collection-search-wrap {
+    max-width: 100%;
+  }
+
+  .collection-sort-wrap {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .notfound-actions > * {
+    width: 100%;
+  }
+
+  .product-wood-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .collection-tools-bar {
+    padding-bottom: 1.35rem;
+  }
+
+  .collection-search-input,
+  .collection-sort-select {
+    max-width: 100%;
+    width: 100%;
+    font-size: 1rem;
   }
 }

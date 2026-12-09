@@ -413,7 +413,7 @@ svg {
   }
 
   .section-collection-full {
-    padding: 48px 0 72px !important;
+    padding: 1.5rem 0 3.75rem !important;
   }
 
   .section-waitlist {
@@ -447,7 +447,8 @@ svg {
   .section-about,
   .section-contact,
   .section-faq,
-  .section-legal {
+  .section-legal,
+  .section-404 {
     padding-top: calc(var(--nav-height, 60px) + 2rem) !important;
     padding-bottom: 3.75rem !important;
   }
@@ -834,10 +835,22 @@ svg {
 
   /* Filter bar on collection page */
   .filter-bar {
-    gap: 0.65rem 1.15rem !important;
-    padding: 0.85rem 1rem !important;
-    flex-wrap: wrap !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, auto) !important;
+    justify-content: center !important;
+    gap: 0.55rem 1.75rem !important;
+    padding: 0.9rem 1rem !important;
     top: var(--nav-height, 60px) !important;
+  }
+
+  .filter-bar__btn {
+    justify-self: center;
+    padding: 0.45rem 0.25rem !important;
+  }
+
+  .section-collection-full {
+    padding-top: 1.5rem !important;
+    padding-bottom: 3.75rem !important;
   }
 
   /* Cart Drawer: Full viewport on mobile */

@@ -74,7 +74,7 @@
               <div class="checkout-mini-item__thumb">${thumb}</div>
               <div class="checkout-mini-item__info">
                 <strong>${escHtml(item.name)}</strong>
-                <span>Qty: ${item.quantity}${item.edition ? ' · ' + escHtml(item.edition) : ''}</span>
+                <span>Qty: ${item.quantity}${item.wood ? ' · ' + escHtml(item.wood) : (item.edition ? ' · ' + escHtml(item.edition) : '')}</span>
               </div>
               <span class="checkout-mini-item__price">${formatBdt(linePrice)}</span>
             </li>

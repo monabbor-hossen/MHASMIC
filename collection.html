@@ -238,11 +238,35 @@
     </nav>
 
     <!-- =========================================================
-         COLLECTION GRID
+         COLLECTION GRID & TOOLS
     ========================================================== -->
-    <section class="section-collection-full" style="padding: 100px 0 140px;">
+    <section class="section-collection-full" style="padding: 48px 0 130px;">
       <div class="container">
-        <div class="collection-grid">
+        <div class="collection-tools-bar">
+          <div class="collection-tools-bar__inner">
+            <div class="collection-search-wrap">
+              <label for="collection-search" class="sr-only">Search editions</label>
+              <input type="search" id="collection-search" class="checkout-input collection-search-input"
+                placeholder="Search lamp or wood…" autocomplete="off" />
+            </div>
+            <div class="collection-sort-wrap">
+              <span class="collection-results-count" id="collection-results-count">Showing 6 editions</span>
+              <label for="collection-sort" class="sr-only">Sort editions</label>
+              <select id="collection-sort" class="checkout-input checkout-select collection-sort-select">
+                <option value="featured">Sort: Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="scarcity">Fewest Left</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="collection-empty-state faq-empty-state" id="collection-empty" hidden>
+          <p>No editions match your filter or search. Clear filters to view all 6 lamps.</p>
+          <button type="button" class="btn-secondary btn--small" id="collection-reset-btn">Reset Filters</button>
+        </div>
+        <div class="collection-grid" id="collection-grid">
 
           <!-- PRODUCT 1: Lumina Sahara (Cellular Wave) -->
           <article class="product-card fade-up in-view" data-status="available" style="background: var(--ivory); padding: 28px; border: 1px solid rgba(194, 155, 122, 0.25); transition: all 0.4s ease;">
@@ -643,11 +667,64 @@
   <script src="js/app.js"></script>
   <script src="js/init.js"></script>
 
-  <!-- Page Filter Logic -->
+  <!-- Page Filter, Search & Sort Logic -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('collection-grid') || document.querySelector('.collection-grid');
       const filterBtns = document.querySelectorAll('.filter-bar__btn');
-      const cards = document.querySelectorAll('.product-card');
+      const searchInput = document.getElementById('collection-search');
+      const sortSelect = document.getElementById('collection-sort');
+      const countLabel = document.getElementById('collection-results-count');
+      const emptyBox = document.getElementById('collection-empty');
+      const resetBtn = document.getElementById('collection-reset-btn');
+      const cards = Array.from(document.querySelectorAll('#collection-grid .product-card, .collection-grid .product-card'));
+      if (!grid || !cards.length) return;
+
+      cards.forEach((card, index) => {
+        card.dataset.origOrder = String(index);
+        const btn = card.querySelector('.btn-acquire');
+        const priceEl = card.querySelector('.collection-card__footer > span');
+        const statusEl = card.querySelector('.product-card__status');
+        const rawPrice = btn && btn.dataset.productPrice
+          ? parseFloat(btn.dataset.productPrice)
+          : parseFloat((priceEl ? priceEl.textContent : '0').replace(/[^\d]/g, '')) || 0;
+        const statusTxt = statusEl ? statusEl.textContent : '';
+        const remMatch = statusTxt.match(/\d+/);
+        const remaining = remMatch ? parseInt(remMatch[0], 10) : (card.dataset.status === 'sold-out' ? 0 : 999);
+        card.dataset.sortPrice = String(rawPrice);
+        card.dataset.sortRemaining = String(remaining);
+      });
+
+      let activeFilter = 'all';
+
+      function updateCollectionView() {
+        const q = String(searchInput ? searchInput.value : '').trim().toLowerCase();
+        const sortBy = sortSelect ? sortSelect.value : 'featured';
+
+        const sorted = [...cards].sort((a, b) => {
+          if (sortBy === 'price-asc') return Number(a.dataset.sortPrice) - Number(b.dataset.sortPrice);
+          if (sortBy === 'price-desc') return Number(b.dataset.sortPrice) - Number(a.dataset.sortPrice);
+          if (sortBy === 'scarcity') return Number(a.dataset.sortRemaining) - Number(b.dataset.sortRemaining);
+          return Number(a.dataset.origOrder) - Number(b.dataset.origOrder);
+        });
+
+        let visibleCount = 0;
+        sorted.forEach(card => {
+          grid.appendChild(card);
+          const matchesStatus = activeFilter === 'all' || card.dataset.status === activeFilter;
+          const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
+          const show = matchesStatus && matchesQuery;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+
+        if (countLabel) {
+          countLabel.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'edition' : 'editions'}`;
+        }
+        if (emptyBox) {
+          emptyBox.hidden = visibleCount > 0;
+        }
+      }
 
       filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -657,17 +734,27 @@
           });
           btn.classList.add('active', 'is-active');
           btn.setAttribute('aria-pressed', 'true');
-
-          const filter = btn.dataset.filter;
-          cards.forEach(card => {
-            if (filter === 'all') {
-              card.style.display = '';
-            } else {
-              card.style.display = card.dataset.status === filter ? '' : 'none';
-            }
-          });
+          activeFilter = btn.dataset.filter || 'all';
+          updateCollectionView();
         });
       });
+
+      if (searchInput) searchInput.addEventListener('input', updateCollectionView);
+      if (sortSelect) sortSelect.addEventListener('change', updateCollectionView);
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          activeFilter = 'all';
+          if (searchInput) searchInput.value = '';
+          if (sortSelect) sortSelect.value = 'featured';
+          filterBtns.forEach(b => {
+            const isAll = b.dataset.filter === 'all';
+            b.classList.toggle('active', isAll);
+            b.classList.toggle('is-active', isAll);
+            b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+          });
+          updateCollectionView();
+        });
+      }
     });
   </script>
 </body>

@@ -79,11 +79,15 @@
         e.preventDefault();
         const prodId = btn.dataset.productId || 'lumina-sahara';
         const catalogSource = (typeof window !== 'undefined' && window.MHASMIC_CATALOG) ? window.MHASMIC_CATALOG : MHASMIC_CATALOG;
-        const catalogItem = (catalogSource.getById ? catalogSource.getById(prodId) : catalogSource[prodId]) || {
+        const baseItem = (catalogSource.getById ? catalogSource.getById(prodId) : catalogSource[prodId]) || {
           id: prodId,
           name: btn.dataset.productName || 'Lumina Sahara',
           edition: btn.dataset.productEdition || 'Edition 01/100',
           price: parseFloat(btn.dataset.productPrice) || 14500
+        };
+        const catalogItem = {
+          ...baseItem,
+          wood: btn.dataset.productWood || baseItem.wood || ''
         };
 
         if (window.mhasimicCart) {
@@ -451,6 +455,16 @@
         }
 
         setTimeout(() => {
+          try {
+            const wKey = 'mhasmic_waitlist';
+            const saved = JSON.parse(localStorage.getItem(wKey) || '[]');
+            const list = Array.isArray(saved) ? saved : [];
+            if (!list.some(item => item && item.email === email)) {
+              list.unshift({ email, requestedAt: new Date().toISOString() });
+              localStorage.setItem(wKey, JSON.stringify(list.slice(0, 50)));
+            }
+          } catch (err) {}
+
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Added ✓';

@@ -685,6 +685,32 @@
               </div>
             </div>
 
+            <!-- Wood Base Finish Picker -->
+            <div class="product-wood-picker" id="product-wood-picker" role="group" aria-label="Choose Wood Finish">
+              <div class="product-wood-picker__head">
+                <span class="product-wood-picker__label">Wood Base Finish</span>
+                <span class="product-wood-picker__current" id="product-wood-selected">Hand-Turned American Walnut</span>
+              </div>
+              <div class="product-wood-options">
+                <button type="button" class="wood-chip is-active" data-wood="Hand-Turned American Walnut" aria-pressed="true">
+                  <span class="wood-chip__dot" style="background: linear-gradient(135deg, #5C3D28, #362216);"></span>
+                  American Walnut
+                </button>
+                <button type="button" class="wood-chip" data-wood="Solid White Oak" aria-pressed="false">
+                  <span class="wood-chip__dot" style="background: linear-gradient(135deg, #D8B994, #B08B63);"></span>
+                  White Oak
+                </button>
+                <button type="button" class="wood-chip" data-wood="Canadian Hard Maple" aria-pressed="false">
+                  <span class="wood-chip__dot" style="background: linear-gradient(135deg, #F0D9BE, #CEAD87);"></span>
+                  Hard Maple
+                </button>
+                <button type="button" class="wood-chip" data-wood="Dark Smoked Ebony" aria-pressed="false">
+                  <span class="wood-chip__dot" style="background: linear-gradient(135deg, #3A322E, #16110F);"></span>
+                  Smoked Ebony
+                </button>
+              </div>
+            </div>
+
             <!-- Materials Matrix -->
             <div class="materials-matrix">
               <div class="material-item">
@@ -712,6 +738,7 @@
                       data-product-id="meridian-arc" 
                       data-product-name="Lumina Sahara" 
                       data-product-edition="Edition 07/100" 
+                      data-product-wood="Hand-Turned American Walnut"
                       data-product-price="14500" 
                       style="width: 100%; padding: 18px; font-size: 13px;">
                 Acquire Edition — ৳ 14,500
@@ -1040,6 +1067,7 @@
             acqBtn.dataset.productId = item.id;
             acqBtn.dataset.productName = item.name;
             acqBtn.dataset.productEdition = item.edition;
+            acqBtn.dataset.productWood = item.wood || '';
             acqBtn.dataset.productPrice = item.price;
 
             if (item.status === 'closed') {
@@ -1066,6 +1094,38 @@
               acqBtn.textContent = `Acquire Edition — ৳ ${item.price.toLocaleString('en-US')}`;
             }
           }
+
+          // Sync Wood Finish Picker with item's native wood
+          const woodChips = document.querySelectorAll('#product-wood-picker .wood-chip');
+          const woodLabelEl = document.getElementById('product-wood-selected');
+          const applyWoodSelection = (chosenWood) => {
+            if (!chosenWood) return;
+            if (woodLabelEl) woodLabelEl.textContent = chosenWood;
+            if (woodEl) woodEl.textContent = chosenWood;
+            if (acqBtn) acqBtn.dataset.productWood = chosenWood;
+            woodChips.forEach(c => {
+              const target = (c.dataset.wood || '').toLowerCase();
+              const src = chosenWood.toLowerCase();
+              const isMatch = target === src || src.includes(target.split(' ').pop()) || target.includes(src.split(' ').pop());
+              c.classList.toggle('is-active', isMatch);
+              c.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+            });
+          };
+          if (item.wood) applyWoodSelection(item.wood);
+          woodChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+              const chosen = chip.dataset.wood;
+              if (!chosen) return;
+              if (woodLabelEl) woodLabelEl.textContent = chosen;
+              if (woodEl) woodEl.textContent = chosen;
+              if (acqBtn) acqBtn.dataset.productWood = chosen;
+              woodChips.forEach(c => {
+                const match = c === chip;
+                c.classList.toggle('is-active', match);
+                c.setAttribute('aria-pressed', match ? 'true' : 'false');
+              });
+            });
+          });
 
           // Hydrate Related Editions Grid with other lamps from catalog
           const relatedGrid = document.getElementById('related-editions-grid');

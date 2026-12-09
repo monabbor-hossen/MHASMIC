@@ -166,46 +166,113 @@ class MhasimicCart {
   }
 
   /* ─────────────────────────────────────────
+     INVENTORY & LINE-KEY HELPERS
+  ───────────────────────────────────────── */
+  _makeLineKey(id, wood) {
+    const cleanId = String(id || '').trim();
+    const cleanWood = String(wood || '').trim();
+    return cleanWood ? `${cleanId}::${cleanWood}` : cleanId;
+  }
+
+  _getKey(item) {
+    return (item && item.lineKey) ? item.lineKey : this._makeLineKey(item ? item.id : '', item ? item.wood : '');
+  }
+
+  _getMaxStock(productId) {
+    const catalog = window.MHASMIC_CATALOG;
+    const entry = catalog && catalog.getById ? catalog.getById(productId) : null;
+    if (!entry) return null;
+    if (entry.status === 'closed') return 0;
+    return typeof entry.remaining === 'number' ? Math.max(0, entry.remaining) : null;
+  }
+
+  _getTotalQtyForProduct(productId, excludeKey = null) {
+    return this.items.reduce((sum, item) => {
+      if (item.id !== productId) return sum;
+      if (excludeKey && this._getKey(item) === excludeKey) return sum;
+      return sum + (Number(item.quantity) || 1);
+    }, 0);
+  }
+
+  /* ─────────────────────────────────────────
      ADD / REMOVE / UPDATE / CLEAR
   ───────────────────────────────────────── */
   addItem(product) {
     if (!product || !product.id) return;
     this._clearConfirmation();
 
-    const qtyToAdd = Math.max(1, parseInt(product.quantity, 10) || 1);
-    const existing = this.items.find(i => i.id === product.id);
+    const qtyRequested = Math.max(1, parseInt(product.quantity, 10) || 1);
+    const catalog = window.MHASMIC_CATALOG;
+    const catEntry = catalog && catalog.getById ? catalog.getById(product.id) : null;
+    const wood = (product.wood || (catEntry && catEntry.wood) || '').trim();
+    const lineKey = this._makeLineKey(product.id, wood);
+    const maxStock = this._getMaxStock(product.id);
+    const currentProductQty = this._getTotalQtyForProduct(product.id);
+
+    if (maxStock === 0) {
+      this._showToast('This edition is currently sold out', 'Sold Out');
+      return;
+    }
+
+    let qtyToAdd = qtyRequested;
+    if (maxStock !== null) {
+      const availableLeft = Math.max(0, maxStock - currentProductQty);
+      if (availableLeft <= 0) {
+        this._showToast(`Only ${maxStock} left in this numbered batch`, 'Edition Limit');
+        return;
+      }
+      qtyToAdd = Math.min(qtyRequested, availableLeft);
+    }
+
+    const existing = this.items.find(i => this._getKey(i) === lineKey || (i.id === product.id && !i.wood && !wood));
     if (existing) {
       existing.quantity += qtyToAdd;
+      existing.lineKey = lineKey;
+      if (wood) existing.wood = wood;
     } else {
       this.items.push({
         id: product.id,
-        name: product.name || 'Artisan Edition',
-        edition: product.edition || '',
-        price: Number(product.price) || 0,
+        lineKey,
+        name: product.name || (catEntry && catEntry.name) || 'Artisan Edition',
+        edition: product.edition || (catEntry && catEntry.edition) || '',
+        wood,
+        price: Number(product.price) || (catEntry && catEntry.price) || 0,
         quantity: qtyToAdd,
         image: product.image || null
       });
     }
     this._save();
     this.render();
-    this._showToast(product.name || 'Edition');
+    this._showToast(wood ? `${product.name || 'Edition'} · ${wood}` : (product.name || 'Edition'));
     if (!document.getElementById('cart-page-items')) {
       this.open();
     }
   }
 
-  removeItem(id) {
-    this.items = this.items.filter(i => i.id !== id);
+  removeItem(keyOrId) {
+    this.items = this.items.filter(i => this._getKey(i) !== keyOrId && i.id !== keyOrId);
     this._save();
     this.render();
   }
 
-  updateQty(id, qty) {
-    const item = this.items.find(i => i.id === id);
+  updateQty(keyOrId, qty) {
+    const item = this.items.find(i => this._getKey(i) === keyOrId || i.id === keyOrId);
     if (!item) return;
     if (qty < 1) {
-      this.removeItem(id);
+      this.removeItem(keyOrId);
       return;
+    }
+    const maxStock = this._getMaxStock(item.id);
+    if (maxStock !== null) {
+      const otherQty = this._getTotalQtyForProduct(item.id, this._getKey(item));
+      const allowed = Math.max(1, maxStock - otherQty);
+      if (qty > allowed) {
+        this._showToast(`Only ${maxStock} left in this numbered batch`, 'Edition Limit');
+        item.quantity = allowed;
+        this._save();
+        this.render();
+        return;
+      }
     }
     item.quantity = qty;
     this._save();
@@ -267,29 +334,36 @@ class MhasimicCart {
 
     const self = this;
     container.innerHTML = this.items.map(function (item) {
+      const lineKey = self._getKey(item);
       const lineTotal = (Number(item.price) || 0) * (item.quantity || 1);
       const formattedPrice = '৳ ' + lineTotal.toLocaleString('en-US', { minimumFractionDigits: 0 });
       const thumbSvg = self._getLampThumbSvg ? self._getLampThumbSvg(item.id) : '';
       const imgHtml = item.image
         ? '<img src="' + self._escHtml(item.image) + '" alt="' + self._escHtml(item.name) + '" class="cart-item__img">'
         : (thumbSvg || '<div class="cart-item__img cart-item__img--placeholder">Lamp</div>');
+      const maxStock = self._getMaxStock(item.id);
+      const totalForProd = self._getTotalQtyForProduct(item.id);
+      const atMax = maxStock !== null && totalForProd >= maxStock;
 
       return [
-        '<li class="cart-item" data-id="' + self._escHtml(item.id) + '">',
+        '<li class="cart-item" data-key="' + self._escHtml(lineKey) + '">',
         '  <div class="cart-item__visual">' + imgHtml + '</div>',
         '  <div class="cart-item__details">',
         '    <div class="cart-item__top">',
         '      <p class="cart-item__name">' + self._escHtml(item.name) + '</p>',
-        '      <button type="button" class="cart-remove" data-id="' + self._escHtml(item.id) + '" aria-label="Remove item">✕</button>',
+        '      <button type="button" class="cart-remove" data-key="' + self._escHtml(lineKey) + '" aria-label="Remove item">✕</button>',
         '    </div>',
         item.edition
           ? '    <span class="cart-item__badge">' + self._escHtml(item.edition) + '</span>'
           : '',
+        item.wood
+          ? '    <span class="cart-item__wood">' + self._escHtml(item.wood) + '</span>'
+          : '',
         '    <div class="cart-item__bottom">',
         '      <div class="cart-item__controls cart-item__stepper">',
-        '        <button type="button" class="cart-qty-btn cart-qty-minus" data-id="' + self._escHtml(item.id) + '" aria-label="Decrease quantity">−</button>',
+        '        <button type="button" class="cart-qty-btn cart-qty-minus" data-key="' + self._escHtml(lineKey) + '" aria-label="Decrease quantity">−</button>',
         '        <span class="cart-qty-value">' + item.quantity + '</span>',
-        '        <button type="button" class="cart-qty-btn cart-qty-plus" data-id="' + self._escHtml(item.id) + '" aria-label="Increase quantity">+</button>',
+        '        <button type="button" class="cart-qty-btn cart-qty-plus" data-key="' + self._escHtml(lineKey) + '" aria-label="Increase quantity"' + (atMax ? ' disabled title="Maximum edition stock reached"' : '') + '>+</button>',
         '      </div>',
         '      <p class="cart-item__price">' + formattedPrice + '</p>',
         '    </div>',
@@ -300,23 +374,23 @@ class MhasimicCart {
 
     container.querySelectorAll('.cart-qty-minus').forEach(btn => {
       btn.addEventListener('click', function () {
-        const id = this.dataset.id;
-        const item = self.items.find(i => i.id === id);
-        if (item) self.updateQty(id, item.quantity - 1);
+        const key = this.dataset.key;
+        const item = self.items.find(i => self._getKey(i) === key);
+        if (item) self.updateQty(key, item.quantity - 1);
       });
     });
 
     container.querySelectorAll('.cart-qty-plus').forEach(btn => {
       btn.addEventListener('click', function () {
-        const id = this.dataset.id;
-        const item = self.items.find(i => i.id === id);
-        if (item) self.updateQty(id, item.quantity + 1);
+        const key = this.dataset.key;
+        const item = self.items.find(i => self._getKey(i) === key);
+        if (item) self.updateQty(key, item.quantity + 1);
       });
     });
 
     container.querySelectorAll('.cart-remove').forEach(btn => {
       btn.addEventListener('click', function () {
-        self.removeItem(this.dataset.id);
+        self.removeItem(this.dataset.key);
       });
     });
   }
@@ -418,14 +492,17 @@ class MhasimicCart {
 
       const catalog = window.MHASMIC_CATALOG;
       itemsEl.innerHTML = this.items.map(item => {
+        const lineKey = this._getKey(item);
         const info = catalog && catalog.getById ? catalog.getById(item.id) : null;
         const unitPrice = Number(item.price) || (info ? info.price : 0);
         const lineTotal = unitPrice * (Number(item.quantity) || 1);
-        const woodMeta = info ? info.wood : 'Solid hardwood base & matte shade';
+        const woodMeta = item.wood || (info ? info.wood : 'Solid hardwood base & matte shade');
         const badgeText = item.edition || (info ? info.edition : 'Limited Edition');
+        const maxStock = this._getMaxStock(item.id);
+        const atMax = maxStock !== null && this._getTotalQtyForProduct(item.id) >= maxStock;
 
         return `
-          <li class="cart-bag-item" data-id="${this._escHtml(item.id)}">
+          <li class="cart-bag-item" data-key="${this._escHtml(lineKey)}">
             <div class="cart-bag-item__thumb">${this._getLampThumbSvg(item.id)}</div>
             <div class="cart-bag-item__info">
               <span class="cart-bag-item__badge">${this._escHtml(badgeText)}</span>
@@ -438,11 +515,11 @@ class MhasimicCart {
             <div class="cart-bag-item__controls">
               <span class="cart-bag-item__line-total">৳ ${lineTotal.toLocaleString('en-US')}</span>
               <div class="cart-bag-qty-wrap">
-                <button type="button" class="cart-bag-qty-btn bag-qty-minus" data-id="${this._escHtml(item.id)}" aria-label="Decrease quantity">−</button>
+                <button type="button" class="cart-bag-qty-btn bag-qty-minus" data-key="${this._escHtml(lineKey)}" aria-label="Decrease quantity">−</button>
                 <span class="cart-bag-qty-val">${item.quantity}</span>
-                <button type="button" class="cart-bag-qty-btn bag-qty-plus" data-id="${this._escHtml(item.id)}" aria-label="Increase quantity">+</button>
+                <button type="button" class="cart-bag-qty-btn bag-qty-plus" data-key="${this._escHtml(lineKey)}" aria-label="Increase quantity"${atMax ? ' disabled title="Maximum edition stock reached"' : ''}>+</button>
               </div>
-              <button type="button" class="cart-bag-remove" data-id="${this._escHtml(item.id)}">Remove</button>
+              <button type="button" class="cart-bag-remove" data-key="${this._escHtml(lineKey)}">Remove</button>
             </div>
           </li>
         `;
@@ -450,18 +527,20 @@ class MhasimicCart {
 
       itemsEl.querySelectorAll('.bag-qty-minus').forEach(btn => {
         btn.addEventListener('click', () => {
-          const item = this.items.find(i => i.id === btn.dataset.id);
-          if (item) this.updateQty(item.id, item.quantity - 1);
+          const key = btn.dataset.key;
+          const item = this.items.find(i => this._getKey(i) === key);
+          if (item) this.updateQty(key, item.quantity - 1);
         });
       });
       itemsEl.querySelectorAll('.bag-qty-plus').forEach(btn => {
         btn.addEventListener('click', () => {
-          const item = this.items.find(i => i.id === btn.dataset.id);
-          if (item) this.updateQty(item.id, item.quantity + 1);
+          const key = btn.dataset.key;
+          const item = this.items.find(i => this._getKey(i) === key);
+          if (item) this.updateQty(key, item.quantity + 1);
         });
       });
       itemsEl.querySelectorAll('.cart-bag-remove').forEach(btn => {
-        btn.addEventListener('click', () => this.removeItem(btn.dataset.id));
+        btn.addEventListener('click', () => this.removeItem(btn.dataset.key));
       });
     }
 

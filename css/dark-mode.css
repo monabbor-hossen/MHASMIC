@@ -938,6 +938,43 @@ body {
   color: #F4A366;
 }
 
+/* ─── 404, Wood Finish Picker & Collection Tools ─────────── */
+.lamp-on .section-404 {
+  background: radial-gradient(ellipse at 50% 18%, rgba(217, 117, 50, 0.16) 0%, #1C1513 72%) !important;
+}
+
+.lamp-on .notfound-title,
+.lamp-on .product-wood-picker__current {
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .notfound-copy,
+.lamp-on .cart-item__wood,
+.lamp-on .collection-results-count {
+  color: #CFC3BC;
+}
+
+.lamp-on .notfound-shortcuts a {
+  color: #F4A366;
+}
+
+.lamp-on .product-wood-picker {
+  background: rgba(217, 117, 50, 0.08);
+  border-color: rgba(194, 155, 122, 0.28);
+}
+
+.lamp-on .wood-chip {
+  background: rgba(40, 31, 28, 0.85);
+  border-color: rgba(194, 155, 122, 0.3);
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .wood-chip.is-active {
+  background: rgba(217, 117, 50, 0.22);
+  border-color: var(--amber, #D97532);
+  color: #F4A366;
+}
+
 /* ─── Footer (already dark, subtle tweak) ────────────────── */
 .lamp-on .footer {
   background: #1F1917;
