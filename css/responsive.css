@@ -1408,13 +1408,12 @@ svg {
   }
 
   .cart-item {
-    flex-wrap: wrap !important;
     gap: 12px !important;
   }
 
-  .cart-item__controls {
-    width: 100%;
-    justify-content: flex-end;
+  .cart-item__visual {
+    width: 64px;
+    height: 78px;
   }
 
   /* Footer on Small Phones: Centered 1 Column across all pages */

@@ -217,7 +217,7 @@
       const savedItems = ids.map(getCatalogItem).filter(Boolean);
 
       if (countPillEl) {
-        countPillEl.textContent = `${savedItems.length} ${savedItems.length === 1 ? 'Piece' : 'Pieces'}`;
+        countPillEl.textContent = `${savedItems.length} ${savedItems.length === 1 ? 'Item' : 'Items'}`;
       }
 
       if (savedItems.length === 0) {
@@ -238,7 +238,7 @@
         gridEl.innerHTML = savedItems.map(item => {
           const thumb = cartApi && cartApi._getLampThumbSvg ? cartApi._getLampThumbSvg(item.id) : '';
           const actionPrimary = item.status === 'available'
-            ? `<button type="button" class="btn-primary btn--small" data-wish-add="${escHtml(item.id)}">Acquire Edition</button>`
+            ? `<button type="button" class="btn-primary btn--small" data-wish-add="${escHtml(item.id)}">Add to Bag</button>`
             : `<a href="index.html#waitlist" class="btn-primary btn--small">Join Waitlist</a>`;
 
           return `
@@ -267,13 +267,13 @@
                 </h2>
 
                 <ul class="wishlist-card__specs" role="list">
-                  <li><span>Timber</span><strong>${escHtml(item.wood)}</strong></li>
-                  <li><span>Glow</span><strong>${escHtml(item.kelvin)}</strong></li>
+                  <li><span>Wood</span><strong>${escHtml(item.wood)}</strong></li>
+                  <li><span>Light</span><strong>${escHtml(item.kelvin)}</strong></li>
                 </ul>
 
                 <div class="wishlist-card__price-row">
                   <span class="wishlist-card__price">${escHtml(formatBdt(item.price))}</span>
-                  <span class="wishlist-card__delivery">Complimentary Dhaka Delivery</span>
+                  <span class="wishlist-card__delivery">Free Dhaka Delivery</span>
                 </div>
 
                 <div class="wishlist-card__actions">

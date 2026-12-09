@@ -613,11 +613,11 @@ canvas#hero-canvas:active {
 
 .cart-item {
   display: grid;
-  grid-template-columns: 80px 1fr;
-  gap: 16px;
-  align-items: start;
-  padding: 20px 0;
-  border-bottom: 1px solid rgba(194, 155, 122, 0.3);
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(194, 155, 122, 0.25);
 }
 
 .cart-item:last-child {

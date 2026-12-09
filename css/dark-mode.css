@@ -253,12 +253,22 @@ body {
 
 .lamp-on .cart-item-title,
 .lamp-on .cart-item__name,
+.lamp-on .cart-item__price,
 .lamp-on .cart-qty-btn,
 .lamp-on .cart-qty-value,
 .lamp-on .cart-empty__title,
 .lamp-on .cart-confirmation__title,
 .lamp-on .cart-drawer__total {
   color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .cart-item__visual {
+  background: radial-gradient(circle at 50% 45%, rgba(217, 117, 50, 0.22) 0%, rgba(28, 21, 19, 0.94) 76%);
+  border-color: rgba(194, 155, 122, 0.3);
+}
+
+.lamp-on .cart-item__stepper {
+  border-color: rgba(194, 155, 122, 0.38);
 }
 
 .lamp-on .cart-item__img--placeholder {

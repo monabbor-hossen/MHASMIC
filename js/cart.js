@@ -269,25 +269,30 @@ class MhasimicCart {
     container.innerHTML = this.items.map(function (item) {
       const lineTotal = (Number(item.price) || 0) * (item.quantity || 1);
       const formattedPrice = '৳ ' + lineTotal.toLocaleString('en-US', { minimumFractionDigits: 0 });
+      const thumbSvg = self._getLampThumbSvg ? self._getLampThumbSvg(item.id) : '';
       const imgHtml = item.image
         ? '<img src="' + self._escHtml(item.image) + '" alt="' + self._escHtml(item.name) + '" class="cart-item__img">'
-        : '<div class="cart-item__img cart-item__img--placeholder">Piece</div>';
+        : (thumbSvg || '<div class="cart-item__img cart-item__img--placeholder">Lamp</div>');
 
       return [
         '<li class="cart-item" data-id="' + self._escHtml(item.id) + '">',
         '  <div class="cart-item__visual">' + imgHtml + '</div>',
         '  <div class="cart-item__details">',
-        '    <p class="cart-item__name">' + self._escHtml(item.name) + '</p>',
+        '    <div class="cart-item__top">',
+        '      <p class="cart-item__name">' + self._escHtml(item.name) + '</p>',
+        '      <button type="button" class="cart-remove" data-id="' + self._escHtml(item.id) + '" aria-label="Remove item">✕</button>',
+        '    </div>',
         item.edition
           ? '    <span class="cart-item__badge">' + self._escHtml(item.edition) + '</span>'
           : '',
-        '    <p class="cart-item__price">' + formattedPrice + '</p>',
-        '  </div>',
-        '  <div class="cart-item__controls">',
-        '    <button type="button" class="cart-qty-btn cart-qty-minus" data-id="' + self._escHtml(item.id) + '" aria-label="Decrease quantity">−</button>',
-        '    <span class="cart-qty-value">' + item.quantity + '</span>',
-        '    <button type="button" class="cart-qty-btn cart-qty-plus" data-id="' + self._escHtml(item.id) + '" aria-label="Increase quantity">+</button>',
-        '    <button type="button" class="cart-remove" data-id="' + self._escHtml(item.id) + '" aria-label="Remove item">✕</button>',
+        '    <div class="cart-item__bottom">',
+        '      <div class="cart-item__controls cart-item__stepper">',
+        '        <button type="button" class="cart-qty-btn cart-qty-minus" data-id="' + self._escHtml(item.id) + '" aria-label="Decrease quantity">−</button>',
+        '        <span class="cart-qty-value">' + item.quantity + '</span>',
+        '        <button type="button" class="cart-qty-btn cart-qty-plus" data-id="' + self._escHtml(item.id) + '" aria-label="Increase quantity">+</button>',
+        '      </div>',
+        '      <p class="cart-item__price">' + formattedPrice + '</p>',
+        '    </div>',
         '  </div>',
         '</li>'
       ].join('');
