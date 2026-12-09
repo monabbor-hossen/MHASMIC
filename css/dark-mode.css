@@ -611,6 +611,145 @@ body {
   color: #7CE095 !important;
 }
 
+/* ─── Track Order Page (orders.html) ─────────────────────── */
+.lamp-on .section-orders {
+  background: radial-gradient(ellipse at 50% 8%, rgba(217, 117, 50, 0.1) 0%, #1C1513 72%) !important;
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .orders-search-card {
+  background: rgba(40, 31, 28, 0.92);
+  border-color: rgba(194, 155, 122, 0.22);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+}
+
+.lamp-on .orders-samples-row,
+.lamp-on .orders-tracker-head,
+.lamp-on .orders-meta-box,
+.lamp-on .orders-items-wrap,
+.lamp-on .orders-detail-actions {
+  border-color: rgba(194, 155, 122, 0.18);
+}
+
+.lamp-on .orders-tracker-id,
+.lamp-on .orders-stage.is-complete .orders-stage__title,
+.lamp-on .orders-stage.is-active .orders-stage__title,
+.lamp-on .orders-history-item__id,
+.lamp-on .orders-history-item__meta strong {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .orders-samples-label,
+.lamp-on .orders-tracker-sub,
+.lamp-on .orders-stage__title,
+.lamp-on .orders-stage__sub,
+.lamp-on .orders-section-label,
+.lamp-on .orders-history-empty,
+.lamp-on .orders-history-item__meta {
+  color: #CFC3BC !important;
+}
+
+.lamp-on .orders-stage__node {
+  background: rgba(251, 249, 246, 0.08);
+  border-color: rgba(194, 155, 122, 0.32);
+  color: #CFC3BC;
+}
+
+.lamp-on .orders-stage:not(:last-child)::after {
+  background: rgba(194, 155, 122, 0.25);
+}
+
+.lamp-on .orders-stage.is-complete:not(:last-child)::after {
+  background: var(--amber, #D97532);
+}
+
+.lamp-on .orders-status-badge[data-stage="delivered"],
+.lamp-on .orders-history-item__badge[data-stage="delivered"] {
+  background: rgba(124, 224, 149, 0.16);
+  color: #7CE095;
+  border-color: rgba(124, 224, 149, 0.38);
+}
+
+.lamp-on .orders-search-feedback[data-tone="error"] {
+  color: #F5A89D !important;
+}
+
+.lamp-on .orders-search-feedback[data-tone="success"] {
+  color: #7CE095 !important;
+}
+
+.lamp-on .orders-history-item {
+  background: rgba(251, 249, 246, 0.04);
+  border-color: rgba(194, 155, 122, 0.22);
+}
+
+.lamp-on .orders-history-item:hover {
+  background: rgba(217, 117, 50, 0.12);
+  border-color: rgba(217, 117, 50, 0.52);
+}
+
+.lamp-on .orders-history-item.is-current {
+  background: rgba(217, 117, 50, 0.16);
+  border-color: var(--amber, #D97532);
+}
+
+/* ─── Saved Lamps / Wishlist Page (wishlist.html) ────────── */
+.lamp-on .section-wishlist {
+  background: radial-gradient(ellipse at 50% 8%, rgba(217, 117, 50, 0.1) 0%, #1C1513 72%) !important;
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .wishlist-card {
+  background: rgba(40, 31, 28, 0.92);
+  border-color: rgba(194, 155, 122, 0.22);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+}
+
+.lamp-on .wishlist-card:hover {
+  border-color: rgba(217, 117, 50, 0.52);
+}
+
+.lamp-on .wishlist-card__edition {
+  background: rgba(251, 249, 246, 0.08);
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .wishlist-card__thumb {
+  background: radial-gradient(circle at 50% 45%, rgba(217, 117, 50, 0.24) 0%, rgba(30, 22, 19, 0.96) 76%);
+}
+
+.lamp-on .wishlist-card__title,
+.lamp-on .wishlist-card__specs strong,
+.lamp-on .wishlist-card__price {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .wishlist-card__specs,
+.lamp-on .wishlist-status.is-closed {
+  color: #CFC3BC !important;
+}
+
+.lamp-on .wishlist-status.is-available {
+  color: #7CE095;
+}
+
+.lamp-on .wishlist-status.is-upcoming,
+.lamp-on .wishlist-card__delivery,
+.lamp-on .wishlist-count-pill {
+  color: #F4A366;
+}
+
+.lamp-on .wishlist-card__price-row {
+  border-color: rgba(194, 155, 122, 0.18);
+}
+
+.lamp-on .wish-card-btn.is-saved,
+.lamp-on .wish-product-btn.is-saved {
+  color: #F4A366 !important;
+  background: rgba(217, 117, 50, 0.18) !important;
+  border-color: rgba(217, 117, 50, 0.62) !important;
+}
+
 /* ─── Footer (already dark, subtle tweak) ────────────────── */
 .lamp-on .footer {
   background: #1F1917;
