@@ -773,6 +773,44 @@ body {
   border-color: rgba(217, 117, 50, 0.62) !important;
 }
 
+/* ─── About / Story Page (about.html) ─────────────────────── */
+.lamp-on .section-about {
+  background: radial-gradient(ellipse at 50% 8%, rgba(217, 117, 50, 0.12) 0%, #1C1513 72%) !important;
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .about-hero-title,
+.lamp-on .about-hero-lead,
+.lamp-on .about-section-title,
+.lamp-on .about-pillar-title,
+.lamp-on .about-promise-box h3,
+.lamp-on .about-cta-title {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .about-hero-body,
+.lamp-on .about-stat-label,
+.lamp-on .about-pillar-copy,
+.lamp-on .about-promise-box p,
+.lamp-on .about-cta-copy {
+  color: #CFC3BC !important;
+}
+
+.lamp-on .about-stage-card {
+  background: radial-gradient(circle at 50% 42%, rgba(217, 117, 50, 0.22) 0%, rgba(28, 21, 19, 0.94) 76%);
+  border-color: rgba(194, 155, 122, 0.3);
+}
+
+.lamp-on .about-pillar-card,
+.lamp-on .about-cta-band {
+  background: rgba(40, 31, 28, 0.88) !important;
+  border-color: rgba(194, 155, 122, 0.28) !important;
+}
+
+.lamp-on .about-promise-box {
+  background: rgba(194, 155, 122, 0.08);
+}
+
 /* ─── Footer (already dark, subtle tweak) ────────────────── */
 .lamp-on .footer {
   background: #1F1917;
