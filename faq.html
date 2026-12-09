@@ -280,7 +280,7 @@
 
             <div class="faq-accordion" id="faq-accordion">
 
-              <article class="faq-item is-open" data-faq-cat="delivery">
+              <article class="faq-item is-open" data-faq-topic="delivery">
                 <button type="button" class="faq-trigger" aria-expanded="true">
                   <span class="faq-trigger__cat">Delivery</span>
                   <strong class="faq-trigger__q">How long does delivery take in Chattogram, Dhaka, and other districts?</strong>
@@ -296,7 +296,7 @@
                 </div>
               </article>
 
-              <article class="faq-item" data-faq-cat="delivery">
+              <article class="faq-item" data-faq-topic="delivery">
                 <button type="button" class="faq-trigger" aria-expanded="false">
                   <span class="faq-trigger__cat">Payment</span>
                   <strong class="faq-trigger__q">Can I pay via Cash on Delivery (COD), bKash, or Nagad?</strong>
@@ -311,7 +311,7 @@
                 </div>
               </article>
 
-              <article class="faq-item" data-faq-cat="power">
+              <article class="faq-item" data-faq-topic="power">
                 <button type="button" class="faq-trigger" aria-expanded="false">
                   <span class="faq-trigger__cat">Power</span>
                   <strong class="faq-trigger__q">Does the lamp work safely with Bangladesh 220V outlets and IPS?</strong>
@@ -326,7 +326,7 @@
                 </div>
               </article>
 
-              <article class="faq-item" data-faq-cat="power">
+              <article class="faq-item" data-faq-topic="power">
                 <button type="button" class="faq-trigger" aria-expanded="false">
                   <span class="faq-trigger__cat">Controls</span>
                   <strong class="faq-trigger__q">How do the base switch and touch sensors work?</strong>
@@ -341,7 +341,7 @@
                 </div>
               </article>
 
-              <article class="faq-item" data-faq-cat="care">
+              <article class="faq-item" data-faq-topic="care">
                 <button type="button" class="faq-trigger" aria-expanded="false">
                   <span class="faq-trigger__cat">Wood Care</span>
                   <strong class="faq-trigger__q">How should I clean the solid wood base and matte canopy?</strong>
@@ -356,7 +356,7 @@
                 </div>
               </article>
 
-              <article class="faq-item" data-faq-cat="warranty">
+              <article class="faq-item" data-faq-topic="warranty">
                 <button type="button" class="faq-trigger" aria-expanded="false">
                   <span class="faq-trigger__cat">Returns</span>
                   <strong class="faq-trigger__q">What if my lamp arrives damaged during courier transit?</strong>
@@ -371,7 +371,7 @@
                 </div>
               </article>
 
-              <article class="faq-item" data-faq-cat="warranty">
+              <article class="faq-item" data-faq-topic="warranty">
                 <button type="button" class="faq-trigger" aria-expanded="false">
                   <span class="faq-trigger__cat">Warranty</span>
                   <strong class="faq-trigger__q">What does the 2-year studio warranty cover, and how does QR verification work?</strong>
@@ -386,7 +386,7 @@
                 </div>
               </article>
 
-              <article class="faq-item" data-faq-cat="care">
+              <article class="faq-item" data-faq-topic="care">
                 <button type="button" class="faq-trigger" aria-expanded="false">
                   <span class="faq-trigger__cat">Editions</span>
                   <strong class="faq-trigger__q">Why are editions capped at 100 pieces, and can I request custom wood?</strong>
@@ -561,24 +561,36 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const items = Array.from(document.querySelectorAll('.faq-item'));
-      const filterBtns = document.querySelectorAll('[data-faq-cat]');
+      const filterBtns = document.querySelectorAll('.faq-filter-pills [data-faq-cat]');
       const searchInput = document.getElementById('faq-search-input');
       const emptyState = document.getElementById('faq-empty');
       let activeCat = 'all';
 
-      // Accordion expand/collapse
+      function setItemOpen(target, open) {
+        const trg = target.querySelector('.faq-trigger');
+        const pnl = target.querySelector('.faq-panel');
+        const icn = target.querySelector('.faq-trigger__icon');
+        target.classList.toggle('is-open', open);
+        if (trg) trg.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (pnl) pnl.hidden = !open;
+        if (icn) icn.textContent = open ? '−' : '+';
+      }
+
+      // Single-open accordion expand/collapse
       items.forEach(item => {
         const trigger = item.querySelector('.faq-trigger');
-        const panel = item.querySelector('.faq-panel');
-        const icon = item.querySelector('.faq-trigger__icon');
-        if (!trigger || !panel) return;
+        if (!trigger) return;
 
         trigger.addEventListener('click', () => {
           const opening = !item.classList.contains('is-open');
-          item.classList.toggle('is-open', opening);
-          trigger.setAttribute('aria-expanded', opening ? 'true' : 'false');
-          panel.hidden = !opening;
-          if (icon) icon.textContent = opening ? '−' : '+';
+          if (opening) {
+            items.forEach(other => {
+              if (other !== item && other.classList.contains('is-open')) {
+                setItemOpen(other, false);
+              }
+            });
+          }
+          setItemOpen(item, opening);
         });
       });
 
@@ -587,7 +599,7 @@
         let visibleCount = 0;
 
         items.forEach(item => {
-          const cat = item.getAttribute('data-faq-cat');
+          const cat = item.getAttribute('data-faq-topic');
           const matchesCat = activeCat === 'all' || cat === activeCat;
           const text = item.textContent.toLowerCase();
           const matchesQuery = !q || text.includes(q);

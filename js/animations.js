@@ -212,13 +212,89 @@
   }
 
   /* ─────────────────────────────────────────
-     CINEMATIC PAGE TRANSITIONS (placeholder)
-     Future-proof: hook into router/navigation events
+     STUDIO SCROLL REVEALS (SITE-WIDE)
+     Smoothly reveals below-the-fold cards & sections across all pages
+  ───────────────────────────────────────── */
+  function initStudioScrollReveals(root) {
+    const scope = root || document;
+    const selectors = [
+      '.section-header',
+      '.craft-block',
+      '.craft-gallery__item',
+      '.craft-detail-item',
+      '.featured-card',
+      '.material-item',
+      '.trust-signal',
+      '.about-principle-card',
+      '.about-value-card',
+      '.about-metric',
+      '.about-process-row',
+      '.about-studio-stage',
+      '.about-end-band',
+      '.checkout-card',
+      '.cart-rec-card',
+      '.wishlist-card',
+      '.order-card'
+    ].join(', ');
+
+    const targets = Array.from(scope.querySelectorAll(selectors)).filter(function (el) {
+      if (el.dataset.studioRevealWired === '1') return false;
+      if (el.closest('.hero') || el.closest('.site-loader')) return false;
+      return true;
+    });
+
+    if (!targets.length) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      targets.forEach(function (el) {
+        el.dataset.studioRevealWired = '1';
+        el.classList.add('is-revealed');
+      });
+      return;
+    }
+
+    const viewportBottom = window.innerHeight || 900;
+    const observer = new IntersectionObserver(function (entries) {
+      let batchIndex = 0;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const delay = Math.min(batchIndex * 65, 260);
+        batchIndex++;
+        el.style.transitionDelay = delay + 'ms';
+        requestAnimationFrame(function () {
+          el.classList.add('is-revealed');
+        });
+        setTimeout(function () {
+          el.style.transitionDelay = '';
+        }, delay + 700);
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -28px 0px' });
+
+    targets.forEach(function (el) {
+      el.dataset.studioRevealWired = '1';
+      const rect = el.getBoundingClientRect();
+      // Elements already in the initial viewport enter naturally without hiding
+      if (rect.top < viewportBottom * 0.92) {
+        el.classList.add('studio-reveal', 'is-revealed');
+      } else {
+        el.classList.add('studio-reveal');
+        observer.observe(el);
+      }
+    });
+  }
+
+  /* ─────────────────────────────────────────
+     SMOOTH SUBTLE PAGE NAVIGATION
   ───────────────────────────────────────── */
   function initPageTransitions() {
-    // Reserved for future implementation with a client-side router
-    // Pattern: fade-out current page → load new → fade-in
-    // window.mhasimicTransitions = { to: function(url) { ... } };
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        document.body.style.opacity = '1';
+      }
+    });
   }
 
   /* ─────────────────────────────────────────
@@ -231,15 +307,17 @@
     initScrollIndicator();
     initProductCardHover();
     initMagneticButtons();
+    initStudioScrollReveals();
     initPageTransitions();
   }
 
   document.addEventListener('DOMContentLoaded', init);
 
-  // Expose public API for app.js to call
+  // Expose public API for app.js and dynamic page scripts
   window.mhasimicAnimations = {
     triggerHeroEntrance: triggerHeroEntrance,
     animateCounter: animateCounter,
+    refreshReveals: initStudioScrollReveals,
   };
 
 })();

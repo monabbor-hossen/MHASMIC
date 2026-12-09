@@ -6,9 +6,14 @@
 /* ─── Transition Presets (Custom Properties) ──────────────── */
 :root {
   --transition-slow:   0.8s ease;      /* was 0.6s */
-  --transition-medium: 0.5s ease;      /* was 0.4s */
-  --transition-fast:   0.25s ease;     /* was 0.2s */
-  --ease-luxury: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-medium: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast:   0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 /* ─── @keyframes fadeUp ───────────────────────────────────── */
@@ -153,4 +158,152 @@
 
 .link-underline:hover::after {
   width: 100%;
+}
+
+/* ─── Whole-Website Smooth Transitions & Motion ───────────── */
+@keyframes studioSoftEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth theme glow cross-fade between Lamp On and Lamp Off */
+body,
+#site-nav,
+#site-footer,
+main#main-content > section,
+.hero,
+.section-faq,
+.section-contact,
+.section-about,
+.section-wishlist,
+.section-orders,
+.section-checkout,
+.section-cart-page,
+.section-order-success,
+.section-vault {
+  transition:
+    background-color 0.48s var(--ease-studio),
+    color 0.36s ease,
+    border-color 0.38s var(--ease-studio);
+}
+
+/* Subtle top-of-page reveal */
+main#main-content > section:first-child {
+  animation: studioSoftEnter 0.6s var(--ease-studio) both;
+}
+
+/* Interactive button & pill feel */
+.btn-primary,
+.btn-secondary,
+.contact-topic-btn,
+.about-wood-btn,
+.orders-filter-chip,
+.vault-preset-pill,
+.collection-filter-btn {
+  transition:
+    background-color 0.32s var(--ease-studio),
+    color 0.28s ease,
+    border-color 0.32s var(--ease-studio),
+    box-shadow 0.32s var(--ease-studio),
+    transform 0.28s var(--ease-studio),
+    opacity 0.28s ease;
+}
+
+@media (hover: hover) {
+  .btn-primary:hover:not(:disabled),
+  .btn-secondary:hover:not(:disabled),
+  .contact-topic-btn:hover,
+  .about-wood-btn:hover,
+  .orders-filter-chip:hover,
+  .vault-preset-pill:hover {
+    transform: translateY(-2px);
+  }
+
+  .featured-card,
+  .cart-rec-card,
+  .about-principle-card,
+  .about-value-card,
+  .about-metric,
+  .wishlist-card,
+  .order-card,
+  .checkout-card,
+  .faq-item {
+    transition:
+      transform 0.42s var(--ease-studio),
+      box-shadow 0.42s var(--ease-studio),
+      border-color 0.35s var(--ease-studio),
+      background-color 0.42s var(--ease-studio);
+  }
+
+  .featured-card:hover,
+  .cart-rec-card:hover,
+  .about-principle-card:hover,
+  .about-value-card:hover,
+  .about-metric:hover,
+  .wishlist-card:hover,
+  .order-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgba(44, 33, 24, 0.09);
+  }
+}
+
+.btn-primary:active:not(:disabled),
+.btn-secondary:active:not(:disabled),
+.contact-topic-btn:active,
+.about-wood-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Smooth conditional state panel reveals */
+#contact-success:not([hidden]),
+#cnt-wood-wrap:not([hidden]),
+#cnt-qty-wrap:not([hidden]),
+#faq-empty:not([hidden]),
+#wishlist-empty:not([hidden]),
+#orders-empty:not([hidden]),
+#vault-dossier:not([hidden]),
+.faq-item:not([hidden]) {
+  animation: studioSoftEnter 0.42s var(--ease-studio) both;
+}
+
+/* Universal scroll reveal class managed by js/animations.js */
+.studio-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s var(--ease-studio),
+    transform 0.65s var(--ease-studio);
+  will-change: opacity, transform;
+}
+
+.studio-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* Respect accessibility motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .studio-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
