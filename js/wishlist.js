@@ -49,6 +49,15 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
     } catch (e) {}
+    if (typeof window.updateAllWishlistCounts === 'function') {
+      window.updateAllWishlistCounts();
+    } else {
+      document.querySelectorAll('.nav__wish-count').forEach(el => {
+        el.textContent = ids.length;
+        el.setAttribute('data-count', ids.length);
+        el.style.opacity = ids.length > 0 ? '1' : '0';
+      });
+    }
   }
 
   function getCatalogItem(id) {
@@ -119,7 +128,7 @@
       if (iconWrap) iconWrap.innerHTML = heartSvg(saved);
       if (labelEl) {
         const compact = btn.hasAttribute('data-wish-compact');
-        labelEl.textContent = saved ? (compact ? 'Saved' : 'Saved ♥') : (compact ? 'Save' : 'Save Lamp');
+        labelEl.textContent = saved ? (compact ? 'Saved' : 'Saved ♥') : (compact ? 'Save' : 'Save to Wishlist');
       }
     });
   }
@@ -154,7 +163,7 @@
       wishBtn.id = 'product-wishlist-btn';
       wishBtn.className = 'btn-secondary wish-product-btn';
       wishBtn.setAttribute('data-wish-toggle', prodId);
-      wishBtn.innerHTML = `<span class="wish-btn-icon">${heartSvg(false)}</span><span class="wish-btn-label">Save Lamp</span>`;
+      wishBtn.innerHTML = `<span class="wish-btn-icon">${heartSvg(false)}</span><span class="wish-btn-label">Save to Wishlist</span>`;
       prodAcquireBtn.insertAdjacentElement('afterend', wishBtn);
     }
 
@@ -208,7 +217,7 @@
       const savedItems = ids.map(getCatalogItem).filter(Boolean);
 
       if (countPillEl) {
-        countPillEl.textContent = `${savedItems.length} Saved`;
+        countPillEl.textContent = `${savedItems.length} ${savedItems.length === 1 ? 'Piece' : 'Pieces'}`;
       }
 
       if (savedItems.length === 0) {
@@ -229,26 +238,27 @@
         gridEl.innerHTML = savedItems.map(item => {
           const thumb = cartApi && cartApi._getLampThumbSvg ? cartApi._getLampThumbSvg(item.id) : '';
           const actionPrimary = item.status === 'available'
-            ? `<button type="button" class="btn-primary btn--small" data-wish-add="${escHtml(item.id)}">Add to Bag</button>`
+            ? `<button type="button" class="btn-primary btn--small" data-wish-add="${escHtml(item.id)}">Acquire Edition</button>`
             : `<a href="index.html#waitlist" class="btn-primary btn--small">Join Waitlist</a>`;
 
           return `
             <article class="wishlist-card" data-wish-card="${escHtml(item.id)}">
-              <div class="wishlist-card__top">
-                <span class="wishlist-card__edition">${escHtml(item.edition)}</span>
-                <button type="button" class="wishlist-remove-icon" data-wish-remove="${escHtml(item.id)}"
-                  aria-label="Remove ${escHtml(item.name)} from saved lamps" title="Remove from saved">
-                  ${heartSvg(true)}
-                </button>
+              <div class="wishlist-card__stage">
+                <div class="wishlist-card__top">
+                  <span class="wishlist-card__edition">${escHtml(item.edition)}</span>
+                  <button type="button" class="wishlist-remove-icon" data-wish-remove="${escHtml(item.id)}"
+                    aria-label="Remove ${escHtml(item.name)} from wishlist" title="Remove from wishlist">
+                    ${heartSvg(true)}
+                  </button>
+                </div>
+                <a href="product.html?id=${encodeURIComponent(item.id)}" class="wishlist-card__thumb" aria-label="View ${escHtml(item.name)} in 3D">
+                  ${thumb}
+                </a>
               </div>
-
-              <a href="product.html?id=${encodeURIComponent(item.id)}" class="wishlist-card__thumb" aria-label="View ${escHtml(item.name)} in 3D">
-                ${thumb}
-              </a>
 
               <div class="wishlist-card__body">
                 <div class="wishlist-card__meta-row">
-                  <span class="wishlist-card__subtitle">${escHtml(item.subtitle || 'Sculpted Lamp')}</span>
+                  <span class="wishlist-card__subtitle">${escHtml(item.subtitle || 'Sculpted Edition')}</span>
                   ${getStatusBadge(item)}
                 </div>
 
@@ -257,13 +267,13 @@
                 </h2>
 
                 <ul class="wishlist-card__specs" role="list">
-                  <li><strong>Wood:</strong> ${escHtml(item.wood)}</li>
-                  <li><strong>Light:</strong> ${escHtml(item.kelvin)}</li>
+                  <li><span>Timber</span><strong>${escHtml(item.wood)}</strong></li>
+                  <li><span>Glow</span><strong>${escHtml(item.kelvin)}</strong></li>
                 </ul>
 
                 <div class="wishlist-card__price-row">
                   <span class="wishlist-card__price">${escHtml(formatBdt(item.price))}</span>
-                  <span class="wishlist-card__delivery">Free Dhaka Delivery</span>
+                  <span class="wishlist-card__delivery">Complimentary Dhaka Delivery</span>
                 </div>
 
                 <div class="wishlist-card__actions">
@@ -276,7 +286,7 @@
         }).join('');
       }
 
-      // Render non-saved catalog picks below
+      // Render non-saved catalog picks below using editorial cart-rec-card pattern
       if (suggestionsGridEl && window.MHASMIC_CATALOG && window.MHASMIC_CATALOG.getAll) {
         const savedSet = new Set(savedItems.map(i => i.id));
         const others = window.MHASMIC_CATALOG.getAll().filter(i => !savedSet.has(i.id)).slice(0, 3);
@@ -288,21 +298,28 @@
           suggestionsGridEl.innerHTML = others.map(item => {
             const thumb = cartApi && cartApi._getLampThumbSvg ? cartApi._getLampThumbSvg(item.id) : '';
             return `
-              <div class="cart-recommend-card">
-                <div class="cart-recommend-card__thumb">${thumb}</div>
-                <div class="cart-recommend-card__info">
-                  <strong>${escHtml(item.name)}</strong>
-                  <span>${escHtml(item.wood)}</span>
-                  <div class="cart-recommend-card__price">${escHtml(formatBdt(item.price))}</div>
+              <article class="cart-rec-card wishlist-rec-card">
+                <div class="wishlist-rec-card__head">
+                  <div class="wishlist-rec-card__thumb">${thumb}</div>
+                  <div class="wishlist-rec-card__titles">
+                    <span class="cart-rec-card__edition">${escHtml(item.edition)}</span>
+                    <h3 class="cart-rec-card__name">
+                      <a href="product.html?id=${encodeURIComponent(item.id)}">${escHtml(item.name)}</a>
+                    </h3>
+                  </div>
                 </div>
-                <div class="cart-recommend-card__actions">
-                  <button type="button" class="btn-secondary btn--small wish-card-btn" data-wish-toggle="${escHtml(item.id)}">
-                    <span class="wish-btn-icon">${heartSvg(false)}</span>
-                    <span class="wish-btn-label">Save Lamp</span>
-                  </button>
-                  <a href="product.html?id=${encodeURIComponent(item.id)}" class="cart-recommend-card__link">View 3D</a>
+                <p class="cart-rec-card__desc">${escHtml(item.subtitle || '')} · ${escHtml(item.wood)}</p>
+                <div class="wishlist-rec-card__footer">
+                  <span class="cart-rec-card__price">${escHtml(formatBdt(item.price))}</span>
+                  <div class="wishlist-rec-card__btns">
+                    <button type="button" class="btn-secondary btn--small wish-card-btn" data-wish-toggle="${escHtml(item.id)}" data-wish-compact="true">
+                      <span class="wish-btn-icon">${heartSvg(false)}</span>
+                      <span class="wish-btn-label">Save</span>
+                    </button>
+                    <a href="product.html?id=${encodeURIComponent(item.id)}" class="btn-secondary btn--small">View 3D</a>
+                  </div>
                 </div>
-              </div>
+              </article>
             `;
           }).join('');
         }

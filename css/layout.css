@@ -768,6 +768,7 @@ html:not(.lamp-on) .skel-status-text {
   justify-content: center;
 }
 
+.nav__wishlist-link,
 .nav__cart-toggle {
   position: relative;
   display: flex;
@@ -776,15 +777,24 @@ html:not(.lamp-on) .skel-status-text {
   width: 36px;
   height: 36px;
   color: var(--espresso);
+  text-decoration: none;
   transition: color var(--transition-color);
   padding: 6px;
 }
 
+.nav__wishlist-link:hover,
+.nav__wishlist-link.is-active {
+  color: var(--amber);
+}
+
+#site-nav.is-top .nav__wishlist-link,
+#site-nav.is-dark .nav__wishlist-link,
 #site-nav.is-top .nav__cart-toggle,
 #site-nav.is-dark .nav__cart-toggle {
   color: var(--ivory);
 }
 
+.nav__wish-count,
 .nav__cart-count {
   position: absolute;
   top: 1px;
@@ -809,11 +819,13 @@ html:not(.lamp-on) .skel-status-text {
     transform var(--transition-base);
 }
 
+.nav__wish-count[data-count="0"],
 .nav__cart-count[data-count="0"] {
   opacity: 0;
   transform: scale(0.8);
 }
 
+.nav__wish-count:not([data-count="0"]),
 .nav__cart-count:not([data-count="0"]) {
   opacity: 1;
   transform: scale(1);

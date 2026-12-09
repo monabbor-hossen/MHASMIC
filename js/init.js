@@ -93,7 +93,7 @@
       }
     });
 
-    /* ─── 2. Wire Cart Count Synchronization ─── */
+    /* ─── 2. Wire Cart & Wishlist Count Synchronization ─── */
     function updateAllCartCounts() {
       if (!window.mhasimicCart) return;
       const count = window.mhasimicCart.items.reduce((sum, i) => sum + i.quantity, 0);
@@ -103,6 +103,31 @@
         el.style.opacity = count > 0 ? '1' : '0';
       });
     }
+
+    function updateAllWishlistCounts() {
+      let count = 0;
+      try {
+        if (window.mhasmicWishlist && typeof window.mhasmicWishlist.getIds === 'function') {
+          count = window.mhasmicWishlist.getIds().length;
+        } else {
+          const raw = localStorage.getItem('mhasmic_wishlist');
+          const arr = raw ? JSON.parse(raw) : [];
+          count = Array.isArray(arr) ? arr.length : 0;
+        }
+      } catch (e) {}
+
+      document.querySelectorAll('.nav__wish-count').forEach(el => {
+        el.textContent = count;
+        el.setAttribute('data-count', count);
+        el.style.opacity = count > 0 ? '1' : '0';
+      });
+    }
+
+    window.updateAllWishlistCounts = updateAllWishlistCounts;
+    updateAllWishlistCounts();
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'mhasmic_wishlist') updateAllWishlistCounts();
+    });
 
     // Also observe cart updates
     const origAddItem = window.mhasimicCart ? window.mhasimicCart.addItem : null;

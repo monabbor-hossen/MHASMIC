@@ -1114,9 +1114,16 @@ svg {
     height: 6px !important;
   }
 
+  .nav__wishlist-link,
   .nav__cart-toggle,
   .nav__menu-toggle {
-    padding: 6px !important;
+    padding: 5px !important;
+  }
+
+  .nav__wishlist-link,
+  .nav__cart-toggle {
+    width: 32px !important;
+    height: 32px !important;
   }
 
   /* Hero Headline & Stage on Small Phones */

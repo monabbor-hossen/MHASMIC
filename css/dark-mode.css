@@ -48,10 +48,13 @@ body {
   background: rgba(217, 117, 50, 0.15) !important;
 }
 
+.lamp-on .nav__wishlist-link,
 .lamp-on .nav__cart-toggle {
   color: var(--ivory, #FBF9F6) !important;
 }
 
+.lamp-on .nav__wishlist-link:hover,
+.lamp-on .nav__wishlist-link.is-active,
 .lamp-on .nav__cart-toggle:hover {
   color: var(--amber, #D97532) !important;
 }
@@ -695,27 +698,35 @@ body {
 
 /* ─── Saved Lamps / Wishlist Page (wishlist.html) ────────── */
 .lamp-on .section-wishlist {
-  background: radial-gradient(ellipse at 50% 8%, rgba(217, 117, 50, 0.1) 0%, #1C1513 72%) !important;
+  background: radial-gradient(ellipse at 50% 8%, rgba(217, 117, 50, 0.12) 0%, #1C1513 72%) !important;
   color: var(--ivory, #FBF9F6);
 }
 
 .lamp-on .wishlist-card {
-  background: rgba(40, 31, 28, 0.92);
-  border-color: rgba(194, 155, 122, 0.22);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+  background: rgba(40, 31, 28, 0.88) !important;
+  border-color: rgba(194, 155, 122, 0.28) !important;
+  box-shadow: none;
 }
 
 .lamp-on .wishlist-card:hover {
-  border-color: rgba(217, 117, 50, 0.52);
+  border-color: rgba(217, 117, 50, 0.56) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+}
+
+.lamp-on .wishlist-card__stage,
+.lamp-on .wishlist-rec-card__thumb {
+  background: radial-gradient(circle at 50% 45%, rgba(217, 117, 50, 0.22) 0%, rgba(28, 21, 19, 0.94) 76%);
+  border-color: rgba(194, 155, 122, 0.24);
 }
 
 .lamp-on .wishlist-card__edition {
-  background: rgba(251, 249, 246, 0.08);
+  background: rgba(251, 249, 246, 0.1);
   color: var(--ivory, #FBF9F6);
 }
 
-.lamp-on .wishlist-card__thumb {
-  background: radial-gradient(circle at 50% 45%, rgba(217, 117, 50, 0.24) 0%, rgba(30, 22, 19, 0.96) 76%);
+.lamp-on .wishlist-remove-icon {
+  background: rgba(28, 21, 19, 0.82);
+  border-color: rgba(217, 117, 50, 0.45);
 }
 
 .lamp-on .wishlist-card__title,
@@ -739,8 +750,10 @@ body {
   color: #F4A366;
 }
 
-.lamp-on .wishlist-card__price-row {
-  border-color: rgba(194, 155, 122, 0.18);
+.lamp-on .wishlist-card__specs,
+.lamp-on .wishlist-card__price-row,
+.lamp-on .wishlist-rec-card__footer {
+  border-color: rgba(194, 155, 122, 0.2);
 }
 
 .lamp-on .wish-card-btn.is-saved,
