@@ -399,6 +399,27 @@
       window.location.href = 'order-success.html?order=' + encodeURIComponent(orderId);
     });
 
+    // Prefill checkout fields from signed-in member profile if empty
+    try {
+      const signedIn = window.mhasmicAuth && window.mhasmicAuth.getSession ? window.mhasmicAuth.getSession() : null;
+      if (signedIn) {
+        const prefill = (id, val) => {
+          const el = document.getElementById(id);
+          if (el && !el.value.trim() && val) el.value = val;
+        };
+        prefill('chk-name', signedIn.name);
+        prefill('chk-phone', signedIn.phone);
+        prefill('chk-email', signedIn.email);
+        prefill('chk-address', signedIn.address);
+        prefill('chk-apt', signedIn.apartment);
+        prefill('chk-postal', signedIn.postal);
+        if (signedIn.city && districtSelect) {
+          districtSelect.value = signedIn.city;
+          districtSelect.dispatchEvent(new Event('change'));
+        }
+      }
+    } catch (e) {}
+
     renderCheckoutSummary();
   }
 

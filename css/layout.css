@@ -768,6 +768,7 @@ html:not(.lamp-on) .skel-status-text {
   justify-content: center;
 }
 
+.nav__account-link,
 .nav__wishlist-link,
 .nav__cart-toggle {
   position: relative;
@@ -782,11 +783,26 @@ html:not(.lamp-on) .skel-status-text {
   padding: 6px;
 }
 
+.nav__account-link:hover,
+.nav__account-link.is-signed-in,
 .nav__wishlist-link:hover,
 .nav__wishlist-link.is-active {
   color: var(--amber);
 }
 
+.nav__account-dot:not([hidden]) {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber, #D97532);
+  box-shadow: 0 0 6px rgba(217, 117, 50, 0.7);
+}
+
+#site-nav.is-top .nav__account-link,
+#site-nav.is-dark .nav__account-link,
 #site-nav.is-top .nav__wishlist-link,
 #site-nav.is-dark .nav__wishlist-link,
 #site-nav.is-top .nav__cart-toggle,

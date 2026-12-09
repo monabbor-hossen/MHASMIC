@@ -48,11 +48,14 @@ body {
   background: rgba(217, 117, 50, 0.15) !important;
 }
 
+.lamp-on .nav__account-link,
 .lamp-on .nav__wishlist-link,
 .lamp-on .nav__cart-toggle {
   color: var(--ivory, #FBF9F6) !important;
 }
 
+.lamp-on .nav__account-link:hover,
+.lamp-on .nav__account-link.is-signed-in,
 .lamp-on .nav__wishlist-link:hover,
 .lamp-on .nav__wishlist-link.is-active,
 .lamp-on .nav__cart-toggle:hover {
@@ -973,6 +976,66 @@ body {
   background: rgba(217, 117, 50, 0.22);
   border-color: var(--amber, #D97532);
   color: #F4A366;
+}
+
+/* ─── Account & Studio Admin (account.html / admin.html) ─── */
+.lamp-on .section-account,
+.lamp-on .section-admin {
+  background: radial-gradient(ellipse at 50% 8%, rgba(217, 117, 50, 0.12) 0%, #1C1513 72%) !important;
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .auth-tab {
+  color: #C7B9B1;
+  border-bottom-color: rgba(194, 155, 122, 0.24);
+}
+
+.lamp-on .auth-tab.is-active {
+  color: #F4A366;
+  border-bottom-color: var(--amber, #D97532);
+}
+
+.lamp-on .auth-pass-toggle {
+  color: #F4A366;
+  border-color: rgba(194, 155, 122, 0.34);
+  background: rgba(40, 31, 28, 0.85);
+}
+
+.lamp-on .acc-member-name,
+.lamp-on .acc-stat-card strong,
+.lamp-on .acc-order-row__items,
+.lamp-on .acc-order-row__right strong,
+.lamp-on .adm-table th,
+.lamp-on .adm-table td,
+.lamp-on .adm-msg-card__head strong,
+.lamp-on .adm-wait-row strong {
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .acc-member-meta,
+.lamp-on .acc-stat-card span,
+.lamp-on .acc-order-row__meta,
+.lamp-on .auth-helper-notice,
+.lamp-on .auth-admin-note,
+.lamp-on .adm-table small,
+.lamp-on .adm-msg-card p,
+.lamp-on .adm-msg-card small,
+.lamp-on .adm-wait-row small,
+.lamp-on .adm-empty-note,
+.lamp-on .adm-empty-cell {
+  color: #CFC3BC;
+}
+
+.lamp-on .acc-order-row,
+.lamp-on .adm-msg-card,
+.lamp-on .adm-wait-row {
+  background: rgba(24, 18, 16, 0.56);
+  border-color: rgba(194, 155, 122, 0.24);
+}
+
+.lamp-on .adm-table th,
+.lamp-on .adm-table td {
+  border-bottom-color: rgba(194, 155, 122, 0.18);
 }
 
 /* ─── Footer (already dark, subtle tweak) ────────────────── */

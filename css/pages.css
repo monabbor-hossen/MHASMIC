@@ -5519,3 +5519,433 @@
     font-size: 1rem;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   CUSTOMER ACCOUNT & STUDIO ADMIN (account.html / admin.html)
+══════════════════════════════════════════════════════════════ */
+.section-account,
+.section-admin {
+  padding: calc(var(--nav-height, 64px) + 2.75rem) 0 5.5rem;
+  min-height: 75vh;
+  background: var(--ivory, #FBF9F6);
+  overflow-x: clip;
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1.5rem;
+}
+
+.auth-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(194, 155, 122, 0.28);
+  padding: 0.75rem 0.5rem;
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6E5D55;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.auth-tab.is-active {
+  color: var(--amber-deep, #B85A1B);
+  border-bottom-color: var(--amber, #D97532);
+}
+
+.auth-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.auth-inline-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--amber-deep, #B85A1B);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.auth-pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-pass-wrap .checkout-input {
+  padding-right: 4.3rem;
+}
+
+.auth-pass-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.28rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid rgba(194, 155, 122, 0.38);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--espresso, #2C2118);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.auth-helper-notice {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #5C4E47;
+}
+
+.auth-submit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.35rem;
+}
+
+.auth-admin-note {
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(194, 155, 122, 0.24);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: #6E5D55;
+}
+
+.auth-admin-note a {
+  color: var(--amber-deep, #B85A1B);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-admin-note a:hover {
+  text-decoration: underline;
+}
+
+/* Signed-In Member & Admin Portal */
+.acc-member-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.35rem;
+}
+
+.acc-role-badge {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(217, 117, 50, 0.14);
+  border: 1px solid rgba(217, 117, 50, 0.35);
+  color: var(--amber, #D97532);
+  margin-bottom: 0.45rem;
+}
+
+.acc-member-name {
+  margin: 0;
+  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+  color: var(--espresso, #2C2118);
+}
+
+.acc-member-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.84rem;
+  color: #5C4E47;
+}
+
+.acc-member-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.acc-member-banner__actions > * {
+  text-decoration: none;
+}
+
+.acc-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.adm-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.acc-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-decoration: none;
+  padding: 1.15rem 1.25rem;
+}
+
+.acc-stat-card strong {
+  font-family: var(--font-heading, 'Playfair Display', serif);
+  font-size: 1.65rem;
+  color: var(--espresso, #2C2118);
+  line-height: 1.15;
+}
+
+.acc-stat-card span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6E5D55;
+}
+
+.acc-portal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.acc-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.acc-order-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 12px;
+  border: 1px solid rgba(194, 155, 122, 0.26);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.acc-order-row > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.acc-order-row__id {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--amber, #D97532);
+}
+
+.acc-order-row__items {
+  font-size: 0.92rem;
+  color: var(--espresso, #2C2118);
+}
+
+.acc-order-row__meta {
+  font-size: 0.76rem;
+  color: #6E5D55;
+}
+
+.acc-order-row__right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.acc-order-row__right a {
+  text-decoration: none;
+}
+
+/* Studio Admin Portal */
+.admin-gate-card {
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.adm-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.adm-table th,
+.adm-table td {
+  text-align: left;
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid rgba(194, 155, 122, 0.22);
+  font-size: 0.84rem;
+  color: var(--espresso, #2C2118);
+  vertical-align: middle;
+}
+
+.adm-table th {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--caramel, #9C7856);
+}
+
+.adm-table small {
+  font-size: 0.74rem;
+  color: #6E5D55;
+}
+
+.adm-status-select {
+  min-width: 195px;
+  padding-block: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.adm-inbox-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.adm-msg-list,
+.adm-wait-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.adm-msg-card,
+.adm-wait-row {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(194, 155, 122, 0.26);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.adm-msg-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  margin-bottom: 0.35rem;
+}
+
+.adm-msg-card__head span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--amber, #D97532);
+}
+
+.adm-msg-card p {
+  margin: 0 0 0.35rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #5C4E47;
+}
+
+.adm-msg-card small,
+.adm-wait-row small {
+  font-size: 0.74rem;
+  color: #6E5D55;
+}
+
+.adm-wait-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.adm-empty-cell,
+.adm-empty-note {
+  font-size: 0.84rem;
+  color: #6E5D55;
+}
+
+#auth-guest-view[hidden],
+#auth-member-view[hidden],
+#auth-login-form[hidden],
+#auth-register-form[hidden],
+.acc-tab-panel[hidden],
+#admin-gate[hidden],
+#admin-dashboard[hidden],
+.adm-panel[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 940px) {
+  .auth-layout,
+  .adm-inbox-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adm-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .acc-stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #auth-guest-view .checkout-input,
+  #auth-member-view .checkout-input,
+  #admin-gate .checkout-input {
+    font-size: 1rem;
+  }
+
+  .auth-submit-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .auth-submit-actions > * {
+    width: 100%;
+    text-align: center;
+  }
+
+  .acc-member-banner__actions {
+    width: 100%;
+  }
+
+  .acc-member-banner__actions > * {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}

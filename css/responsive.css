@@ -448,7 +448,9 @@ svg {
   .section-contact,
   .section-faq,
   .section-legal,
-  .section-404 {
+  .section-404,
+  .section-account,
+  .section-admin {
     padding-top: calc(var(--nav-height, 60px) + 2rem) !important;
     padding-bottom: 3.75rem !important;
   }
@@ -1158,16 +1160,22 @@ svg {
     height: 6px !important;
   }
 
+  .nav__account-link,
   .nav__wishlist-link,
   .nav__cart-toggle,
   .nav__menu-toggle {
     padding: 5px !important;
   }
 
+  .nav__account-link,
   .nav__wishlist-link,
   .nav__cart-toggle {
-    width: 32px !important;
-    height: 32px !important;
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  .nav__actions {
+    gap: 2px !important;
   }
 
   /* Hero Headline & Stage on Small Phones */
@@ -1663,6 +1671,12 @@ svg {
   .mobile-nav__cta {
     margin-top: 10px !important;
     padding: 10px 16px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav__account-link {
+    display: none !important;
   }
 }
 
