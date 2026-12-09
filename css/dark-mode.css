@@ -485,6 +485,66 @@ body {
   color: var(--ivory, #FBF9F6);
 }
 
+/* ─── Shopping Bag Page (cart.html) ──────────────────────── */
+.lamp-on .section-cart-page {
+  background: radial-gradient(ellipse at 22% 16%, rgba(217, 117, 50, 0.12) 0%, #1C1513 72%) !important;
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .cart-page-header__title,
+.lamp-on .cart-page-empty__title,
+.lamp-on .cart-bag-item__name,
+.lamp-on .cart-bag-item__line-total,
+.lamp-on .cart-bag-qty-val,
+.lamp-on .cart-bag-qty-btn,
+.lamp-on .cart-summary-card__title,
+.lamp-on .cart-summary-total,
+.lamp-on .cart-summary-total strong,
+.lamp-on .cart-recs-title,
+.lamp-on .cart-rec-card__name,
+.lamp-on .cart-rec-card__price,
+.lamp-on .cart-promo-input,
+.lamp-on .checkout-step.is-active {
+  color: var(--ivory, #FBF9F6) !important;
+}
+
+.lamp-on .cart-page-header__sub,
+.lamp-on .cart-page-empty__copy,
+.lamp-on .cart-bag-item__meta,
+.lamp-on .cart-summary-row,
+.lamp-on .cart-summary-perks,
+.lamp-on .cart-rec-card__desc {
+  color: #CFC3BC !important;
+}
+
+.lamp-on .cart-bag-item,
+.lamp-on .cart-summary-card,
+.lamp-on .cart-page-empty,
+.lamp-on .cart-rec-card {
+  background: rgba(40, 31, 28, 0.88) !important;
+  border-color: rgba(194, 155, 122, 0.28) !important;
+}
+
+.lamp-on .cart-promo-input::placeholder {
+  color: rgba(251, 249, 246, 0.38);
+}
+
+.lamp-on .cart-promo-toggle {
+  color: var(--caramel, #C29B7A);
+}
+
+.lamp-on .cart-promo-toggle:hover {
+  color: var(--amber, #D97532);
+}
+
+.lamp-on .cart-summary-row--discount dd {
+  color: #7CE095 !important;
+}
+
+.lamp-on .cart-promo-feedback[data-tone="success"] {
+  color: #7CE095 !important;
+}
+
 /* ─── Footer (already dark, subtle tweak) ────────────────── */
 .lamp-on .footer {
   background: #1F1917;

@@ -3,15 +3,64 @@
  * Persistent luxury slide-out selection drawer
  */
 
+const MHASMIC_PROMOS = {
+  MHASMIC10: { code: 'MHASMIC10', rate: 0.10, label: '10% off' },
+  WELCOME5: { code: 'WELCOME5', rate: 0.05, label: '5% off' }
+};
+
 class MhasimicCart {
   constructor() {
     this.storageKey = 'cart';
+    this.promoKey = 'mhasmic_promo';
     this.items = this._load();
+    this.promoCode = this._loadPromo();
     this.isOpen = false;
     this.drawer = document.getElementById('cart-drawer');
     this.overlay = document.getElementById('cart-overlay');
     this.previousActiveElement = null;
     this._toastTimeout = null;
+  }
+
+  _loadPromo() {
+    try {
+      const saved = (localStorage.getItem(this.promoKey) || '').trim().toUpperCase();
+      return MHASMIC_PROMOS[saved] ? saved : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  _savePromo() {
+    try {
+      if (this.promoCode) localStorage.setItem(this.promoKey, this.promoCode);
+      else localStorage.removeItem(this.promoKey);
+    } catch (e) {}
+  }
+
+  getTotals() {
+    const qty = this.items.reduce((sum, i) => sum + (Number(i.quantity) || 1), 0);
+    const subtotal = this.items.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.quantity) || 1), 0);
+    const promo = this.promoCode ? MHASMIC_PROMOS[this.promoCode] : null;
+    const discount = promo ? Math.round(subtotal * promo.rate) : 0;
+    const total = Math.max(0, subtotal - discount);
+    return { qty, subtotal, discount, total, promo };
+  }
+
+  applyPromo(code) {
+    const clean = String(code || '').trim().toUpperCase();
+    if (!clean || !MHASMIC_PROMOS[clean]) {
+      return { ok: false, message: 'Code not recognized. Try MHASMIC10 or WELCOME5.' };
+    }
+    this.promoCode = clean;
+    this._savePromo();
+    this.render();
+    return { ok: true, message: `Promo ${clean} applied (${MHASMIC_PROMOS[clean].label}).` };
+  }
+
+  clearPromo() {
+    this.promoCode = '';
+    this._savePromo();
+    this.render();
   }
 
   /* ─────────────────────────────────────────
@@ -124,7 +173,9 @@ class MhasimicCart {
     this._save();
     this.render();
     this._showToast(product.name || 'Edition');
-    this.open();
+    if (!document.getElementById('cart-page-items')) {
+      this.open();
+    }
   }
 
   removeItem(id) {
@@ -283,6 +334,202 @@ class MhasimicCart {
     this.renderItems();
     this.renderSummary();
     this._updateCartCount();
+    this.renderBagPage();
+  }
+
+  _getLampThumbSvg(id) {
+    const key = String(id || '').toLowerCase();
+    if (key.includes('vela')) {
+      return '<svg width="56" height="72" viewBox="0 0 200 280" fill="none" aria-hidden="true"><circle cx="100" cy="115" r="70" fill="#D97532" opacity="0.35"/><path d="M25 110 C50 60, 150 60, 175 110 C145 118, 55 118, 25 110 Z" fill="#FDFBF7" stroke="#C29B7A" stroke-width="2"/><path d="M95 115 L93 215 L107 215 L105 115 Z" fill="#604938"/><ellipse cx="100" cy="220" rx="46" ry="14" fill="#4B3A2C"/></svg>';
+    }
+    if (key.includes('luma')) {
+      return '<svg width="56" height="72" viewBox="0 0 200 280" fill="none" aria-hidden="true"><circle cx="100" cy="105" r="70" fill="#D97532" opacity="0.38"/><path d="M45 130 C48 95, 75 45, 100 45 C125 45, 152 95, 155 130 C135 138, 65 138, 45 130 Z" fill="#FDFBF7" stroke="#C29B7A" stroke-width="2"/><path d="M96 132 L94 220 L106 220 L104 132 Z" fill="#806248"/><ellipse cx="100" cy="225" rx="44" ry="12" fill="#5E4734"/></svg>';
+    }
+    if (key.includes('solum')) {
+      return '<svg width="56" height="72" viewBox="0 0 200 280" fill="none" aria-hidden="true"><path d="M35 125 C35 65, 165 65, 165 125 Z" fill="#F4F0EA" stroke="#A99B94" stroke-width="2"/><path d="M96 125 L94 220 L106 220 L104 125 Z" fill="#2E2421"/><ellipse cx="100" cy="225" rx="44" ry="12" fill="#1E1715"/></svg>';
+    }
+    return '<svg width="56" height="72" viewBox="0 0 200 280" fill="none" aria-hidden="true"><circle cx="100" cy="110" r="65" fill="#D97532" opacity="0.4"/><path d="M40 120 C45 60, 80 40, 100 40 C120 40, 155 60, 160 120 C140 135, 60 135, 40 120 Z" fill="#FDFBF7" stroke="#C29B7A" stroke-width="2"/><path d="M96 125 L94 220 L106 220 L104 125 Z" fill="#4A3728"/><ellipse cx="100" cy="225" rx="42" ry="12" fill="#3A2E2A"/></svg>';
+  }
+
+  renderBagPage() {
+    const itemsEl = document.getElementById('cart-page-items');
+    if (!itemsEl) return;
+
+    const emptyEl = document.getElementById('cart-page-empty');
+    const wrapEl = document.getElementById('cart-page-list-wrap');
+    const countEl = document.getElementById('cart-page-count');
+    const qtyEl = document.getElementById('cart-summary-qty');
+    const subEl = document.getElementById('cart-page-subtotal');
+    const discRow = document.getElementById('cart-page-discount-row');
+    const discEl = document.getElementById('cart-page-discount');
+    const promoTagEl = document.getElementById('cart-page-promo-tag');
+    const totalEl = document.getElementById('cart-page-total');
+    const checkoutBtn = document.getElementById('cart-page-checkout-btn');
+    const recGrid = document.getElementById('cart-page-recommendations');
+
+    const { qty, subtotal, discount, total, promo } = this.getTotals();
+    if (countEl) countEl.textContent = `(${qty})`;
+    if (qtyEl) qtyEl.textContent = String(qty);
+    if (subEl) subEl.textContent = '€ ' + subtotal.toLocaleString('en-US');
+    if (totalEl) totalEl.textContent = '€ ' + total.toLocaleString('en-US');
+
+    if (discRow) {
+      const showDisc = Boolean(promo && discount > 0);
+      discRow.hidden = !showDisc;
+      if (showDisc) {
+        if (promoTagEl) promoTagEl.textContent = promo.code;
+        if (discEl) discEl.textContent = '- € ' + discount.toLocaleString('en-US');
+      }
+    }
+
+    if (checkoutBtn) {
+      checkoutBtn.classList.toggle('is-disabled', !this.items.length);
+      checkoutBtn.setAttribute('aria-disabled', this.items.length ? 'false' : 'true');
+    }
+
+    if (!this.items.length) {
+      if (emptyEl) emptyEl.hidden = false;
+      if (wrapEl) wrapEl.hidden = true;
+      itemsEl.innerHTML = '';
+    } else {
+      if (emptyEl) emptyEl.hidden = true;
+      if (wrapEl) wrapEl.hidden = false;
+
+      const catalog = window.MHASMIC_CATALOG;
+      itemsEl.innerHTML = this.items.map(item => {
+        const info = catalog && catalog.getById ? catalog.getById(item.id) : null;
+        const unitPrice = Number(item.price) || (info ? info.price : 0);
+        const lineTotal = unitPrice * (Number(item.quantity) || 1);
+        const woodMeta = info ? info.wood : 'Solid hardwood base & matte shade';
+        const badgeText = item.edition || (info ? info.edition : 'Limited Edition');
+
+        return `
+          <li class="cart-bag-item" data-id="${this._escHtml(item.id)}">
+            <div class="cart-bag-item__thumb">${this._getLampThumbSvg(item.id)}</div>
+            <div class="cart-bag-item__info">
+              <span class="cart-bag-item__badge">${this._escHtml(badgeText)}</span>
+              <h3 class="cart-bag-item__name">
+                <a href="product.html?id=${encodeURIComponent(item.id)}">${this._escHtml(item.name)}</a>
+              </h3>
+              <p class="cart-bag-item__meta">${this._escHtml(woodMeta)}</p>
+              <span class="cart-bag-item__unit-price">€ ${unitPrice.toLocaleString('en-US')} each</span>
+            </div>
+            <div class="cart-bag-item__controls">
+              <span class="cart-bag-item__line-total">€ ${lineTotal.toLocaleString('en-US')}</span>
+              <div class="cart-bag-qty-wrap">
+                <button type="button" class="cart-bag-qty-btn bag-qty-minus" data-id="${this._escHtml(item.id)}" aria-label="Decrease quantity">−</button>
+                <span class="cart-bag-qty-val">${item.quantity}</span>
+                <button type="button" class="cart-bag-qty-btn bag-qty-plus" data-id="${this._escHtml(item.id)}" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="cart-bag-remove" data-id="${this._escHtml(item.id)}">Remove</button>
+            </div>
+          </li>
+        `;
+      }).join('');
+
+      itemsEl.querySelectorAll('.bag-qty-minus').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = this.items.find(i => i.id === btn.dataset.id);
+          if (item) this.updateQty(item.id, item.quantity - 1);
+        });
+      });
+      itemsEl.querySelectorAll('.bag-qty-plus').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = this.items.find(i => i.id === btn.dataset.id);
+          if (item) this.updateQty(item.id, item.quantity + 1);
+        });
+      });
+      itemsEl.querySelectorAll('.cart-bag-remove').forEach(btn => {
+        btn.addEventListener('click', () => this.removeItem(btn.dataset.id));
+      });
+    }
+
+    if (recGrid && !recGrid.dataset.rendered && window.MHASMIC_CATALOG) {
+      const inBag = new Set(this.items.map(i => i.id));
+      const available = window.MHASMIC_CATALOG.getAvailable ? window.MHASMIC_CATALOG.getAvailable() : [];
+      const picks = available.filter(p => !inBag.has(p.id)).slice(0, 3);
+      const list = picks.length ? picks : available.slice(0, 3);
+      recGrid.innerHTML = list.map(lamp => `
+        <article class="cart-rec-card">
+          <span class="cart-rec-card__edition">${this._escHtml(lamp.edition)}</span>
+          <h3 class="cart-rec-card__name">${this._escHtml(lamp.name)}</h3>
+          <p class="cart-rec-card__desc">${this._escHtml(lamp.wood)} · ${this._escHtml(lamp.subtitle)}</p>
+          <div class="cart-rec-card__footer">
+            <span class="cart-rec-card__price">€ ${lamp.price.toLocaleString('en-US')}</span>
+            <div class="cart-rec-card__btns">
+              <a href="product.html?id=${encodeURIComponent(lamp.id)}" class="btn-secondary btn--small">View 3D</a>
+              <button type="button" class="btn-primary btn--small btn-acquire"
+                data-product-id="${this._escHtml(lamp.id)}"
+                data-product-name="${this._escHtml(lamp.name)}"
+                data-product-edition="${this._escHtml(lamp.edition)}"
+                data-product-price="${lamp.price}">Add Lamp</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      recGrid.dataset.rendered = 'true';
+    }
+  }
+
+  _bindBagPageControls() {
+    if (!document.getElementById('cart-page-items')) return;
+
+    const clearBtn = document.getElementById('cart-page-clear-btn');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => this.clear());
+    }
+
+    const promoForm = document.getElementById('cart-promo-form');
+    const promoToggle = document.getElementById('cart-promo-toggle');
+    const promoBox = document.getElementById('cart-promo-box');
+    const promoInput = document.getElementById('cart-promo-input');
+    const promoFeedback = document.getElementById('cart-promo-feedback');
+    const promoRemove = document.getElementById('cart-promo-remove');
+
+    const setPromoOpen = (open, focusInput = false) => {
+      if (!promoBox || !promoToggle) return;
+      promoBox.hidden = !open;
+      promoToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      const icon = promoToggle.querySelector('.cart-promo-toggle__icon');
+      if (icon) icon.textContent = open ? '−' : '+';
+      if (open && focusInput && promoInput) {
+        promoInput.focus();
+      }
+    };
+
+    if (promoToggle && promoBox) {
+      promoToggle.addEventListener('click', () => {
+        const nextOpen = promoBox.hidden;
+        setPromoOpen(nextOpen, nextOpen);
+      });
+    }
+
+    if (promoInput && this.promoCode) {
+      promoInput.value = this.promoCode;
+      setPromoOpen(true, false);
+    }
+
+    if (promoForm) {
+      promoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = this.applyPromo(promoInput ? promoInput.value : '');
+        if (promoFeedback) {
+          promoFeedback.textContent = res.message;
+          promoFeedback.dataset.tone = res.ok ? 'success' : 'error';
+        }
+      });
+    }
+
+    if (promoRemove) {
+      promoRemove.addEventListener('click', () => {
+        this.clearPromo();
+        if (promoInput) promoInput.value = '';
+        if (promoFeedback) {
+          promoFeedback.textContent = 'Promo code removed.';
+          promoFeedback.dataset.tone = '';
+        }
+      });
+    }
   }
 
   /* ─────────────────────────────────────────
@@ -375,12 +622,14 @@ class MhasimicCart {
 
     // Keep cart synchronized across browser tabs
     window.addEventListener('storage', function (e) {
-      if (e.key === 'mhasmic_' + self.storageKey) {
+      if (e.key === 'mhasmic_' + self.storageKey || e.key === self.promoKey) {
         self.items = self._load();
+        self.promoCode = self._loadPromo();
         self.render();
       }
     });
 
+    this._bindBagPageControls();
     this.render();
   }
 }
