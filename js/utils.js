@@ -55,8 +55,11 @@
     /**
      * Format currency display
      */
-    formatPrice(amount, currency = 'EUR') {
+    formatPrice(amount, currency = 'BDT') {
       const num = Number(amount) || 0;
+      if (currency === 'BDT') {
+        return '৳ ' + num.toLocaleString('en-US', { minimumFractionDigits: 0 });
+      }
       if (currency === 'EUR') {
         return '€ ' + num.toLocaleString('en-US', { minimumFractionDigits: 0 });
       }

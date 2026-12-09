@@ -559,8 +559,13 @@ body {
 
 .lamp-on .checkout-radio-card__body span,
 .lamp-on .checkout-pay-note p,
+.lamp-on .checkout-mfs-info,
 .lamp-on .checkout-mini-item__info span {
   color: #CFC3BC !important;
+}
+
+.lamp-on .checkout-mfs-pill {
+  color: var(--ivory, #FBF9F6);
 }
 
 .lamp-on .checkout-input::placeholder {

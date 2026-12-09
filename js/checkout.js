@@ -14,8 +14,8 @@
       .replace(/"/g, '&quot;');
   }
 
-  function formatEuro(amount) {
-    return '€ ' + Number(amount || 0).toLocaleString('en-US');
+  function formatBdt(amount) {
+    return '৳ ' + Number(amount || 0).toLocaleString('en-US');
   }
 
   function initCheckoutPage() {
@@ -36,8 +36,9 @@
     const submitBtn = document.getElementById('checkout-submit-btn');
 
     let shippingCost = 0;
-    let deliveryLabel = 'Insured Wooden Box Shipping (5–7 business days)';
-    let paymentMethod = 'card';
+    let deliveryLabel = 'Inside Dhaka Home Delivery (24–48 hours)';
+    let paymentMethod = 'cod';
+    let mfsProvider = 'bKash';
 
     function getCart() {
       return window.mhasimicCart;
@@ -75,31 +76,69 @@
                 <strong>${escHtml(item.name)}</strong>
                 <span>Qty: ${item.quantity}${item.edition ? ' · ' + escHtml(item.edition) : ''}</span>
               </div>
-              <span class="checkout-mini-item__price">${formatEuro(linePrice)}</span>
+              <span class="checkout-mini-item__price">${formatBdt(linePrice)}</span>
             </li>
           `;
         }).join('');
       }
 
       if (qtyEl) qtyEl.textContent = String(totals.qty);
-      if (subEl) subEl.textContent = formatEuro(totals.subtotal);
+      if (subEl) subEl.textContent = formatBdt(totals.subtotal);
 
       if (discRow) {
         const showDisc = Boolean(totals.promo && totals.discount > 0);
         discRow.hidden = !showDisc;
         if (showDisc) {
           if (promoTagEl) promoTagEl.textContent = totals.promo.code;
-          if (discEl) discEl.textContent = '- ' + formatEuro(totals.discount);
+          if (discEl) discEl.textContent = '- ' + formatBdt(totals.discount);
         }
       }
 
       if (shipEl) {
-        shipEl.textContent = shippingCost > 0 ? formatEuro(shippingCost) : 'Free';
+        shipEl.textContent = shippingCost > 0 ? formatBdt(shippingCost) : 'Free';
         shipEl.classList.toggle('cart-summary-free', shippingCost === 0);
       }
 
       const finalTotal = Math.max(0, totals.total + shippingCost);
-      if (totalEl) totalEl.textContent = formatEuro(finalTotal);
+      if (totalEl) totalEl.textContent = formatBdt(finalTotal);
+    }
+
+    // Auto-sync zone & district with delivery option
+    const zoneSelect = document.getElementById('chk-country');
+    const districtSelect = document.getElementById('chk-city');
+    function selectDeliveryByValue(val) {
+      const targetRadio = document.querySelector(`input[name="delivery"][value="${val}"]`);
+      if (!targetRadio) return;
+      targetRadio.checked = true;
+      shippingCost = Number(targetRadio.dataset.cost) || 0;
+      const bodyTitle = targetRadio.closest('.checkout-radio-card')?.querySelector('strong');
+      deliveryLabel = bodyTitle ? bodyTitle.textContent.trim() : val;
+      document.querySelectorAll('.checkout-radio-card').forEach(card => {
+        card.classList.toggle('is-selected', card.contains(targetRadio));
+      });
+      renderCheckoutSummary();
+    }
+    if (zoneSelect) {
+      zoneSelect.addEventListener('change', () => {
+        if (zoneSelect.value === 'Outside Dhaka') {
+          if (districtSelect && districtSelect.value === 'Dhaka') districtSelect.value = 'Chattogram';
+          selectDeliveryByValue('outside-dhaka');
+        } else {
+          if (districtSelect) districtSelect.value = 'Dhaka';
+          selectDeliveryByValue('dhaka-standard');
+        }
+      });
+    }
+    if (districtSelect && zoneSelect) {
+      districtSelect.addEventListener('change', () => {
+        if (districtSelect.value === 'Dhaka') {
+          zoneSelect.value = 'Inside Dhaka';
+          selectDeliveryByValue('dhaka-standard');
+        } else {
+          zoneSelect.value = 'Outside Dhaka';
+          selectDeliveryByValue('outside-dhaka');
+        }
+      });
     }
 
     // Delivery option toggle
@@ -116,11 +155,11 @@
       });
     });
 
-    // Payment method tabs
+    // Payment method tabs (COD, bKash/Nagad/Rocket, Card)
     const payPanels = {
-      card: document.getElementById('pay-panel-card'),
-      wallet: document.getElementById('pay-panel-wallet'),
-      transfer: document.getElementById('pay-panel-transfer')
+      cod: document.getElementById('pay-panel-cod'),
+      mfs: document.getElementById('pay-panel-mfs'),
+      card: document.getElementById('pay-panel-card')
     };
     document.querySelectorAll('input[name="payment"]').forEach(radio => {
       radio.addEventListener('change', () => {
@@ -130,6 +169,17 @@
         });
         Object.keys(payPanels).forEach(key => {
           if (payPanels[key]) payPanels[key].hidden = key !== paymentMethod;
+        });
+      });
+    });
+
+    const mfsNameLabel = document.getElementById('mfs-active-name');
+    document.querySelectorAll('input[name="mfsProvider"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        mfsProvider = radio.value;
+        if (mfsNameLabel) mfsNameLabel.textContent = mfsProvider;
+        document.querySelectorAll('.checkout-mfs-pill').forEach(pill => {
+          pill.classList.toggle('is-selected', pill.contains(radio));
         });
       });
     });
@@ -240,13 +290,15 @@
       form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
       if (errBanner) errBanner.hidden = true;
 
-      const requiredIds = ['chk-name', 'chk-email', 'chk-phone', 'chk-address', 'chk-city', 'chk-postal', 'chk-country'];
-      if (paymentMethod === 'card') {
+      const requiredIds = ['chk-name', 'chk-phone', 'chk-email', 'chk-address', 'chk-city', 'chk-postal', 'chk-country'];
+      if (paymentMethod === 'mfs') {
+        requiredIds.push('chk-mfs-phone', 'chk-mfs-trx');
+      } else if (paymentMethod === 'card') {
         requiredIds.push('chk-card-num', 'chk-card-exp', 'chk-card-cvc');
       }
 
       let firstInvalid = null;
-      let errorMsg = 'Please fill in all required shipping and payment fields.';
+      let errorMsg = 'Please fill in all required delivery and payment details.';
 
       for (const id of requiredIds) {
         const el = document.getElementById(id);
@@ -254,9 +306,16 @@
         const val = el.value.trim();
         let valid = Boolean(val);
 
-        if (valid && id === 'chk-email') {
+        if (valid && (id === 'chk-phone' || id === 'chk-mfs-phone')) {
+          const digits = val.replace(/\D/g, '');
+          valid = /^(?:880)?0?1[3-9]\d{8}$/.test(digits);
+          if (!valid) errorMsg = 'Please enter a valid 11-digit Bangladesh mobile number (e.g. 017XX-XXXXXX).';
+        } else if (valid && id === 'chk-email') {
           valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
           if (!valid) errorMsg = 'Please enter a valid email address.';
+        } else if (valid && id === 'chk-mfs-trx') {
+          valid = val.length >= 6;
+          if (!valid) errorMsg = 'Please enter the bKash / Nagad / Rocket Transaction ID (TrxID).';
         } else if (valid && id === 'chk-card-num') {
           valid = val.replace(/\D/g, '').length >= 12;
           if (!valid) errorMsg = 'Please enter a valid card number (at least 12 digits).';
@@ -309,7 +368,9 @@
           method: deliveryLabel,
           cost: shippingCost
         },
-        paymentMethod,
+        paymentMethod: paymentMethod === 'mfs'
+          ? `${mfsProvider} (TrxID: ${valOf('chk-mfs-trx')})`
+          : (paymentMethod === 'cod' ? 'Cash on Delivery (COD)' : 'Visa / Mastercard'),
         note: valOf('chk-note'),
         items: items.map(i => ({ ...i })),
         subtotal: totals.subtotal,

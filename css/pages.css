@@ -2934,6 +2934,51 @@
   color: #6E5D55;
 }
 
+.checkout-mfs-box {
+  margin-bottom: 1rem;
+}
+
+.checkout-mfs-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.checkout-mfs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(194, 155, 122, 0.45);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--espresso, #2C2118);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.checkout-mfs-pill input {
+  accent-color: var(--amber, #D97532);
+}
+
+.checkout-mfs-pill.is-selected {
+  background: var(--amber, #D97532);
+  border-color: var(--amber, #D97532);
+  color: var(--ivory, #FBF9F6);
+}
+
+.checkout-mfs-info {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid var(--amber, #D97532);
+  background: rgba(217, 117, 50, 0.06);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #5C4D46;
+}
+
 .checkout-error-banner {
   margin: 0;
   padding: 0.9rem 1rem;

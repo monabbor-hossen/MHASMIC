@@ -5,6 +5,7 @@
 
 const MHASMIC_PROMOS = {
   MHASMIC10: { code: 'MHASMIC10', rate: 0.10, label: '10% off' },
+  EID10: { code: 'EID10', rate: 0.10, label: '10% off' },
   WELCOME5: { code: 'WELCOME5', rate: 0.05, label: '5% off' }
 };
 
@@ -49,7 +50,7 @@ class MhasimicCart {
   applyPromo(code) {
     const clean = String(code || '').trim().toUpperCase();
     if (!clean || !MHASMIC_PROMOS[clean]) {
-      return { ok: false, message: 'Code not recognized. Try MHASMIC10 or WELCOME5.' };
+      return { ok: false, message: 'Code not recognized. Try MHASMIC10, EID10, or WELCOME5.' };
     }
     this.promoCode = clean;
     this._savePromo();
@@ -68,13 +69,28 @@ class MhasimicCart {
   ───────────────────────────────────────── */
   _load() {
     try {
+      let parsed = [];
       if (window.MhasmicUtils && window.MhasmicUtils.storage) {
         const saved = window.MhasmicUtils.storage.get(this.storageKey, []);
-        return Array.isArray(saved) ? saved : [];
+        parsed = Array.isArray(saved) ? saved : [];
+      } else {
+        const raw = localStorage.getItem('mhasmic_' + this.storageKey);
+        const rawParsed = raw ? JSON.parse(raw) : [];
+        parsed = Array.isArray(rawParsed) ? rawParsed : [];
       }
-      const raw = localStorage.getItem('mhasmic_' + this.storageKey);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      // Migrate legacy EUR prices (< 5000) to current BDT catalog pricing if cached
+      if (window.MHASMIC_CATALOG && window.MHASMIC_CATALOG.getById) {
+        parsed = parsed.map(item => {
+          if (item && Number(item.price) < 5000) {
+            const cat = window.MHASMIC_CATALOG.getById(item.id);
+            if (cat && cat.price) {
+              return { ...item, price: cat.price };
+            }
+          }
+          return item;
+        });
+      }
+      return parsed;
     } catch (e) {
       return [];
     }
@@ -213,7 +229,7 @@ class MhasimicCart {
       '<span class="cart-confirmation__eyebrow">Request Saved</span>',
       '<h3 class="cart-confirmation__title">Reservation Received</h3>',
       `<p class="cart-confirmation__ref">Reference: <strong>${this._escHtml(referenceId)}</strong></p>`,
-      `<p class="cart-confirmation__desc">${this._escHtml(piecesSummary)} (€ ${Number(subtotal).toLocaleString('en-US')}). We will email you within 2 hours to confirm wood finish and free delivery.</p>`
+      `<p class="cart-confirmation__desc">${this._escHtml(piecesSummary)} (৳ ${Number(subtotal).toLocaleString('en-US')}). We will email you within 2 hours to confirm wood finish and free delivery.</p>`
     ].join('');
     body.prepend(panel);
   }
@@ -252,7 +268,7 @@ class MhasimicCart {
     const self = this;
     container.innerHTML = this.items.map(function (item) {
       const lineTotal = (Number(item.price) || 0) * (item.quantity || 1);
-      const formattedPrice = '€ ' + lineTotal.toLocaleString('en-US', { minimumFractionDigits: 0 });
+      const formattedPrice = '৳ ' + lineTotal.toLocaleString('en-US', { minimumFractionDigits: 0 });
       const imgHtml = item.image
         ? '<img src="' + self._escHtml(item.image) + '" alt="' + self._escHtml(item.name) + '" class="cart-item__img">'
         : '<div class="cart-item__img cart-item__img--placeholder">Piece</div>';
@@ -309,7 +325,7 @@ class MhasimicCart {
 
     const subtotal = this.items.reduce((sum, i) => sum + (Number(i.price) || 0) * (i.quantity || 1), 0);
     const formattedSubtotal = this.items.length
-      ? '€ ' + subtotal.toLocaleString('en-US', { minimumFractionDigits: 0 })
+      ? '৳ ' + subtotal.toLocaleString('en-US', { minimumFractionDigits: 0 })
       : '—';
 
     if (totalEl) {
@@ -370,15 +386,15 @@ class MhasimicCart {
     const { qty, subtotal, discount, total, promo } = this.getTotals();
     if (countEl) countEl.textContent = `(${qty})`;
     if (qtyEl) qtyEl.textContent = String(qty);
-    if (subEl) subEl.textContent = '€ ' + subtotal.toLocaleString('en-US');
-    if (totalEl) totalEl.textContent = '€ ' + total.toLocaleString('en-US');
+    if (subEl) subEl.textContent = '৳ ' + subtotal.toLocaleString('en-US');
+    if (totalEl) totalEl.textContent = '৳ ' + total.toLocaleString('en-US');
 
     if (discRow) {
       const showDisc = Boolean(promo && discount > 0);
       discRow.hidden = !showDisc;
       if (showDisc) {
         if (promoTagEl) promoTagEl.textContent = promo.code;
-        if (discEl) discEl.textContent = '- € ' + discount.toLocaleString('en-US');
+        if (discEl) discEl.textContent = '- ৳ ' + discount.toLocaleString('en-US');
       }
     }
 
@@ -412,10 +428,10 @@ class MhasimicCart {
                 <a href="product.html?id=${encodeURIComponent(item.id)}">${this._escHtml(item.name)}</a>
               </h3>
               <p class="cart-bag-item__meta">${this._escHtml(woodMeta)}</p>
-              <span class="cart-bag-item__unit-price">€ ${unitPrice.toLocaleString('en-US')} each</span>
+              <span class="cart-bag-item__unit-price">৳ ${unitPrice.toLocaleString('en-US')} each</span>
             </div>
             <div class="cart-bag-item__controls">
-              <span class="cart-bag-item__line-total">€ ${lineTotal.toLocaleString('en-US')}</span>
+              <span class="cart-bag-item__line-total">৳ ${lineTotal.toLocaleString('en-US')}</span>
               <div class="cart-bag-qty-wrap">
                 <button type="button" class="cart-bag-qty-btn bag-qty-minus" data-id="${this._escHtml(item.id)}" aria-label="Decrease quantity">−</button>
                 <span class="cart-bag-qty-val">${item.quantity}</span>
@@ -455,7 +471,7 @@ class MhasimicCart {
           <h3 class="cart-rec-card__name">${this._escHtml(lamp.name)}</h3>
           <p class="cart-rec-card__desc">${this._escHtml(lamp.wood)} · ${this._escHtml(lamp.subtitle)}</p>
           <div class="cart-rec-card__footer">
-            <span class="cart-rec-card__price">€ ${lamp.price.toLocaleString('en-US')}</span>
+            <span class="cart-rec-card__price">৳ ${lamp.price.toLocaleString('en-US')}</span>
             <div class="cart-rec-card__btns">
               <a href="product.html?id=${encodeURIComponent(lamp.id)}" class="btn-secondary btn--small">View 3D</a>
               <button type="button" class="btn-primary btn--small btn-acquire"

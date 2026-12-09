@@ -12,8 +12,8 @@
       name: 'Lumina Sahara',
       edition: 'Edition 01/100 · Debut Masterpiece',
       remaining: 12,
-      price: 2650,
-      currency: 'EUR',
+      price: 14500,
+      currency: 'BDT',
       description: 'Cellular wave canopy seated upon hand-turned American walnut.'
     },
     'umbra-01': {
@@ -21,8 +21,8 @@
       name: 'Umbra No.1',
       edition: 'Edition 02/100',
       remaining: 23,
-      price: 2400,
-      currency: 'EUR',
+      price: 12500,
+      currency: 'BDT',
       description: 'Parabolic tulip silhouette. Solid American walnut. Power switch & dual touch controls.'
     },
     'vela-03': {
@@ -30,8 +30,8 @@
       name: 'Vela No.3',
       edition: 'Edition 03/100',
       remaining: 7,
-      price: 2850,
-      currency: 'EUR',
+      price: 15500,
+      currency: 'BDT',
       description: 'Umbrella silhouette. Solid white oak. Switch & touch brightness dimmer.'
     },
     'solum-02': {
@@ -39,8 +39,8 @@
       name: 'Solum No.2',
       edition: 'Edition 02/100',
       remaining: 0,
-      price: 2200,
-      currency: 'EUR',
+      price: 11500,
+      currency: 'BDT',
       description: 'Flared dome. Smoked ebony base. Switch & dual touch control.'
     },
     'luma-04': {
@@ -48,8 +48,8 @@
       name: 'Luma No.4',
       edition: 'Edition 04/100',
       remaining: 100,
-      price: 3100,
-      currency: 'EUR',
+      price: 16500,
+      currency: 'BDT',
       description: 'Bell shade. Canadian maple. Adjustable warmth.'
     },
     'meridian-arc': {
@@ -57,8 +57,8 @@
       name: 'Lumina Sahara',
       edition: 'Edition 01/100',
       remaining: 12,
-      price: 2650,
-      currency: 'EUR',
+      price: 14500,
+      currency: 'BDT',
       description: 'Sculpted cellular wave canopy with hand-turned solid walnut base.'
     }
   };
@@ -83,7 +83,7 @@
           id: prodId,
           name: btn.dataset.productName || 'Lumina Sahara',
           edition: btn.dataset.productEdition || 'Edition 01/100',
-          price: parseFloat(btn.dataset.productPrice) || 2650
+          price: parseFloat(btn.dataset.productPrice) || 14500
         };
 
         if (window.mhasimicCart) {

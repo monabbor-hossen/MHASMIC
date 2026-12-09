@@ -597,7 +597,7 @@
             </p>
 
             <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 20px;">
-              <span id="product-price-val" style="font-family: var(--font-heading); font-size: 32px; color: var(--espresso);">€ 2,650</span>
+              <span id="product-price-val" style="font-family: var(--font-heading); font-size: 32px; color: var(--espresso);">৳ 14,500</span>
               <span id="product-price-note" style="font-size: 13px; color: var(--caramel); letter-spacing: 1px;">Includes wooden shipping box &amp; signed certificate</span>
             </div>
 
@@ -701,9 +701,9 @@
                       data-product-id="meridian-arc" 
                       data-product-name="Lumina Sahara" 
                       data-product-edition="Edition 07/100" 
-                      data-product-price="2650" 
+                      data-product-price="14500" 
                       style="width: 100%; padding: 18px; font-size: 13px;">
-                Acquire Edition — € 2,650
+                Acquire Edition — ৳ 14,500
               </button>
               <a href="vault.html" class="btn-secondary" style="width: 100%; padding: 14px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">
                 Check Serial or Scan QR Code
@@ -809,14 +809,14 @@
             <h3 style="font-family: var(--font-heading); font-size: 26px; color: var(--espresso); margin-bottom: 8px;">Vela No.3</h3>
             <p style="font-size: 13px; color: #72625C; line-height: 1.6; margin-bottom: 16px;">Umbrella silhouette in quarter-sawn white oak.</p>
             <div class="product-card__actions" style="border-top: 1px solid rgba(194, 155, 122, 0.2); padding-top: 16px; align-items: center; justify-content: space-between;">
-              <span style="font-family: var(--font-heading); font-size: 22px; color: var(--espresso);">€ 2,850</span>
+              <span style="font-family: var(--font-heading); font-size: 22px; color: var(--espresso);">৳ 15,500</span>
               <div style="display: flex; gap: 10px; align-items: stretch;">
                 <a href="product.html?id=vela-03" class="btn-secondary btn--small">Inspect 3D</a>
                 <button class="btn-primary btn--small btn-acquire" 
                         data-product-id="vela-03" 
                         data-product-name="Vela No.3" 
                         data-product-edition="Edition 03/100" 
-                        data-product-price="2850">
+                        data-product-price="15500">
                   Acquire
                 </button>
               </div>
@@ -831,14 +831,14 @@
             <h3 style="font-family: var(--font-heading); font-size: 26px; color: var(--espresso); margin-bottom: 8px;">Luma No.4</h3>
             <p style="font-size: 13px; color: #72625C; line-height: 1.6; margin-bottom: 16px;">Bell shade seated on solid Canadian maple.</p>
             <div class="product-card__actions" style="border-top: 1px solid rgba(194, 155, 122, 0.2); padding-top: 16px; align-items: center; justify-content: space-between;">
-              <span style="font-family: var(--font-heading); font-size: 22px; color: var(--espresso);">€ 3,100</span>
+              <span style="font-family: var(--font-heading); font-size: 22px; color: var(--espresso);">৳ 16,500</span>
               <div style="display: flex; gap: 10px; align-items: stretch;">
                 <a href="product.html?id=luma-04" class="btn-secondary btn--small">Inspect 3D</a>
                 <button class="btn-primary btn--small btn-acquire" 
                         data-product-id="luma-04" 
                         data-product-name="Luma No.4" 
                         data-product-edition="Edition 04/100" 
-                        data-product-price="3100">
+                        data-product-price="16500">
                   Acquire
                 </button>
               </div>
@@ -979,7 +979,7 @@
 
           const priceEl = document.getElementById('product-price-val');
           if (priceEl) {
-            priceEl.textContent = item.status === 'closed' ? 'Edition Closed' : `€ ${item.price.toLocaleString('en-US')}`;
+            priceEl.textContent = item.status === 'closed' ? 'Edition Closed' : `৳ ${item.price.toLocaleString('en-US')}`;
           }
 
           const noteEl = document.getElementById('product-price-note');
@@ -1046,7 +1046,7 @@
               };
             } else {
               acqBtn.removeAttribute('data-acquire-disabled');
-              acqBtn.textContent = `Acquire Edition — € ${item.price.toLocaleString('en-US')}`;
+              acqBtn.textContent = `Acquire Edition — ৳ ${item.price.toLocaleString('en-US')}`;
             }
           }
 
@@ -1066,7 +1066,7 @@
                   </h3>
                   <p style="font-size: 13px; color: #72625C; line-height: 1.6; margin-bottom: 16px; flex: 1;">${other.subtitle} in ${other.wood}.</p>
                   <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid rgba(194, 155, 122, 0.2); padding-top: 16px; margin-top: auto;">
-                    <span style="font-family: var(--font-heading); font-size: 22px; color: var(--espresso);">${other.status === 'closed' ? 'Closed' : '€ ' + other.price.toLocaleString('en-US')}</span>
+                    <span style="font-family: var(--font-heading); font-size: 22px; color: var(--espresso);">${other.status === 'closed' ? 'Closed' : '৳ ' + other.price.toLocaleString('en-US')}</span>
                     <div class="product-card__actions" style="padding-top: 0; margin-top: 0; gap: 8px;">
                       <a href="product.html?id=${other.id}" class="btn-secondary btn--small">View 3D</a>
                       ${other.status === 'available' ? `
