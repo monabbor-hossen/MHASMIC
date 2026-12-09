@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html data-root="../../" lang="en" class="lamp-on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Umbra No.1 — Precision-crafted limited edition sculptural lamp in solid American walnut and translucent matte resin." />
+  <meta name="theme-color" content="#3A2E2A" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../../favicon.png" />
+  <link rel="apple-touch-icon" href="../../favicon.png" />
+  <link rel="shortcut icon" href="../../favicon.png" />
+  <title>Umbra No.1 — mhasmic | Sculpted Light & Form</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../src/styles/base/base.css" />
+  <link rel="stylesheet" href="../../src/styles/base/layout.css" />
+  <link rel="stylesheet" href="../../src/styles/components/components.css" />
+  <link rel="stylesheet" href="../../src/styles/base/animations.css" />
+  <link rel="stylesheet" href="../../src/styles/themes/dark-mode.css" />
+  <link rel="stylesheet" href="../../src/styles/pages/pages.css" />
+  <link rel="stylesheet" href="../../src/styles/themes/responsive.css" />
+
+  <style>
+    /* Product Detail Page Specific Enhancements */
+    .section-product-detail {
+      padding: calc(var(--nav-height, 64px) + 40px) 0 96px;
+      background-color: var(--ivory, #FBF9F6);
+      transition: background-color 0.6s ease, color 0.6s ease;
+    }
+    .product-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, rgba(217, 117, 50, 0.08) 0%, rgba(251, 249, 246, 0.95) 72%);
+      border: 1px solid rgba(194, 155, 122, 0.28);
+      border-radius: 2px;
+      height: clamp(460px, 62vh, 580px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .product-stage canvas {
+      width: 100% !important;
+      height: 100% !important;
+      outline: none;
+    }
+    .stage-overlay-bar {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .stage-overlay-hint {
+      font-size: 10.5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--caramel);
+      background: rgba(251, 249, 246, 0.85);
+      padding: 7px 14px;
+      backdrop-filter: blur(8px);
+      border-radius: 2px;
+    }
+    .stage-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stage-thumb {
+      position: relative;
+      background: linear-gradient(160deg, #FBF8F4 0%, #EFE7DE 100%);
+      border: 1px solid rgba(194, 155, 122, 0.32);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 14px 10px;
+      min-height: 98px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .stage-thumb::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--amber);
+      transform: scaleX(0);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .stage-thumb:hover {
+      border-color: var(--amber);
+      transform: translateY(-2px);
+    }
+    .stage-thumb__icon {
+      color: var(--caramel);
+      transition: color 0.25s ease, transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    .stage-thumb:hover .stage-thumb__icon {
+      transform: scale(1.08);
+      color: var(--amber);
+    }
+    .stage-thumb__title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--espresso);
+      text-align: center;
+      line-height: 1.25;
+    }
+    .stage-thumb__meta {
+      font-size: 9.5px;
+      letter-spacing: 0.4px;
+      color: #8C7B73;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .stage-thumb.is-active {
+      background: linear-gradient(160deg, #F7EFE6 0%, #EADAC9 100%);
+      border-color: var(--amber);
+      box-shadow: 0 6px 20px rgba(217, 117, 50, 0.14);
+    }
+    .stage-thumb.is-active::after {
+      transform: scaleX(1);
+    }
+    .stage-thumb.is-active .stage-thumb__icon {
+      color: var(--amber);
+    }
+    .stage-thumb.is-active .stage-thumb__title {
+      color: var(--espresso);
+    }
+    @keyframes panelPulseHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(217, 117, 50, 0.45); border-color: var(--amber); }
+      100% { box-shadow: 0 0 0 12px rgba(217, 117, 50, 0); }
+    }
+    .spectrum-panel.is-highlighted {
+      animation: panelPulseHighlight 0.9s ease-out;
+    }
+    .touch-illuminate-widget {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border: 1px solid rgba(194, 155, 122, 0.45);
+      border-radius: 4px;
+      background: rgba(251, 249, 246, 0.8);
+      cursor: pointer;
+      transition: all 0.35s ease;
+      margin: 22px 0;
+    }
+    .touch-illuminate-widget:hover {
+      border-color: var(--amber);
+      background: rgba(217, 117, 50, 0.06);
+    }
+    .lamp-on .touch-illuminate-widget {
+      background: rgba(28, 21, 19, 0.65);
+      border-color: rgba(217, 117, 50, 0.65);
+    }
+    .lamp-on .touch-illuminate-widget strong {
+      color: var(--ivory) !important;
+    }
+    .lamp-on .explode-view-btn {
+      color: var(--ivory);
+      border-color: rgba(194, 155, 122, 0.4);
+      background: rgba(24, 18, 16, 0.72);
+    }
+    .explode-view-btn.is-active {
+      background: var(--amber) !important;
+      border-color: var(--amber) !important;
+      color: var(--ivory) !important;
+    }
+    .spectrum-panel {
+      margin: 20px 0;
+      padding: 18px 20px;
+      background: rgba(194, 155, 122, 0.08);
+      border: 1px solid rgba(194, 155, 122, 0.25);
+      border-radius: 4px;
+    }
+    .brightness-step-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid rgba(194, 155, 122, 0.35);
+      border-radius: 3px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--caramel);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .brightness-step-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .brightness-step-btn.is-active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--ivory) !important;
+      font-weight: 600;
+    }
+    .touch-ring-indicator {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      flex: 0 0 28px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px solid var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(217, 117, 50, 0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .touch-ring-dot {
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--amber);
+      transition: background 0.3s ease;
+    }
+    .lamp-on .touch-ring-indicator {
+      box-shadow: 0 0 20px rgba(217, 117, 50, 0.9);
+      transform: scale(1.1);
+    }
+    .explode-view-btn {
+      background: none;
+      border: 1px solid rgba(194, 155, 122, 0.4);
+      color: var(--espresso);
+      font-family: var(--font-body);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .explode-view-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .materials-matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 28px 0;
+    }
+    .material-item {
+      padding: 16px;
+      background: rgba(194, 155, 122, 0.08);
+      border-left: 2px solid var(--caramel);
+      min-width: 0;
+      box-sizing: border-box;
+    }
+    .material-item__label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: 4px;
+    }
+    .material-item__val {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--espresso);
+      overflow-wrap: break-word;
+    }
+    .trust-signals-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 24px 0;
+      border-top: 1px solid rgba(194, 155, 122, 0.25);
+      border-bottom: 1px solid rgba(194, 155, 122, 0.25);
+      margin-top: 32px;
+    }
+    .trust-signal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .trust-signal svg {
+      color: var(--amber);
+    }
+    .trust-signal span {
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      color: var(--espresso);
+    }
+  </style>
+</head>
+<body class="product-page is-loading lamp-on">
+  <script>(function(){try{var o=localStorage.getItem('mhasmic_lamp_on')!=='false';document.documentElement.classList.toggle('lamp-on',o);document.body.classList.toggle('lamp-on',o);}catch(e){}})();</script>
+
+  <!-- =========================================================
+       SITE LOADER (ARCHITECTURAL SITE SKELETON)
+  ========================================================== -->
+  <div id="site-loader" class="site-loader" aria-hidden="true">
+    <div class="skel-nav">
+      <div class="skel-nav__inner">
+        <div class="skel-nav__brand">
+          <img src="../../assets/logo-mark.png" alt="" class="skel-nav__logo" />
+          <span class="skel-block skel-nav__word"></span>
+        </div>
+        <div class="skel-nav__links">
+          <span class="skel-block skel-pill skel-nav__link"></span>
+          <span class="skel-block skel-pill skel-nav__link"></span>
+          <span class="skel-block skel-pill skel-nav__link"></span>
+          <span class="skel-block skel-pill skel-nav__link"></span>
+          <span class="skel-block skel-pill skel-nav__link"></span>
+        </div>
+        <div class="skel-nav__actions">
+          <span class="skel-block skel-pill skel-nav__toggle"></span>
+          <span class="skel-block skel-pill skel-nav__cta"></span>
+          <span class="skel-block skel-nav__icon"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skel-stage-shell">
+      <div class="skel-hero">
+        <div class="skel-col-left">
+          <div class="skel-badges">
+            <span class="skel-block skel-pill skel-badge-main"></span>
+            <span class="skel-block skel-pill skel-badge-dot"></span>
+          </div>
+          <div class="skel-block skel-title-lg"></div>
+          <div class="skel-block skel-title-md"></div>
+          <div class="skel-block skel-tagline"></div>
+          <div class="skel-lines">
+            <div class="skel-block skel-line skel-line--1"></div>
+            <div class="skel-block skel-line skel-line--2"></div>
+            <div class="skel-block skel-line skel-line--3"></div>
+          </div>
+          <div class="skel-actions">
+            <span class="skel-block skel-accent skel-btn-primary"></span>
+            <span class="skel-block skel-btn-ghost"></span>
+          </div>
+          <div class="skel-meta-row">
+            <div class="skel-meta-item">
+              <span class="skel-block skel-meta-label"></span>
+              <span class="skel-block skel-meta-val"></span>
+            </div>
+            <div class="skel-meta-item">
+              <span class="skel-block skel-meta-label"></span>
+              <span class="skel-block skel-meta-val"></span>
+            </div>
+            <div class="skel-meta-item">
+              <span class="skel-block skel-meta-label"></span>
+              <span class="skel-block skel-meta-val"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skel-col-right">
+          <div class="skel-niche">
+            <svg class="skel-lamp-svg" viewBox="0 0 180 240" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="skelCoreGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#D97532" stop-opacity="0.72" />
+                  <stop offset="65%" stop-color="#D97532" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#D97532" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse class="skel-lamp-glow-core" cx="90" cy="108" rx="46" ry="56" fill="url(#skelCoreGrad)" />
+              <path d="M62 42 C44 68 38 112 48 152 L132 152 C142 112 136 68 118 42 C104 34 76 34 62 42 Z" stroke="#D97532" stroke-opacity="0.48" stroke-width="1.4" />
+              <path d="M72 40 C58 70 55 112 62 152 M90 36 L90 152 M108 40 C122 70 125 112 118 152" stroke="#D97532" stroke-opacity="0.26" stroke-width="1.1" stroke-dasharray="3 3" />
+              <ellipse cx="90" cy="41" rx="28" ry="6" stroke="#D97532" stroke-opacity="0.38" stroke-width="1.2" />
+              <ellipse cx="90" cy="98" rx="44" ry="9" stroke="#D97532" stroke-opacity="0.22" stroke-width="1" />
+              <rect x="64" y="154" width="52" height="16" rx="4" stroke="#D97532" stroke-opacity="0.46" stroke-width="1.4" fill="#D97532" fill-opacity="0.08" />
+              <rect x="52" y="170" width="76" height="9" rx="3" stroke="#D97532" stroke-opacity="0.34" stroke-width="1.2" />
+            </svg>
+          </div>
+          <div class="skel-dock">
+            <span class="skel-block skel-pill skel-dock__power"></span>
+            <span class="skel-dock__dot" style="--dot-i: 0; --dot-c: #FF6B1A;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 1; --dot-c: #FF2000;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 2; --dot-c: #FF2D8D;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 3; --dot-c: #1E64FF;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 4; --dot-c: #FFE082;"></span>
+            <span class="skel-dock__dot" style="--dot-i: 5; --dot-c: #00E599;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skel-peek">
+        <div class="skel-peek-card">
+          <span class="skel-block skel-peek-thumb"></span>
+          <div class="skel-peek-lines">
+            <span class="skel-block skel-peek-title"></span>
+            <span class="skel-block skel-peek-sub"></span>
+          </div>
+        </div>
+        <div class="skel-peek-card">
+          <span class="skel-block skel-peek-thumb"></span>
+          <div class="skel-peek-lines">
+            <span class="skel-block skel-peek-title"></span>
+            <span class="skel-block skel-peek-sub"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skel-status-pill" role="status" aria-live="polite">
+      <div class="skel-status-row">
+        <span class="skel-status-dot"></span>
+        <span class="skel-status-text">Loading Lamp 3D…</span>
+      </div>
+      <div class="skel-progress-track">
+        <div class="skel-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVIGATION
+  ========================================================== -->
+  <header id="site-nav" role="banner">
+    <nav class="nav__container" aria-label="Primary navigation">
+      <a href="../../index.html" class="nav__logo" aria-label="mhasmic home" style="display: flex; align-items: center; gap: 10px;">
+        <img src="../../assets/logo-mark.png" alt="mhasmic logo" class="nav__logo-img" style="height: 34px; width: auto; display: block;" />
+        <span class="nav__logo-text">mhasmic</span>
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="../../pages/shop/collection.html" class="nav__link">Collection</a></li>
+        <li><a href="../../index.html#craftsmanship" class="nav__link">Our Craft</a></li>
+        <li><a href="../../pages/studio/about.html" class="nav__link">Story</a></li>
+        <li><a href="../../pages/studio/vault.html" class="nav__link">Verify Lamp</a></li>
+        <li><a href="../../pages/account/orders.html" class="nav__link">Track Order</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <!-- Interactive Lamp State Toggle in Header -->
+        <button id="lamp-toggle-btn" class="lamp-toggle is-active" aria-pressed="true" aria-label="Toggle ambient 3D lamp lighting" title="Turn lamp light on or off">
+          <span class="lamp-toggle-dot"></span>
+          <span class="lamp-toggle-text">Lamp On</span>
+        </button>
+
+        <a href="#waitlist" class="btn-primary btn--small nav__cta">Early Access</a>
+        <a href="../../pages/account/account.html" class="nav__account-link" aria-label="Sign in or view account" title="Account / Sign In">
+          <span class="nav__account-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </span>
+          <span class="nav__account-dot" hidden></span>
+        </a>
+        <a href="../../pages/shop/wishlist.html" class="nav__wishlist-link" aria-label="Saved lamps" title="Saved lamps">
+          <span class="nav__wishlist-icon">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </span>
+          <span class="nav__wish-count" aria-live="polite" data-count="0">0</span>
+        </a>
+        <button class="nav__cart-toggle" aria-label="Open cart" aria-controls="cart-drawer" aria-expanded="false">
+          <span class="nav__cart-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 01-8 0"/>
+            </svg>
+          </span>
+          <span class="nav__cart-count" aria-live="polite" data-count="0">0</span>
+        </button>
+        <button class="nav__menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span class="nav__hamburger"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <div id="mobile-nav" class="mobile-nav" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <ul class="mobile-nav__links" role="list">
+      <li><a href="../../pages/shop/collection.html" class="mobile-nav__link">Collection</a></li>
+      <li><a href="../../pages/account/account.html" class="mobile-nav__link mobile-nav__account-link">Sign In / Account</a></li>
+      <li><a href="../../pages/shop/wishlist.html" class="mobile-nav__link">Wishlist</a></li>
+      <li><a href="../../pages/account/orders.html" class="mobile-nav__link">Track Order</a></li>
+      <li><a href="../../pages/shop/cart.html" class="mobile-nav__link">Your Bag</a></li>
+      <li><a href="../../pages/studio/faq.html" class="mobile-nav__link">FAQ &amp; Care</a></li>
+      <li><a href="../../pages/studio/contact.html" class="mobile-nav__link">Contact</a></li>
+      <li><a href="../../pages/studio/vault.html" class="mobile-nav__link">Verify Lamp</a></li>
+    </ul>
+    <a href="#waitlist" class="btn-primary mobile-nav__cta">Early Access</a>
+  </div>
+
+  <main id="main-content">
+    <!-- =========================================================
+         PRODUCT HERO & DETAIL SECTION
+    ========================================================== -->
+    <section class="section-product-detail">
+      <div class="container">
+        
+        <!-- Breadcrumb -->
+        <nav class="product-breadcrumb" aria-label="Breadcrumb" style="margin-bottom: 28px;">
+          <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;">
+            <li><a href="../../index.html" style="color: var(--caramel); text-decoration: none;">Home</a></li>
+            <li style="color: var(--caramel);">/</li>
+            <li><a href="../../pages/shop/collection.html" style="color: var(--caramel); text-decoration: none;">Lamps</a></li>
+            <li style="color: var(--caramel);">/</li>
+            <li class="product-breadcrumb__current" style="color: var(--espresso); font-weight: 600;" aria-current="page" id="product-breadcrumb-current">Lumina Sahara</li>
+          </ol>
+        </nav>
+
+        <div class="product-layout">
+
+          <!-- LEFT COLUMN: 3D Stage & Visuals -->
+          <div class="product-visuals">
+            <div class="product-stage" id="product-3d-stage">
+              <!-- Protected Three.js Canvas Stage -->
+              <canvas id="hero-canvas" aria-label="Interactive 3D View of Lumina Sahara Cellular Wave Lamp standing on wood table"></canvas>
+
+              <!-- Controls overlay -->
+              <div class="stage-overlay-bar">
+                <span class="stage-overlay-hint" id="stage-view-hint">
+                  360° View · Drag to Spin
+                </span>
+                <div style="display: flex; gap: 8px; pointer-events: auto;">
+                  <button id="product-explode-btn" class="explode-view-btn" title="Reveal sculpted silhouette parts">
+                    Inside View
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Camera Perspectives -->
+            <div class="stage-thumbs" role="group" aria-label="3D Inspection Angles">
+              <button type="button" class="stage-thumb is-active" data-view="shade" title="Reset to full 360° lamp view">
+                <svg class="stage-thumb__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 4c2.5 1.5 5.5 1.5 8 0l1.5 10c-3.5 1-7.5 1-11 0L8 4z"/>
+                  <line x1="12" y1="14" x2="12" y2="19"/>
+                  <ellipse cx="12" cy="20" rx="5" ry="1.5"/>
+                </svg>
+                <span class="stage-thumb__title">Full Lamp</span>
+                <span class="stage-thumb__meta">360° View</span>
+              </button>
+              <button type="button" class="stage-thumb" data-view="base" title="Focus on solid walnut wood base and switch">
+                <svg class="stage-thumb__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="4" x2="12" y2="14"/>
+                  <ellipse cx="12" cy="16.5" rx="7.5" ry="2.5"/>
+                  <path d="M4.5 16.5v2c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-2"/>
+                  <circle cx="15" cy="16.5" r="1"/>
+                </svg>
+                <span class="stage-thumb__title">Wood Base</span>
+                <span class="stage-thumb__meta">Stand &amp; Switch</span>
+              </button>
+              <button type="button" class="stage-thumb" data-view="sensor" title="Look at color and brightness touch buttons">
+                <svg class="stage-thumb__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="2.5"/>
+                  <circle cx="12" cy="12" r="6"/>
+                  <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+                </svg>
+                <span class="stage-thumb__title">Touch Pads</span>
+                <span class="stage-thumb__meta">Color &amp; Dim</span>
+              </button>
+              <button type="button" class="stage-thumb" data-view="matte" title="Close-up look at the textured wave shade">
+                <svg class="stage-thumb__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 8c3-3 6 3 9 0s6 3 9 0"/>
+                  <path d="M3 13c3-3 6 3 9 0s6 3 9 0"/>
+                  <path d="M3 18c3-3 6 3 9 0s6 3 9 0"/>
+                </svg>
+                <span class="stage-thumb__title">Shade Texture</span>
+                <span class="stage-thumb__meta">Close-Up</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Details -->
+          <div class="product-details">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px;">
+              <span class="scarcity-badge" id="product-edition-badge" style="background: var(--espresso); color: var(--ivory); padding: 6px 14px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;">
+                Edition 07/100
+              </span>
+              <span id="product-remaining-text" style="font-size: 12px; letter-spacing: 1.5px; color: var(--amber); font-weight: 600; text-transform: uppercase;">
+                ● Only 12 Left
+              </span>
+            </div>
+
+            <!-- Scarcity Progress Bar -->
+            <div style="width: 100%; height: 3px; background: rgba(194, 155, 122, 0.25); margin-bottom: 20px; position: relative;">
+              <div id="product-scarcity-bar" style="position: absolute; left: 0; top: 0; bottom: 0; width: 88%; background: var(--amber);"></div>
+            </div>
+
+            <h1 id="product-title" class="product-details__title" style="font-family: var(--font-heading); font-size: clamp(32px, 4vw, 48px); color: var(--espresso); line-height: 1.1; margin: 0 0 12px;">
+              Lumina Sahara
+            </h1>
+            <p id="product-subtitle" style="font-family: var(--font-body); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); margin-bottom: 16px;">
+              Textured Wave Shade · Handcrafted
+            </p>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 20px;">
+              <span id="product-price-val" style="font-family: var(--font-heading); font-size: 32px; color: var(--espresso);">৳ 14,500</span>
+              <span id="product-price-note" style="font-size: 13px; color: var(--caramel); letter-spacing: 1px;">Includes wooden shipping box &amp; signed certificate</span>
+            </div>
+
+            <p id="product-description" style="font-family: var(--font-body); font-size: 14px; color: #72625C; line-height: 1.7; margin-bottom: 20px;">
+              Precision-crafted and artisan-made in a limited batch of 100 numbered lamps. This sculpted piece pairs seamless geometry with a translucent matte finish for soft, glare-free 2200K warm light. Built on a hand-turned American walnut base with a power switch plus touch controls for color and brightness.
+            </p>
+
+            <!-- Power Switch Interactive Widget -->
+            <div class="touch-illuminate-widget" id="product-lamp-toggle" role="button" tabindex="0" aria-label="Toggle lamp power switch">
+              <div class="touch-ring-indicator">
+                <div class="touch-ring-dot"></div>
+              </div>
+              <div style="flex: 1; min-width: 0;">
+                <strong style="display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--espresso);">
+                  Power Switch · On / Off
+                </strong>
+                <span style="display: block; font-size: 11px; color: var(--caramel); line-height: 1.5; margin-top: 2px;">
+                  Click to test turning the lamp and dark theme on or off
+                </span>
+              </div>
+            </div>
+
+            <!-- Dual Touch Controls: Color Touch Spectrum & One-Touch Brightness -->
+            <div class="spectrum-panel">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <span style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--caramel); font-weight: 600;">
+                  Color Touch · Pick Color
+                </span>
+                <span class="current-color-name" style="font-size: 11px; color: var(--espresso); font-weight: 600; letter-spacing: 0.5px;">
+                  Sunset Amber
+                </span>
+              </div>
+              <div class="stage-color-dots" style="display: flex; gap: 12px; align-items: center; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid rgba(194, 155, 122, 0.2);">
+                <button type="button" class="lamp-color-dot is-active" data-lamp-color="amber" title="Sunset Amber (2200K)" aria-label="Sunset Amber" style="--swatch-color: #FF6B1A;">
+                  <span class="swatch-core"></span>
+                  <span class="swatch-tooltip">Amber</span>
+                </button>
+                <button type="button" class="lamp-color-dot" data-lamp-color="crimson" title="Ruby Crimson" aria-label="Ruby Crimson" style="--swatch-color: #FF2000;">
+                  <span class="swatch-core"></span>
+                  <span class="swatch-tooltip">Crimson</span>
+                </button>
+                <button type="button" class="lamp-color-dot" data-lamp-color="magenta" title="Aurora Rose" aria-label="Aurora Rose" style="--swatch-color: #FF2D8D;">
+                  <span class="swatch-core"></span>
+                  <span class="swatch-tooltip">Rose</span>
+                </button>
+                <button type="button" class="lamp-color-dot" data-lamp-color="azure" title="Cobalt Azure" aria-label="Cobalt Azure" style="--swatch-color: #1E64FF;">
+                  <span class="swatch-core"></span>
+                  <span class="swatch-tooltip">Azure</span>
+                </button>
+                <button type="button" class="lamp-color-dot" data-lamp-color="gold" title="Candlelight Gold (2700K)" aria-label="Candlelight Gold" style="--swatch-color: #FFE082;">
+                  <span class="swatch-core"></span>
+                  <span class="swatch-tooltip">Gold</span>
+                </button>
+                <button type="button" class="lamp-color-dot" data-lamp-color="emerald" title="Jade Emerald" aria-label="Jade Emerald" style="--swatch-color: #00E599;">
+                  <span class="swatch-core"></span>
+                  <span class="swatch-tooltip">Emerald</span>
+                </button>
+              </div>
+
+              <!-- One-Touch Brightness Control -->
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <button type="button" id="product-brightness-touch" style="background: none; border: none; padding: 0; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--caramel); font-weight: 600; cursor: pointer; text-align: left;">
+                  Brightness Touch ↻
+                </button>
+                <span class="brightness-level-label current-color-name" style="font-size: 11px; color: var(--espresso); font-weight: 600; letter-spacing: 0.5px;">
+                  100%
+                </span>
+              </div>
+              <div style="display: flex; gap: 8px;" role="group" aria-label="Brightness Levels">
+                <button type="button" class="brightness-step-btn" data-brightness="0.25">25%</button>
+                <button type="button" class="brightness-step-btn" data-brightness="0.50">50%</button>
+                <button type="button" class="brightness-step-btn" data-brightness="0.75">75%</button>
+                <button type="button" class="brightness-step-btn is-active" data-brightness="1.0">100%</button>
+              </div>
+            </div>
+
+            <!-- Wood Base Finish Picker -->
+            <div class="product-wood-picker" id="product-wood-picker" role="group" aria-label="Choose Wood Finish">
+              <div class="product-wood-picker__head">
+                <span class="product-wood-picker__label">Wood Base Finish</span>
+                <span class="product-wood-picker__current" id="product-wood-selected">Hand-Turned American Walnut</span>
+              </div>
+              <div class="product-wood-options">
+                <button type="button" class="wood-chip is-active" data-wood="Hand-Turned American Walnut" aria-pressed="true">
+                  <span class="wood-chip__dot" style="background: linear-gradient(135deg, #5C3D28, #362216);"></span>
+                  American Walnut
+                </button>
+                <button type="button" class="wood-chip" data-wood="Solid White Oak" aria-pressed="false">
+                  <span class="wood-chip__dot" style="background: linear-gradient(135deg, #D8B994, #B08B63);"></span>
+                  White Oak
+                </button>
+                <button type="button" class="wood-chip" data-wood="Canadian Hard Maple" aria-pressed="false">
+                  <span class="wood-chip__dot" style="background: linear-gradient(135deg, #F0D9BE, #CEAD87);"></span>
+                  Hard Maple
+                </button>
+                <button type="button" class="wood-chip" data-wood="Dark Smoked Ebony" aria-pressed="false">
+                  <span class="wood-chip__dot" style="background: linear-gradient(135deg, #3A322E, #16110F);"></span>
+                  Smoked Ebony
+                </button>
+              </div>
+            </div>
+
+            <!-- Materials Matrix -->
+            <div class="materials-matrix">
+              <div class="material-item">
+                <span class="material-item__label">Shade Material</span>
+                <span class="material-item__val" id="mat-shade-val">Translucent Matte Finish</span>
+              </div>
+              <div class="material-item">
+                <span class="material-item__label">Wood Base</span>
+                <span class="material-item__val" id="mat-wood-val">Hand-Turned American Walnut</span>
+              </div>
+              <div class="material-item">
+                <span class="material-item__label">Controls</span>
+                <span class="material-item__val" id="mat-control-val">Power Switch · Color &amp; Dim Touch</span>
+              </div>
+              <div class="material-item">
+                <span class="material-item__label">Power Cable</span>
+                <span class="material-item__val" id="mat-power-val">2m Woven Cord · USB-C</span>
+              </div>
+            </div>
+
+            <!-- Primary Acquisition Button -->
+            <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 24px;">
+              <button class="btn-primary btn-acquire" 
+                      id="product-acquire-btn"
+                      data-product-id="meridian-arc" 
+                      data-product-name="Lumina Sahara" 
+                      data-product-edition="Edition 07/100" 
+                      data-product-wood="Hand-Turned American Walnut"
+                      data-product-price="14500" 
+                      style="width: 100%; padding: 18px; font-size: 13px;">
+                Acquire Edition — ৳ 14,500
+              </button>
+              <a href="../../pages/studio/vault.html" class="btn-secondary" style="width: 100%; padding: 14px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">
+                Check Serial or Scan QR Code
+              </a>
+            </div>
+
+            <!-- Trust Signals -->
+            <div class="trust-signals-row">
+              <div class="trust-signal">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                <span>Free Global Shipping</span>
+              </div>
+              <div class="trust-signal">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+                <span>Signed Certificate</span>
+              </div>
+              <div class="trust-signal">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>2-Year Warranty</span>
+              </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 20px; font-size: 12px; color: var(--caramel);">
+              Questions about this lamp? <a href="../../pages/studio/contact.html" style="color: var(--amber); text-decoration: none;">Ask our team</a>
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ARCHITECTURAL SPECIFICATIONS & CRAFTSMANSHIP
+    ========================================================== -->
+    <section class="section-specs" style="background: #29201D; color: var(--ivory); padding: 96px 0; border-top: 1px solid rgba(194, 155, 122, 0.16); border-bottom: 1px solid rgba(194, 155, 122, 0.16);">
+      <div class="container">
+        <div style="text-align: center; max-width: 680px; margin: 0 auto 64px;">
+          <span style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--caramel);">Design &amp; Light</span>
+          <h2 style="font-family: var(--font-heading); font-size: clamp(28px, 4vw, 42px); margin: 16px 0; color: var(--ivory);">
+            Quiet Switch &amp; Soft Touch in Solid Wood.
+          </h2>
+          <p style="font-size: 15px; color: #C5B8B2; line-height: 1.8;">
+            Awaken the light from the solid wood switch, then glide softly between warm hues and gentle brightness levels by touch.
+          </p>
+        </div>
+
+        <div class="specs-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;">
+          <div style="border-top: 1px solid rgba(194, 155, 122, 0.3); padding-top: 32px;">
+            <span style="font-family: var(--font-heading); font-size: 32px; color: var(--amber); display: block; margin-bottom: 12px;">01</span>
+            <h3 id="spec-1-title" style="font-family: var(--font-heading); font-size: 20px; color: var(--ivory); margin-bottom: 12px;">Seamless Shade Fit</h3>
+            <p id="spec-1-desc" style="font-size: 13px; color: #B3A59E; line-height: 1.7;">
+              The matte diffuser rests gracefully on the sculpted wooden stem — zero screws or visible metal hardware.
+            </p>
+          </div>
+          <div style="border-top: 1px solid rgba(194, 155, 122, 0.3); padding-top: 32px;">
+            <span style="font-family: var(--font-heading); font-size: 32px; color: var(--amber); display: block; margin-bottom: 12px;">02</span>
+            <h3 id="spec-2-title" style="font-family: var(--font-heading); font-size: 20px; color: var(--ivory); margin-bottom: 12px;">Switch &amp; Dual Touch</h3>
+            <p id="spec-2-desc" style="font-size: 13px; color: #B3A59E; line-height: 1.7;">
+              Use the base switch for power, touch once to shift light color, and touch the second ring to soften brightness.
+            </p>
+          </div>
+          <div style="border-top: 1px solid rgba(194, 155, 122, 0.3); padding-top: 32px;">
+            <span style="font-family: var(--font-heading); font-size: 32px; color: var(--amber); display: block; margin-bottom: 12px;">03</span>
+            <h3 id="spec-3-title" style="font-family: var(--font-heading); font-size: 20px; color: var(--ivory); margin-bottom: 12px;">16.7M Color Glow</h3>
+            <p id="spec-3-desc" style="font-size: 13px; color: #B3A59E; line-height: 1.7;">
+              Our warm spectrum LED shines gently through a glare-free matte canopy for restful evening light.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         RELATED EDITIONS
+    ========================================================== -->
+    <section class="section-related-editions" style="padding: 96px 0; background: var(--ivory); transition: background-color 0.6s ease;">
+      <div class="container">
+        <div class="related-header" style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 48px;">
+          <div>
+            <span style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel);">More Sculptures</span>
+            <h2 style="font-family: var(--font-heading); font-size: clamp(28px, 3.5vw, 36px); color: var(--espresso); margin-top: 8px;">Explore Other Editions</h2>
+          </div>
+          <a href="../../pages/shop/collection.html" style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); text-decoration: none;">Full Collection →</a>
+        </div>
+
+        <div id="related-editions-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 32px;">
+          <article class="product-card" style="padding: 28px; border: 1px solid rgba(194, 155, 122, 0.22);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 4px 10px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 03/100</span>
+              <span style="font-size: 11px; color: var(--amber); font-weight: 600;">7 Remaining</span>
+            </div>
+            <h3 style="font-family: var(--font-heading); font-size: 26px; color: var(--espresso); margin-bottom: 8px;">Vela No.3</h3>
+            <p style="font-size: 13px; color: #72625C; line-height: 1.6; margin-bottom: 16px;">Umbrella silhouette in quarter-sawn white oak.</p>
+            <div class="product-card__actions" style="border-top: 1px solid rgba(194, 155, 122, 0.2); padding-top: 16px; align-items: center; justify-content: space-between;">
+              <span style="font-family: var(--font-heading); font-size: 22px; color: var(--espresso);">৳ 15,500</span>
+              <div style="display: flex; gap: 10px; align-items: stretch;">
+                <a href="../../pages/shop/product.html?id=vela-03" class="btn-secondary btn--small">Inspect 3D</a>
+                <button class="btn-primary btn--small btn-acquire" 
+                        data-product-id="vela-03" 
+                        data-product-name="Vela No.3" 
+                        data-product-edition="Edition 03/100" 
+                        data-product-price="15500">
+                  Acquire
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" style="padding: 28px; border: 1px solid rgba(194, 155, 122, 0.22);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 4px 10px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;">Edition 04/100</span>
+              <span style="font-size: 11px; color: var(--amber); font-weight: 600;">New Edition</span>
+            </div>
+            <h3 style="font-family: var(--font-heading); font-size: 26px; color: var(--espresso); margin-bottom: 8px;">Luma No.4</h3>
+            <p style="font-size: 13px; color: #72625C; line-height: 1.6; margin-bottom: 16px;">Bell shade seated on solid Canadian maple.</p>
+            <div class="product-card__actions" style="border-top: 1px solid rgba(194, 155, 122, 0.2); padding-top: 16px; align-items: center; justify-content: space-between;">
+              <span style="font-family: var(--font-heading); font-size: 22px; color: var(--espresso);">৳ 16,500</span>
+              <div style="display: flex; gap: 10px; align-items: stretch;">
+                <a href="../../pages/shop/product.html?id=luma-04" class="btn-secondary btn--small">Inspect 3D</a>
+                <button class="btn-primary btn--small btn-acquire" 
+                        data-product-id="luma-04" 
+                        data-product-name="Luma No.4" 
+                        data-product-edition="Edition 04/100" 
+                        data-product-price="16500">
+                  Acquire
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WAITLIST / PRIVATE ALLOCATION
+    ========================================================== -->
+    <section id="waitlist" class="section-waitlist" style="background: #2E2421; color: var(--ivory); padding: 120px 0; text-align: center;">
+      <div class="container container--narrow" style="max-width: 600px; margin: auto;">
+        <span style="font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--caramel);">Custom Wood Orders</span>
+        <h2 style="font-family: var(--font-heading); font-size: 38px; margin: 16px 0; color: var(--ivory);">Request Private Access</h2>
+        <p style="font-size: 14px; color: #B3A59E; line-height: 1.8; margin-bottom: 32px;">
+          Want a custom wood finish (ebony, olive, or teak) or early notice on new releases? Leave your email below.
+        </p>
+        <form class="waitlist-form" data-waitlist style="display: flex; gap: 12px;">
+          <input type="email" class="waitlist-input" placeholder="Enter your email" required 
+                 style="flex: 1; padding: 16px 20px; background: rgba(251, 249, 246, 0.08); border: 1px solid rgba(194, 155, 122, 0.4); color: var(--ivory); outline: none;" />
+          <button type="submit" class="btn-primary btn-waitlist" style="padding: 16px 32px; white-space: nowrap;">
+            Join Waitlist
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer id="site-footer" class="footer" style="background: #1E1715; color: var(--ivory); padding: 60px 0 40px;">
+    <div class="container product-footer__top" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(194, 155, 122, 0.15); padding-bottom: 40px; margin-bottom: 30px;">
+      <a href="../../index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <img src="../../assets/logo-mark.png" alt="mhasmic logo" style="height: 38px; width: auto; filter: drop-shadow(0 0 12px rgba(217, 117, 50, 0.4));" />
+        <span style="font-family: var(--font-heading); font-size: 24px; letter-spacing: 4px; color: var(--ivory); text-transform: uppercase;">mhasmic</span>
+      </a>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;">
+        <a href="../../pages/shop/collection.html" style="color: var(--caramel); text-decoration: none;">Collection</a>
+        <a href="../../pages/shop/wishlist.html" style="color: var(--caramel); text-decoration: none;">Wishlist</a>
+        <a href="../../pages/account/orders.html" style="color: var(--caramel); text-decoration: none;">Track Order</a>
+        <a href="../../pages/studio/vault.html" style="color: var(--caramel); text-decoration: none;">Verify Lamp</a>
+        <a href="../../pages/studio/faq.html" style="color: var(--caramel); text-decoration: none;">FAQ &amp; Care</a>
+        <a href="../../pages/studio/contact.html" style="color: var(--caramel); text-decoration: none;">Contact</a>
+        <a href="../../pages/legal/privacy.html" style="color: var(--caramel); text-decoration: none;">Privacy</a>
+        <a href="../../pages/legal/terms.html" style="color: var(--caramel); text-decoration: none;">Terms</a>
+      </div>
+    </div>
+    <div class="container product-footer__bottom" style="display: flex; justify-content: space-between; font-size: 12px; color: #9C8B84;">
+      <span>© 2026 mhasmic. Handmade Wood Lamps.</span>
+      <span>Solid Wood · Power Switch &amp; Two Touch Controls</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CART DRAWER
+  ========================================================== -->
+  <div id="cart-overlay" class="cart-overlay" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer" role="complementary" aria-label="Cart" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Your Selection</h2>
+      <button class="cart-drawer__close" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cart-drawer__body">
+      <div class="cart-drawer__empty" id="cart-empty">
+        <p>No lamps selected yet.</p>
+        <a href="../../pages/shop/collection.html" class="btn-secondary cart-drawer__browse">View Lamps</a>
+      </div>
+      <ul class="cart-drawer__items" id="cart-items" role="list"></ul>
+    </div>
+    <div class="cart-drawer__footer">
+      <div class="cart-drawer__total">
+        <span>Total</span>
+        <span id="cart-total">—</span>
+      </div>
+      <button class="btn-primary cart-drawer__checkout" style="width: 100%;" disabled>
+        Reserve Now
+      </button>
+      <a href="../../pages/shop/cart.html" class="btn-secondary" style="width: 100%; margin-top: 8px; display: block; text-align: center; text-decoration: none;">
+        View Full Bag
+      </a>
+      <p class="cart-drawer__note">
+        We will confirm wood finish and free delivery by email.
+      </p>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       SCRIPTS
+  ========================================================== -->
+  <script src="../../src/core/routes.js"></script>
+  <script src="../../src/core/catalog.js"></script>
+  <script src="../../src/vendor/three.min.js"></script>
+  <script src="../../src/vendor/GLTFLoader.js"></script>
+  <script src="../../src/vendor/OrbitControls.js"></script>
+  <script src="../../src/vendor/gsap.min.js"></script>
+  <script src="../../src/ui/three-scene.js"></script>
+  <script src="../../src/core/utils.js"></script>
+  <script src="../../src/services/cart.service.js"></script>
+  <script src="../../src/services/wishlist.service.js"></script>
+  <script src="../../src/services/vault.service.js"></script>
+  <script src="../../src/ui/animations.js"></script>
+  <script src="../../src/ui/app.js"></script>
+  <script src="../../src/services/auth.service.js"></script>
+  <script src="../../src/ui/init.js"></script>
+
+  <!-- Interactive Controls & Dynamic Multi-Product Hydration -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ─── 1. Dynamic Multi-Product Hydration ─── */
+      const urlParams = new URLSearchParams(window.location.search);
+      const prodId = urlParams.get('id') || 'lumina-sahara';
+      
+      if (window.MHASMIC_CATALOG) {
+        const item = window.MHASMIC_CATALOG.getById(prodId) || window.MHASMIC_CATALOG['lumina-sahara'];
+        if (item) {
+          if (item.modelId && item.modelId !== 'lumina-sahara' && window.MhasmicAtelier) {
+            window.MhasmicAtelier.loadModel(item.modelId);
+          }
+          document.title = `${item.name} · ${item.subtitle} | MHASMIC Atelier`;
+
+          const bcEl = document.getElementById('product-breadcrumb-current');
+          if (bcEl) bcEl.textContent = `${item.name} — ${item.subtitle}`;
+
+          const badgeEl = document.getElementById('product-edition-badge');
+          if (badgeEl) badgeEl.textContent = item.edition;
+
+          const remEl = document.getElementById('product-remaining-text');
+          if (remEl) remEl.textContent = `● ${item.remainingText || item.remaining + ' Editions Remaining'}`;
+
+          const barEl = document.getElementById('product-scarcity-bar');
+          if (barEl && item.totalEditions) {
+            const pct = Math.max(5, Math.min(100, Math.round(((item.totalEditions - item.remaining) / item.totalEditions) * 100)));
+            barEl.style.width = pct + '%';
+          }
+
+          const titleEl = document.getElementById('product-title');
+          if (titleEl) titleEl.textContent = item.name;
+
+          const subEl = document.getElementById('product-subtitle');
+          if (subEl) subEl.textContent = `${item.subtitle} · Handcrafted`;
+
+          const priceEl = document.getElementById('product-price-val');
+          if (priceEl) {
+            priceEl.textContent = item.status === 'closed' ? 'Edition Closed' : `৳ ${item.price.toLocaleString('en-US')}`;
+          }
+
+          const noteEl = document.getElementById('product-price-note');
+          if (noteEl && item.leadTime) noteEl.textContent = item.leadTime;
+
+          const descEl = document.getElementById('product-description');
+          if (descEl) descEl.textContent = item.description;
+
+          // Materials matrix
+          const shadeEl = document.getElementById('mat-shade-val');
+          if (shadeEl && item.shadeMaterial) shadeEl.textContent = item.shadeMaterial;
+
+          const woodEl = document.getElementById('mat-wood-val');
+          if (woodEl && item.wood) woodEl.textContent = item.wood;
+
+          const ctrlEl = document.getElementById('mat-control-val');
+          if (ctrlEl && item.control) ctrlEl.textContent = item.control;
+
+          const powerEl = document.getElementById('mat-power-val');
+          if (powerEl && item.power) powerEl.textContent = item.power;
+
+          // Architectural specifications
+          const s1t = document.getElementById('spec-1-title');
+          const s1d = document.getElementById('spec-1-desc');
+          if (s1t && item.spec1Title) s1t.textContent = item.spec1Title;
+          if (s1d && item.spec1Desc) s1d.textContent = item.spec1Desc;
+
+          const s2t = document.getElementById('spec-2-title');
+          const s2d = document.getElementById('spec-2-desc');
+          if (s2t && item.spec2Title) s2t.textContent = item.spec2Title;
+          if (s2d && item.spec2Desc) s2d.textContent = item.spec2Desc;
+
+          const s3t = document.getElementById('spec-3-title');
+          const s3d = document.getElementById('spec-3-desc');
+          if (s3t && item.spec3Title) s3t.textContent = item.spec3Title;
+          if (s3d && item.spec3Desc) s3d.textContent = item.spec3Desc;
+
+          // Primary Acquisition Button
+          const acqBtn = document.getElementById('product-acquire-btn');
+          if (acqBtn) {
+            acqBtn.dataset.productId = item.id;
+            acqBtn.dataset.productName = item.name;
+            acqBtn.dataset.productEdition = item.edition;
+            acqBtn.dataset.productWood = item.wood || '';
+            acqBtn.dataset.productPrice = item.price;
+
+            if (item.status === 'closed') {
+              acqBtn.textContent = 'Edition Closed · Join the Waitlist';
+              acqBtn.setAttribute('data-acquire-disabled', 'true');
+              acqBtn.classList.remove('btn-primary', 'btn-acquire');
+              acqBtn.classList.add('btn-secondary');
+              acqBtn.onclick = (e) => {
+                e.preventDefault();
+                const wl = document.getElementById('waitlist');
+                if (wl) wl.scrollIntoView({ behavior: 'smooth' });
+              };
+            } else if (item.status === 'upcoming') {
+              acqBtn.textContent = 'Request Private Access · Studio Preview';
+              acqBtn.setAttribute('data-acquire-disabled', 'true');
+              acqBtn.classList.remove('btn-acquire');
+              acqBtn.onclick = (e) => {
+                e.preventDefault();
+                const wl = document.getElementById('waitlist');
+                if (wl) wl.scrollIntoView({ behavior: 'smooth' });
+              };
+            } else {
+              acqBtn.removeAttribute('data-acquire-disabled');
+              acqBtn.textContent = `Acquire Edition — ৳ ${item.price.toLocaleString('en-US')}`;
+            }
+          }
+
+          // Sync Wood Finish Picker with item's native wood
+          const woodChips = document.querySelectorAll('#product-wood-picker .wood-chip');
+          const woodLabelEl = document.getElementById('product-wood-selected');
+          const applyWoodSelection = (chosenWood) => {
+            if (!chosenWood) return;
+            if (woodLabelEl) woodLabelEl.textContent = chosenWood;
+            if (woodEl) woodEl.textContent = chosenWood;
+            if (acqBtn) acqBtn.dataset.productWood = chosenWood;
+            woodChips.forEach(c => {
+              const target = (c.dataset.wood || '').toLowerCase();
+              const src = chosenWood.toLowerCase();
+              const isMatch = target === src || src.includes(target.split(' ').pop()) || target.includes(src.split(' ').pop());
+              c.classList.toggle('is-active', isMatch);
+              c.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+            });
+          };
+          if (item.wood) applyWoodSelection(item.wood);
+          woodChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+              const chosen = chip.dataset.wood;
+              if (!chosen) return;
+              if (woodLabelEl) woodLabelEl.textContent = chosen;
+              if (woodEl) woodEl.textContent = chosen;
+              if (acqBtn) acqBtn.dataset.productWood = chosen;
+              woodChips.forEach(c => {
+                const match = c === chip;
+                c.classList.toggle('is-active', match);
+                c.setAttribute('aria-pressed', match ? 'true' : 'false');
+              });
+            });
+          });
+
+          // Hydrate Related Editions Grid with other lamps from catalog
+          const relatedGrid = document.getElementById('related-editions-grid');
+          if (relatedGrid) {
+            const others = window.MHASMIC_CATALOG.getAll().filter(i => i.id !== item.id && i.id !== item.alias);
+            if (others.length > 0) {
+              relatedGrid.innerHTML = others.slice(0, 3).map(other => `
+                <article class="product-card" style="padding: 28px; border: 1px solid rgba(194, 155, 122, 0.22); background: var(--ivory);">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 16px;">
+                    <span class="scarcity-badge" style="background: var(--espresso); color: var(--ivory); padding: 4px 10px; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;">${other.edition}</span>
+                    <span style="font-size: 11px; color: var(--amber); font-weight: 600;">${other.remainingText || other.remaining + ' Remaining'}</span>
+                  </div>
+                  <h3 style="font-family: var(--font-heading); font-size: 26px; color: var(--espresso); margin-bottom: 8px;">
+                    <a href="../../pages/shop/product.html?id=${other.id}" style="color: inherit; text-decoration: none;">${other.name}</a>
+                  </h3>
+                  <p style="font-size: 13px; color: #72625C; line-height: 1.6; margin-bottom: 16px; flex: 1;">${other.subtitle} in ${other.wood}.</p>
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid rgba(194, 155, 122, 0.2); padding-top: 16px; margin-top: auto;">
+                    <span style="font-family: var(--font-heading); font-size: 22px; color: var(--espresso);">${other.status === 'closed' ? 'Closed' : '৳ ' + other.price.toLocaleString('en-US')}</span>
+                    <div class="product-card__actions" style="padding-top: 0; margin-top: 0; gap: 8px;">
+                      <a href="../../pages/shop/product.html?id=${other.id}" class="btn-secondary btn--small">View 3D</a>
+                      ${other.status === 'available' ? `
+                        <button class="btn-primary btn--small btn-acquire" 
+                                data-product-id="${other.id}" 
+                                data-product-name="${other.name}" 
+                                data-product-edition="${other.edition}" 
+                                data-product-price="${other.price}">
+                          Reserve
+                        </button>
+                      ` : `
+                        <a href="#waitlist" class="btn-secondary btn--small">Join the Waitlist</a>
+                      `}
+                    </div>
+                  </div>
+                </article>
+              `).join('');
+            }
+          }
+        }
+      }
+
+      /* ─── 2. Exploded View Button ─── */
+      const explodeBtn = document.getElementById('product-explode-btn');
+      let isExploded = false;
+      if (explodeBtn) {
+        explodeBtn.addEventListener('click', () => {
+          isExploded = !isExploded;
+          explodeBtn.classList.toggle('is-active', isExploded);
+          explodeBtn.textContent = isExploded ? 'Close View' : 'Inside View';
+          if (window.MhasmicAtelier) {
+            if (isExploded) window.MhasmicAtelier.explode();
+            else window.MhasmicAtelier.collapse();
+          }
+        });
+      }
+
+      /* ─── 3. Power Switch & One-Touch Brightness Controls ─── */
+      const lampToggle = document.getElementById('product-lamp-toggle');
+      let lampIsOn = true;
+      if (lampToggle) {
+        const triggerLampToggle = () => {
+          const st = window.MhasmicAtelier ? window.MhasmicAtelier.getState() : null;
+          lampIsOn = (st && st.ready) ? !st.isLampOn : !lampIsOn;
+          document.body.classList.toggle('lamp-on', lampIsOn);
+          document.documentElement.classList.toggle('lamp-on', lampIsOn);
+          if (window.MhasmicAtelier) {
+            window.MhasmicAtelier.toggleLamp(lampIsOn);
+          }
+        };
+        lampToggle.addEventListener('click', triggerLampToggle);
+        lampToggle.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerLampToggle();
+          }
+        });
+      }
+
+      const brightnessTouchBtn = document.getElementById('product-brightness-touch');
+      if (brightnessTouchBtn) {
+        brightnessTouchBtn.addEventListener('click', () => {
+          if (window.MhasmicAtelier) {
+            window.MhasmicAtelier.cycleBrightness();
+          }
+        });
+      }
+
+      document.querySelectorAll('.brightness-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = parseFloat(btn.dataset.brightness);
+          if (window.MhasmicAtelier && !isNaN(val)) {
+            window.MhasmicAtelier.setBrightness(val);
+          }
+        });
+      });
+
+      /* ─── 4. Interactive Thumbnail Perspectives ─── */
+      const thumbs = document.querySelectorAll('.stage-thumb');
+      const viewHintEl = document.getElementById('stage-view-hint');
+      const spectrumPanelEl = document.querySelector('.spectrum-panel');
+      const viewHints = {
+        shade: '360° View · Drag to Spin',
+        base: 'Wood Base & Power Switch',
+        sensor: 'Touch Pads · Color & Brightness',
+        matte: 'Close-Up · Matte Wave Texture'
+      };
+
+      thumbs.forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          thumbs.forEach(t => t.classList.remove('is-active'));
+          thumb.classList.add('is-active');
+
+          const view = thumb.dataset.view || 'shade';
+          if (viewHintEl && viewHints[view]) {
+            viewHintEl.textContent = viewHints[view];
+          }
+
+          if (window.MhasmicAtelier) {
+            window.MhasmicAtelier.focusView(view);
+          }
+
+          if (view === 'sensor') {
+            const st = window.MhasmicAtelier ? window.MhasmicAtelier.getState() : null;
+            if (window.MhasmicAtelier && st && !st.isLampOn) {
+              window.MhasmicAtelier.toggleLamp(true);
+            }
+            if (spectrumPanelEl) {
+              spectrumPanelEl.classList.remove('is-highlighted');
+              void spectrumPanelEl.offsetWidth;
+              spectrumPanelEl.classList.add('is-highlighted');
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

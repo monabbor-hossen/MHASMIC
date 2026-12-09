@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="lamp-on">
+<html data-root="./" lang="en" class="lamp-on">
 
 <head>
   <meta charset="UTF-8" />
@@ -21,13 +21,13 @@
     rel="stylesheet" />
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/dark-mode.css" />
-  <link rel="stylesheet" href="css/pages.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="src/styles/base/base.css" />
+  <link rel="stylesheet" href="src/styles/base/layout.css" />
+  <link rel="stylesheet" href="src/styles/components/components.css" />
+  <link rel="stylesheet" href="src/styles/base/animations.css" />
+  <link rel="stylesheet" href="src/styles/themes/dark-mode.css" />
+  <link rel="stylesheet" href="src/styles/pages/pages.css" />
+  <link rel="stylesheet" href="src/styles/themes/responsive.css" />
 </head>
 
 <body class="is-loading lamp-on">
@@ -167,11 +167,11 @@
       </a>
 
       <ul class="nav__links" role="list">
-        <li><a href="collection.html" class="nav__link">Collection</a></li>
+        <li><a href="pages/shop/collection.html" class="nav__link">Collection</a></li>
         <li><a href="#craftsmanship" class="nav__link">Our Craft</a></li>
-        <li><a href="about.html" class="nav__link">Story</a></li>
-        <li><a href="vault.html" class="nav__link">Verify Lamp</a></li>
-        <li><a href="orders.html" class="nav__link">Track Order</a></li>
+        <li><a href="pages/studio/about.html" class="nav__link">Story</a></li>
+        <li><a href="pages/studio/vault.html" class="nav__link">Verify Lamp</a></li>
+        <li><a href="pages/account/orders.html" class="nav__link">Track Order</a></li>
       </ul>
 
       <div class="nav__actions">
@@ -183,7 +183,7 @@
         </button>
 
         <a href="#waitlist" class="btn-primary btn--small nav__cta">Early Access</a>
-        <a href="account.html" class="nav__account-link" aria-label="Sign in or view account" title="Account / Sign In">
+        <a href="pages/account/account.html" class="nav__account-link" aria-label="Sign in or view account" title="Account / Sign In">
           <span class="nav__account-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -193,7 +193,7 @@
           </span>
           <span class="nav__account-dot" hidden></span>
         </a>
-        <a href="wishlist.html" class="nav__wishlist-link" aria-label="Saved lamps" title="Saved lamps">
+        <a href="pages/shop/wishlist.html" class="nav__wishlist-link" aria-label="Saved lamps" title="Saved lamps">
           <span class="nav__wishlist-icon">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -224,14 +224,14 @@
   <!-- Mobile nav drawer -->
   <div id="mobile-nav" class="mobile-nav" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
     <ul class="mobile-nav__links" role="list">
-      <li><a href="collection.html" class="mobile-nav__link">Collection</a></li>
-      <li><a href="account.html" class="mobile-nav__link mobile-nav__account-link">Sign In / Account</a></li>
-      <li><a href="wishlist.html" class="mobile-nav__link">Wishlist</a></li>
-      <li><a href="orders.html" class="mobile-nav__link">Track Order</a></li>
-      <li><a href="cart.html" class="mobile-nav__link">Your Bag</a></li>
-      <li><a href="faq.html" class="mobile-nav__link">FAQ &amp; Care</a></li>
-      <li><a href="contact.html" class="mobile-nav__link">Contact</a></li>
-      <li><a href="vault.html" class="mobile-nav__link">Verify Lamp</a></li>
+      <li><a href="pages/shop/collection.html" class="mobile-nav__link">Collection</a></li>
+      <li><a href="pages/account/account.html" class="mobile-nav__link mobile-nav__account-link">Sign In / Account</a></li>
+      <li><a href="pages/shop/wishlist.html" class="mobile-nav__link">Wishlist</a></li>
+      <li><a href="pages/account/orders.html" class="mobile-nav__link">Track Order</a></li>
+      <li><a href="pages/shop/cart.html" class="mobile-nav__link">Your Bag</a></li>
+      <li><a href="pages/studio/faq.html" class="mobile-nav__link">FAQ &amp; Care</a></li>
+      <li><a href="pages/studio/contact.html" class="mobile-nav__link">Contact</a></li>
+      <li><a href="pages/studio/vault.html" class="mobile-nav__link">Verify Lamp</a></li>
     </ul>
     <a href="#waitlist" class="btn-primary mobile-nav__cta">Early Access</a>
   </div>
@@ -277,7 +277,7 @@
               data-product-price="14500">
               Acquire Edition
             </button>
-            <a href="collection.html" class="hero__link-explore">
+            <a href="pages/shop/collection.html" class="hero__link-explore">
               <span>Explore Collection</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 aria-hidden="true">
@@ -444,7 +444,7 @@
                 data-product-name="The Meridian Arc" data-product-edition="Edition 07/100" data-product-price="14500">
                 Acquire Edition — ৳ 14,500
               </button>
-              <a href="product.html" class="btn-secondary featured-card__wishlist"
+              <a href="pages/shop/product.html" class="btn-secondary featured-card__wishlist"
                 style="text-decoration: none; text-align: center;">
                 View in 3D
               </a>
@@ -469,7 +469,7 @@
             Born in a Chattogram woodshop from a calm question: what happens when a lamp is shaped like timeless sculpture?
           </p>
         </div>
-        <a href="about.html" class="btn-secondary btn--light philosophy__cta fade-in-up">
+        <a href="pages/studio/about.html" class="btn-secondary btn--light philosophy__cta fade-in-up">
           Read Our Story
         </a>
       </div>
@@ -512,11 +512,11 @@
             <div class="product-card__info">
               <p class="product-card__material">Solid Walnut &amp; Matte Shade</p>
               <h3 id="product-1-name" class="product-card__name">
-                <a href="product.html?id=umbra-01" style="color: inherit; text-decoration: none;">Umbra No.1</a>
+                <a href="pages/shop/product.html?id=umbra-01" style="color: inherit; text-decoration: none;">Umbra No.1</a>
               </h3>
               <p class="product-card__availability" style="color: var(--amber);">23 of 100 Left</p>
               <div class="product-card__actions">
-                <a href="product.html?id=umbra-01" class="btn-secondary btn--small">View 3D</a>
+                <a href="pages/shop/product.html?id=umbra-01" class="btn-secondary btn--small">View 3D</a>
                 <button class="btn-primary btn--small btn-acquire" data-product-id="umbra-01"
                   data-product-name="Umbra No.1" data-product-edition="Edition 01/100" data-product-price="12500">
                   Reserve — ৳ 12,500
@@ -543,11 +543,11 @@
             <div class="product-card__info">
               <p class="product-card__material">Solid White Oak &amp; Wide Shade</p>
               <h3 id="product-2-name" class="product-card__name">
-                <a href="product.html?id=vela-03" style="color: inherit; text-decoration: none;">Vela No.3</a>
+                <a href="pages/shop/product.html?id=vela-03" style="color: inherit; text-decoration: none;">Vela No.3</a>
               </h3>
               <p class="product-card__availability" style="color: var(--amber);">7 of 100 Left</p>
               <div class="product-card__actions">
-                <a href="product.html?id=vela-03" class="btn-secondary btn--small">View 3D</a>
+                <a href="pages/shop/product.html?id=vela-03" class="btn-secondary btn--small">View 3D</a>
                 <button class="btn-primary btn--small btn-acquire" data-product-id="vela-03"
                   data-product-name="Vela No.3" data-product-edition="Edition 03/100" data-product-price="15500">
                   Reserve — ৳ 15,500
@@ -572,11 +572,11 @@
             <div class="product-card__info">
               <p class="product-card__material">Dark Smoked Ebony &amp; Dome Shade</p>
               <h3 id="product-3-name" class="product-card__name">
-                <a href="product.html?id=solum-02" style="color: inherit; text-decoration: none;">Solum No.2</a>
+                <a href="pages/shop/product.html?id=solum-02" style="color: inherit; text-decoration: none;">Solum No.2</a>
               </h3>
               <p class="product-card__availability product-card__availability--closed">Sold Out · 100/100 Claimed</p>
               <div class="product-card__actions">
-                <a href="product.html?id=solum-02" class="btn-secondary btn--small">View 3D</a>
+                <a href="pages/shop/product.html?id=solum-02" class="btn-secondary btn--small">View 3D</a>
                 <a href="#waitlist" class="btn-secondary btn--small" style="flex: 1; text-align: center;">Waitlist</a>
               </div>
             </div>
@@ -600,11 +600,11 @@
             <div class="product-card__info">
               <p class="product-card__material">Solid Maple Wood &amp; Bell Shade</p>
               <h3 id="product-4-name" class="product-card__name">
-                <a href="product.html?id=luma-04" style="color: inherit; text-decoration: none;">Luma No.4</a>
+                <a href="pages/shop/product.html?id=luma-04" style="color: inherit; text-decoration: none;">Luma No.4</a>
               </h3>
               <p class="product-card__availability" style="color: var(--amber);">100 Left</p>
               <div class="product-card__actions">
-                <a href="product.html?id=luma-04" class="btn-secondary btn--small">View 3D</a>
+                <a href="pages/shop/product.html?id=luma-04" class="btn-secondary btn--small">View 3D</a>
                 <button class="btn-primary btn--small btn-acquire" data-product-id="luma-04"
                   data-product-name="Luma No.4" data-product-edition="Edition 04/100" data-product-price="16500">
                   Reserve — ৳ 16,500
@@ -801,7 +801,7 @@
             <button class="btn-primary btn--small" id="craft-explode-btn">
               <span>Reveal Inside View</span>
             </button>
-            <a href="product.html" class="btn-secondary btn--small">
+            <a href="pages/shop/product.html" class="btn-secondary btn--small">
               Full Details &amp; 3D
             </a>
           </div>
@@ -868,19 +868,19 @@
 
         <nav class="footer__nav" aria-label="Footer navigation">
           <ul role="list">
-            <li><a href="collection.html" class="footer__nav-link">Collection</a></li>
+            <li><a href="pages/shop/collection.html" class="footer__nav-link">Collection</a></li>
             <li><a href="#craftsmanship" class="footer__nav-link">Our Craft</a></li>
-            <li><a href="about.html" class="footer__nav-link">Our Story</a></li>
+            <li><a href="pages/studio/about.html" class="footer__nav-link">Our Story</a></li>
             <li><a href="#waitlist" class="footer__nav-link">Early Access</a></li>
           </ul>
         </nav>
 
         <div class="footer__info">
           <ul role="list">
-            <li><a href="wishlist.html" class="footer__nav-link">Wishlist</a></li>
-            <li><a href="cart.html" class="footer__nav-link">Your Bag</a></li>
-            <li><a href="orders.html" class="footer__nav-link">Track Order</a></li>
-            <li><a href="vault.html" class="footer__nav-link">Verify Lamp</a></li>
+            <li><a href="pages/shop/wishlist.html" class="footer__nav-link">Wishlist</a></li>
+            <li><a href="pages/shop/cart.html" class="footer__nav-link">Your Bag</a></li>
+            <li><a href="pages/account/orders.html" class="footer__nav-link">Track Order</a></li>
+            <li><a href="pages/studio/vault.html" class="footer__nav-link">Verify Lamp</a></li>
           </ul>
         </div>
 
@@ -916,10 +916,10 @@
       <div class="footer__bottom">
         <p class="footer__copyright">&copy; 2026 mhasmic. All rights reserved.</p>
         <ul class="footer__legal" role="list">
-          <li><a href="faq.html" class="footer__legal-link">FAQ &amp; Care</a></li>
-          <li><a href="contact.html" class="footer__legal-link">Contact</a></li>
-          <li><a href="privacy.html" class="footer__legal-link">Privacy</a></li>
-          <li><a href="terms.html" class="footer__legal-link">Terms</a></li>
+          <li><a href="pages/studio/faq.html" class="footer__legal-link">FAQ &amp; Care</a></li>
+          <li><a href="pages/studio/contact.html" class="footer__legal-link">Contact</a></li>
+          <li><a href="pages/legal/privacy.html" class="footer__legal-link">Privacy</a></li>
+          <li><a href="pages/legal/terms.html" class="footer__legal-link">Terms</a></li>
         </ul>
       </div>
 
@@ -959,7 +959,7 @@
       <button type="button" class="btn-primary cart-drawer__checkout" style="width: 100%;" disabled>
         Reserve Now
       </button>
-      <a href="cart.html" class="btn-secondary" style="width: 100%; margin-top: 8px; display: block; text-align: center; text-decoration: none;">
+      <a href="pages/shop/cart.html" class="btn-secondary" style="width: 100%; margin-top: 8px; display: block; text-align: center; text-decoration: none;">
         View Full Bag
       </a>
       <p class="cart-drawer__note">
@@ -971,19 +971,20 @@
   <!-- =========================================================
        SCRIPTS
   ========================================================== -->
-  <script src="js/catalog.js"></script>
-  <script src="js/three.min.js"></script>
-  <script src="js/GLTFLoader.js"></script>
-  <script src="js/OrbitControls.js"></script>
-  <script src="js/gsap.min.js"></script>
-  <script src="js/three-scene.js"></script>
-  <script src="js/utils.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/portal.js"></script>
-  <script src="js/animations.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/init.js"></script>
+  <script src="src/core/routes.js"></script>
+  <script src="src/core/catalog.js"></script>
+  <script src="src/vendor/three.min.js"></script>
+  <script src="src/vendor/GLTFLoader.js"></script>
+  <script src="src/vendor/OrbitControls.js"></script>
+  <script src="src/vendor/gsap.min.js"></script>
+  <script src="src/ui/three-scene.js"></script>
+  <script src="src/core/utils.js"></script>
+  <script src="src/services/cart.service.js"></script>
+  <script src="src/services/vault.service.js"></script>
+  <script src="src/ui/animations.js"></script>
+  <script src="src/ui/app.js"></script>
+  <script src="src/services/auth.service.js"></script>
+  <script src="src/ui/init.js"></script>
 
 </body>
 

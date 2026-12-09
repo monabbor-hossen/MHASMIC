@@ -12,10 +12,10 @@ Options -Indexes
   </IfModule>
 </FilesMatch>
 
-# Block direct HTTP access to vault_source and scripts directories
+# Block direct HTTP access to protected internal directories
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^(vault_source|scripts)/ - [F,L]
+  RewriteRule ^(vault_source|scripts|tests|docs)/ - [F,L]
 </IfModule>
 
 # Security headers for served assets
