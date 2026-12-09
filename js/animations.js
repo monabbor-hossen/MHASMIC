@@ -232,6 +232,7 @@
       '.about-studio-stage',
       '.about-end-band',
       '.checkout-card',
+      '.legal-card',
       '.cart-rec-card',
       '.wishlist-card',
       '.order-card'

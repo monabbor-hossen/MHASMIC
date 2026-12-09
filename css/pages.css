@@ -5147,3 +5147,130 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   LEGAL PAGES — PRIVACY & TERMS (privacy.html / terms.html)
+══════════════════════════════════════════════════════════════ */
+.section-legal {
+  padding: calc(var(--nav-height, 64px) + 2.75rem) 0 5.5rem;
+  min-height: 75vh;
+  background: var(--ivory, #FBF9F6);
+  overflow-x: clip;
+}
+
+.legal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.42fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.legal-toc-card {
+  position: sticky;
+  top: calc(var(--nav-height, 64px) + 1.5rem);
+}
+
+.legal-toc-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.legal-toc-links a {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--espresso, #2C2118);
+  text-decoration: none;
+  line-height: 1.45;
+  padding: 0.35rem 0;
+  border-bottom: 1px dashed rgba(194, 155, 122, 0.25);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.legal-toc-links a:last-child {
+  border-bottom: none;
+}
+
+.legal-toc-links a:hover {
+  color: var(--amber, #D97532);
+  transform: translateX(3px);
+}
+
+.legal-toc-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #5C4E47;
+}
+
+.legal-articles {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.legal-card {
+  scroll-margin-top: calc(var(--nav-height, 64px) + 1.5rem);
+}
+
+.legal-copy {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.78;
+  color: #5C4E47;
+}
+
+.legal-copy + .legal-list {
+  margin-top: 0.9rem;
+}
+
+.legal-copy a,
+.legal-list a {
+  color: var(--amber-deep, #B85A1B);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-copy code,
+.legal-list code {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.84em;
+  padding: 0.12rem 0.42rem;
+  border-radius: 5px;
+  background: rgba(194, 155, 122, 0.16);
+  color: var(--espresso, #2C2118);
+}
+
+.legal-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #5C4E47;
+}
+
+.legal-list strong {
+  color: var(--espresso, #2C2118);
+}
+
+@media (max-width: 940px) {
+  .legal-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legal-toc-card {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .legal-copy,
+  .legal-list {
+    font-size: 0.87rem;
+  }
+}

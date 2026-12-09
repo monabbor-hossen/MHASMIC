@@ -66,7 +66,7 @@ foreach ($threeFiles as $tf) {
 
 // ── TEST SUITE 2: HTML Pages & Semantic DOM Structure ──
 echo "\nSUITE 2: HTML Page Verification & DOM Architecture\n";
-$pages = ['index.html', 'collection.html', 'product.html', 'vault.html', 'cart.html', 'checkout.html', 'order-success.html', 'orders.html', 'wishlist.html', 'about.html', 'contact.html', 'faq.html'];
+$pages = ['index.html', 'collection.html', 'product.html', 'vault.html', 'cart.html', 'checkout.html', 'order-success.html', 'orders.html', 'wishlist.html', 'about.html', 'contact.html', 'faq.html', 'privacy.html', 'terms.html'];
 
 foreach ($pages as $page) {
     $pagePath = $baseDir . DIRECTORY_SEPARATOR . $page;
@@ -143,6 +143,8 @@ $auditFiles = [
     'about.html',
     'contact.html',
     'faq.html',
+    'privacy.html',
+    'terms.html',
     'js/catalog.js',
     'js/app.js',
     'js/init.js',

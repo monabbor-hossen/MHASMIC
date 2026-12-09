@@ -905,6 +905,39 @@ body {
   border-top-color: rgba(194, 155, 122, 0.22);
 }
 
+/* ─── Legal Pages (privacy.html / terms.html) ────────────── */
+.lamp-on .section-legal {
+  background: radial-gradient(ellipse at 50% 8%, rgba(217, 117, 50, 0.12) 0%, #1C1513 72%) !important;
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .legal-toc-links a {
+  color: var(--ivory, #FBF9F6);
+  border-bottom-color: rgba(194, 155, 122, 0.2);
+}
+
+.lamp-on .legal-toc-links a:hover,
+.lamp-on .legal-copy a,
+.lamp-on .legal-list a {
+  color: #F4A366;
+}
+
+.lamp-on .legal-toc-note,
+.lamp-on .legal-copy,
+.lamp-on .legal-list {
+  color: #CFC3BC;
+}
+
+.lamp-on .legal-list strong {
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .legal-copy code,
+.lamp-on .legal-list code {
+  background: rgba(217, 117, 50, 0.16);
+  color: #F4A366;
+}
+
 /* ─── Footer (already dark, subtle tweak) ────────────────── */
 .lamp-on .footer {
   background: #1F1917;
