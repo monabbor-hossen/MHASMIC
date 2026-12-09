@@ -34,22 +34,50 @@ echo "   MHASMIC ATELIER — COMPREHENSIVE UI TEST SUITE        \n";
 echo "   Cinematic 3D Minimalism & Luxury Artisan Lighting    \n";
 echo "=========================================================\n\n";
 
-// ── TEST SUITE 1: 3D Asset Integrity ──
-echo "SUITE 1: 3D GLB Asset & Engine Verification\n";
-$glbPath = $baseDir . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'lumina_sahara_cellular_wave_full_lamp.glb';
-assertTest("GLB file exists at expected path", file_exists($glbPath), $glbPath);
-if (file_exists($glbPath)) {
-    $fileSize = filesize($glbPath);
-    assertTest("GLB file is non-empty (> 1MB)", $fileSize > 1000000, "Size: " . number_format($fileSize) . " bytes");
-    
-    // Verify GLB Binary Header: Magic 0x46546C67 ('glTF') + version 2
-    $fp = fopen($glbPath, 'rb');
+// ── TEST SUITE 1: 3D Asset Integrity & Vault Protection ──
+echo "SUITE 1: Protected 3D Vault & Engine Verification\n";
+$publicGlbPath = $baseDir . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'lumina_sahara_cellular_wave_full_lamp.glb';
+assertTest("Raw GLB is NOT exposed in public assets/", !file_exists($publicGlbPath), $publicGlbPath);
+
+$vaultMhmPath = $baseDir . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'vault' . DIRECTORY_SEPARATOR . 'lumina_sahara.mhm';
+assertTest("Encrypted MHM2 vault file exists", file_exists($vaultMhmPath), $vaultMhmPath);
+if (file_exists($vaultMhmPath)) {
+    $mhmSize = filesize($vaultMhmPath);
+    assertTest("Encrypted MHM2 vault is non-empty (> 1MB)", $mhmSize > 1000000, "Size: " . number_format($mhmSize) . " bytes");
+    $fp = fopen($vaultMhmPath, 'rb');
+    $mhmHeader = fread($fp, 6);
+    fclose($fp);
+    assertTest("Protected vault has valid MHM2 v2 header", substr($mhmHeader, 0, 4) === 'MHM2' && ord($mhmHeader[4]) === 2);
+    assertTest("Protected vault does not expose raw glTF header", substr($mhmHeader, 0, 4) !== 'glTF');
+}
+
+$sourceGlbPath = $baseDir . DIRECTORY_SEPARATOR . 'vault_source' . DIRECTORY_SEPARATOR . 'lumina_sahara_cellular_wave_full_lamp.glb';
+assertTest("Source GLB safely archived in vault_source/", file_exists($sourceGlbPath), $sourceGlbPath);
+if (file_exists($sourceGlbPath)) {
+    $fileSize = filesize($sourceGlbPath);
+    assertTest("Source GLB file is non-empty (> 1MB)", $fileSize > 1000000, "Size: " . number_format($fileSize) . " bytes");
+
+    $fp = fopen($sourceGlbPath, 'rb');
     $magic = fread($fp, 4);
     $version = unpack('V', fread($fp, 4))[1];
-    $length = unpack('V', fread($fp, 4))[1];
     fclose($fp);
-    assertTest("GLB header has valid magic 'glTF'", $magic === 'glTF', "Magic: $magic");
-    assertTest("GLB binary is version 2", $version === 2, "Version: $version");
+    assertTest("Source GLB header has valid magic 'glTF'", $magic === 'glTF', "Magic: $magic");
+    assertTest("Source GLB binary is version 2", $version === 2, "Version: $version");
+}
+
+$securityFiles = [
+    '.htaccess',
+    'vault_source/.htaccess',
+    'vault_source/index.php',
+    'assets/vault/.htaccess',
+    'assets/vault/index.php',
+    'api/model.php',
+    'api/index.php',
+    'scripts/protect_models.ps1'
+];
+foreach ($securityFiles as $sf) {
+    $fullSf = $baseDir . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $sf);
+    assertTest("Protection file exists: $sf", file_exists($fullSf), $fullSf);
 }
 
 $threeFiles = [
@@ -150,6 +178,7 @@ $auditFiles = [
     'admin.html',
     'js/catalog.js',
     'js/auth.js',
+    'js/admin-cms.js',
     'js/app.js',
     'js/init.js',
     'js/cart.js',
@@ -160,6 +189,7 @@ $auditFiles = [
     'js/contact.js',
     'js/portal.js',
     'js/three-scene.js',
+    'api/model.php',
     'css/base.css',
     'css/layout.css',
     'css/components.css',

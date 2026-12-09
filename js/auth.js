@@ -842,7 +842,136 @@
   }
 
   /* ─────────────────────────────────────────
-     STUDIO ADMIN DEMO DASHBOARD (admin.html)
+     LIVE WORDPRESS-STYLE CMS RUNTIME (ALL PAGES)
+     Applies Admin-configured announcement bar, copy, theme colors,
+     Waitlist visibility, Custom CSS, SEO title, and Maintenance mode.
+  ───────────────────────────────────────── */
+  function applyStorefrontCms() {
+    const isAdminPage = document.body.classList.contains('admin-page') || Boolean(document.getElementById('admin-dashboard'));
+    const isAccountPage = document.body.classList.contains('account-page');
+    const session = getSession();
+    const isAdminUser = Boolean(session && session.role === 'admin');
+
+    const cms = readJson('mhasmic_site_cms', {});
+    const theme = readJson('mhasmic_theme_cms', {});
+    const settings = readJson('mhasmic_site_settings', {});
+
+    // 1. Custom Accent & Custom CSS
+    if (theme && theme.accentColor) {
+      document.documentElement.style.setProperty('--amber', theme.accentColor);
+    }
+    if (theme && typeof theme.customCss === 'string' && theme.customCss.trim()) {
+      let styleEl = document.getElementById('mhasmic-admin-custom-css');
+      if (!styleEl) {
+        styleEl = document.createElement('style');
+        styleEl.id = 'mhasmic-admin-custom-css';
+        document.head.appendChild(styleEl);
+      }
+      styleEl.textContent = theme.customCss;
+    }
+
+    // 2. SEO Site Title Prefix/Suffix override
+    if (settings && settings.siteTitle && !isAdminPage) {
+      const baseParts = document.title.split('—');
+      if (baseParts.length > 1) {
+        document.title = baseParts[0].trim() + ' — ' + settings.siteTitle;
+      }
+    }
+
+    // 3. Maintenance Mode Shield (protects storefront while Admin can preview freely)
+    if (settings && settings.maintenanceMode && !isAdminPage && !isAccountPage) {
+      if (isAdminUser) {
+        if (!document.getElementById('mhasmic-admin-preview-pill')) {
+          const pill = document.createElement('a');
+          pill.id = 'mhasmic-admin-preview-pill';
+          pill.className = 'studio-preview-pill';
+          pill.href = 'admin.html';
+          pill.textContent = 'Maintenance Mode Active (Admin Preview) · Edit';
+          document.body.appendChild(pill);
+        }
+      } else {
+        const mainEl = document.getElementById('main-content');
+        if (mainEl && !document.getElementById('mhasmic-maintenance-screen')) {
+          mainEl.innerHTML = `
+            <section class="section-404">
+              <div class="container">
+                <div class="notfound-card checkout-card">
+                  <span class="section-overline">Workshop Notice</span>
+                  <h1 class="notfound-title">Chattogram Studio Refresh</h1>
+                  <p class="notfound-copy">${escHtml(settings.maintenanceMsg || 'We are updating our small-batch wood editions and will reopen shortly.')}</p>
+                  <div class="notfound-actions">
+                    <a href="admin.html" class="btn-secondary btn--small">Studio Admin Login</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+        return;
+      }
+    }
+
+    if (isAdminPage) return;
+
+    // 4. Announcement Ribbon
+    const main = document.getElementById('main-content');
+    const dismissedKey = 'mhasmic_announce_dismissed';
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem(dismissedKey) === '1'; } catch (e) {}
+    if (cms && cms.announcementEnabled && cms.announcementText && main && !dismissed && !document.getElementById('studio-announcement-bar')) {
+      const bar = document.createElement('div');
+      bar.id = 'studio-announcement-bar';
+      bar.className = 'studio-announcement-bar';
+      bar.innerHTML = `
+        <span>${escHtml(cms.announcementText)}</span>
+        <button type="button" class="studio-announcement-bar__close" aria-label="Dismiss announcement">&times;</button>
+      `;
+      bar.querySelector('button').addEventListener('click', () => {
+        bar.remove();
+        try { sessionStorage.setItem(dismissedKey, '1'); } catch (e) {}
+      });
+      main.prepend(bar);
+    }
+
+    // 5. Home & About CMS Copy
+    if (cms.heroTitle) {
+      const h1 = document.querySelector('.hero__headline, .hero-headline');
+      if (h1) h1.textContent = cms.heroTitle;
+    }
+    if (cms.heroSubtitle) {
+      const sub = document.querySelector('.hero__subtext, .hero-subheadline');
+      if (sub) sub.textContent = cms.heroSubtitle;
+    }
+    if (cms.heroCta) {
+      const cta = document.querySelector('.hero__cta');
+      if (cta) cta.textContent = cms.heroCta;
+    }
+    if (cms.aboutLead && document.body.classList.contains('about-page')) {
+      const lead = document.querySelector('.section-about .cart-page-header__sub');
+      if (lead) lead.textContent = cms.aboutLead;
+    }
+    if (theme && theme.showWaitlist === false) {
+      const wl = document.getElementById('waitlist');
+      if (wl) wl.hidden = true;
+    }
+
+    // 6. Footer Details Override
+    if (cms.copyrightText) {
+      document.querySelectorAll('.footer__copyright').forEach(el => {
+        el.textContent = cms.copyrightText;
+      });
+    }
+    if (cms.contactEmail || cms.contactLocation) {
+      const email = escHtml(cms.contactEmail || 'concierge@mhasmic.com');
+      const loc = escHtml(cms.contactLocation || 'Chattogram, Bangladesh');
+      document.querySelectorAll('.footer__social .footer__tagline').forEach(el => {
+        el.innerHTML = `${email}<br />${loc}`;
+      });
+    }
+  }
+
+  /* ─────────────────────────────────────────
+     STUDIO ADMIN PORTAL GATE (admin.html -> js/admin-cms.js)
   ───────────────────────────────────────── */
   function initAdminPage() {
     const gate = document.getElementById('admin-gate');
@@ -898,325 +1027,6 @@
       });
     }
 
-    const adminTabs = document.querySelectorAll('[data-adm-tab]');
-    const adminPanels = document.querySelectorAll('.adm-panel');
-    adminTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const target = tab.getAttribute('data-adm-tab');
-        adminTabs.forEach(t => {
-          const match = t === tab;
-          t.classList.toggle('is-active', match);
-          t.setAttribute('aria-pressed', match ? 'true' : 'false');
-        });
-        adminPanels.forEach(p => {
-          p.hidden = p.id !== target;
-        });
-      });
-    });
-
-    const ordSearchEl = document.getElementById('adm-order-search');
-    const ordFilterEl = document.getElementById('adm-order-status-filter');
-    if (ordSearchEl) ordSearchEl.addEventListener('input', renderAdminOrders);
-    if (ordFilterEl) ordFilterEl.addEventListener('change', renderAdminOrders);
-
-    function renderAdminOrders() {
-      const tbody = document.getElementById('adm-orders-body');
-      const all = readJson(KEYS.ORDERS, []);
-      const orders = Array.isArray(all) ? all : [];
-
-      const q = String(ordSearchEl ? ordSearchEl.value : '').trim().toLowerCase();
-      const statusFilter = ordFilterEl ? ordFilterEl.value : 'all';
-
-      const countEl = document.getElementById('adm-stat-orders');
-      const revEl = document.getElementById('adm-stat-revenue');
-      if (countEl) countEl.textContent = String(orders.length);
-      if (revEl) {
-        const rev = orders
-          .filter(o => !String(o.status || '').toLowerCase().includes('cancel'))
-          .reduce((s, o) => s + (Number(o.total) || 0), 0);
-        revEl.textContent = formatBdt(rev);
-      }
-
-      if (!tbody) return;
-      const filtered = orders.filter(ord => {
-        const matchesQuery = !q ||
-          String(ord.orderId || '').toLowerCase().includes(q) ||
-          String(ord.customer?.name || '').toLowerCase().includes(q) ||
-          String(ord.customer?.phone || '').toLowerCase().includes(q);
-        const matchesStatus = statusFilter === 'all' || (ord.status || 'Order Confirmed') === statusFilter;
-        return matchesQuery && matchesStatus;
-      });
-
-      if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="5" class="adm-empty-cell">No orders match this filter.</td></tr>';
-        return;
-      }
-
-      const statuses = [
-        'Order Confirmed',
-        'Wood Inspection & Finishing',
-        'Packed in Wood Box',
-        'Dispatched via Courier',
-        'Out for Delivery',
-        'Delivered',
-        'Cancelled'
-      ];
-      const payStates = ['Pending Check', 'Verified Paid', 'Paid on Delivery', 'COD Due'];
-
-      tbody.innerHTML = filtered.map(ord => `
-        <tr>
-          <td>
-            <strong>${escHtml(ord.orderId)}</strong><br />
-            <small>${escHtml((ord.items || []).map(i => `${i.name} × ${i.quantity || 1}`).join(', '))}</small>
-          </td>
-          <td>
-            <strong>${escHtml(ord.customer?.name || 'Guest')}</strong><br />
-            <small>${escHtml(ord.customer?.phone || '')} · ${escHtml(ord.address?.city || 'Chattogram')}</small>
-          </td>
-          <td>
-            <strong>${formatBdt(ord.total)}</strong><br />
-            <small>${escHtml(ord.paymentMethod || 'COD')}</small>
-            <select class="checkout-input checkout-select adm-mini-select adm-pay-select" data-order-id="${escHtml(ord.orderId)}" aria-label="Payment status">
-              ${payStates.map(ps => `<option value="${escHtml(ps)}"${(ord.paymentStatus || 'Pending Check') === ps ? ' selected' : ''}>${escHtml(ps)}</option>`).join('')}
-            </select>
-          </td>
-          <td>
-            <select class="checkout-input checkout-select adm-status-select" data-order-id="${escHtml(ord.orderId)}" aria-label="Fulfillment status">
-              ${statuses.map(st => `<option value="${escHtml(st)}"${(ord.status || 'Order Confirmed') === st ? ' selected' : ''}>${escHtml(st)}</option>`).join('')}
-            </select>
-            <div class="adm-cn-row">
-              <input type="text" class="checkout-input adm-cn-input" data-order-id="${escHtml(ord.orderId)}" value="${escHtml(ord.trackingCode || '')}" placeholder="Courier CN (e.g. STF-9048)" />
-            </div>
-          </td>
-          <td>
-            <div class="adm-row-btns">
-              <a href="orders.html?order=${encodeURIComponent(ord.orderId)}" class="btn-secondary btn--small">Track</a>
-              <a href="order-success.html?order=${encodeURIComponent(ord.orderId)}" class="btn-secondary btn--small">Invoice</a>
-            </div>
-          </td>
-        </tr>
-      `).join('');
-
-      const updateOrderField = (orderId, updater) => {
-        const list = readJson(KEYS.ORDERS, []);
-        const target = Array.isArray(list) ? list.find(o => o.orderId === orderId) : null;
-        if (!target) return;
-        updater(target);
-        writeJson(KEYS.ORDERS, list);
-        const last = readJson(KEYS.LAST_ORDER, null);
-        if (last && last.orderId === orderId) {
-          updater(last);
-          writeJson(KEYS.LAST_ORDER, last);
-        }
-      };
-
-      tbody.querySelectorAll('.adm-status-select').forEach(sel => {
-        sel.addEventListener('change', () => updateOrderField(sel.dataset.orderId, o => { o.status = sel.value; }));
-      });
-      tbody.querySelectorAll('.adm-pay-select').forEach(sel => {
-        sel.addEventListener('change', () => updateOrderField(sel.dataset.orderId, o => { o.paymentStatus = sel.value; }));
-      });
-      tbody.querySelectorAll('.adm-cn-input').forEach(inp => {
-        inp.addEventListener('change', () => updateOrderField(inp.dataset.orderId, o => { o.trackingCode = inp.value.trim(); }));
-      });
-    }
-
-    function renderAdminCatalog() {
-      const tbody = document.getElementById('adm-catalog-body');
-      const catalog = window.MHASMIC_CATALOG && window.MHASMIC_CATALOG.getAll ? window.MHASMIC_CATALOG.getAll() : [];
-      const lowStockCount = catalog.filter(i => i.status === 'available' && Number(i.remaining) <= 12).length;
-      const lowEl = document.getElementById('adm-stat-lowstock');
-      if (lowEl) lowEl.textContent = String(lowStockCount);
-      if (!tbody) return;
-
-      tbody.innerHTML = catalog.map(item => `
-        <tr data-prod-id="${escHtml(item.id)}">
-          <td><strong>${escHtml(item.name)}</strong><br /><small>${escHtml(item.edition)} · ${escHtml(item.wood)}</small></td>
-          <td>
-            <input type="number" min="1000" step="500" class="checkout-input adm-num-input adm-price-inp" value="${Number(item.price) || 0}" aria-label="Price for ${escHtml(item.name)}" />
-          </td>
-          <td>
-            <input type="number" min="0" max="500" class="checkout-input adm-num-input adm-stock-inp" value="${Number(item.remaining) || 0}" aria-label="Stock for ${escHtml(item.name)}" />
-          </td>
-          <td>
-            <select class="checkout-input checkout-select adm-mini-select adm-prod-status">
-              <option value="available"${item.status === 'available' ? ' selected' : ''}>Available</option>
-              <option value="closed"${item.status === 'closed' ? ' selected' : ''}>Sold Out</option>
-              <option value="upcoming"${item.status === 'upcoming' ? ' selected' : ''}>Coming Soon</option>
-            </select>
-          </td>
-          <td>
-            <button type="button" class="btn-primary btn--small adm-save-prod-btn">Save</button>
-          </td>
-        </tr>
-      `).join('');
-
-      tbody.querySelectorAll('.adm-save-prod-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const row = btn.closest('tr');
-          const id = row.dataset.prodId;
-          const price = parseInt(row.querySelector('.adm-price-inp').value, 10) || 14500;
-          const remaining = Math.max(0, parseInt(row.querySelector('.adm-stock-inp').value, 10) || 0);
-          const status = row.querySelector('.adm-prod-status').value;
-
-          const ov = readJson(KEYS.CATALOG_OV, {});
-          ov[id] = { price, remaining, status };
-          writeJson(KEYS.CATALOG_OV, ov);
-          if (window.MHASMIC_CATALOG && window.MHASMIC_CATALOG.applyOverrides) {
-            window.MHASMIC_CATALOG.applyOverrides();
-          }
-          btn.textContent = 'Saved ✓';
-          setTimeout(() => { btn.textContent = 'Save'; renderAdminCatalog(); }, 1200);
-        });
-      });
-    }
-
-    function renderAdminPromos() {
-      const tbody = document.getElementById('adm-promos-body');
-      const form = document.getElementById('adm-promo-form');
-      if (!tbody) return;
-
-      const defaults = {
-        MHASMIC10: { code: 'MHASMIC10', rate: 0.10, label: '10% off', active: true },
-        EID10: { code: 'EID10', rate: 0.10, label: '10% off', active: true },
-        WELCOME5: { code: 'WELCOME5', rate: 0.05, label: '5% off', active: true }
-      };
-      const ov = readJson(KEYS.PROMO_OV, {});
-      const merged = { ...defaults, ...(ov && typeof ov === 'object' ? ov : {}) };
-
-      tbody.innerHTML = Object.keys(merged).map(code => {
-        const p = merged[code];
-        const active = p.active !== false;
-        return `
-          <tr>
-            <td><strong>${escHtml(code)}</strong></td>
-            <td>${Math.round((p.rate || 0) * 100)}% Discount</td>
-            <td><span class="acc-status-pill" data-tone="${active ? 'done' : 'cancelled'}">${active ? 'Active' : 'Paused'}</span></td>
-            <td>
-              <button type="button" class="btn-secondary btn--small adm-toggle-promo" data-code="${escHtml(code)}">${active ? 'Pause' : 'Activate'}</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      tbody.querySelectorAll('.adm-toggle-promo').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const code = btn.dataset.code;
-          const curOv = readJson(KEYS.PROMO_OV, {});
-          const entry = merged[code];
-          curOv[code] = { ...entry, active: entry.active === false };
-          writeJson(KEYS.PROMO_OV, curOv);
-          renderAdminPromos();
-        });
-      });
-
-      if (form && !form.dataset.bound) {
-        form.dataset.bound = '1';
-        form.addEventListener('submit', e => {
-          e.preventDefault();
-          const code = String(document.getElementById('adm-new-promo-code')?.value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-          const pct = Math.max(1, Math.min(50, parseInt(document.getElementById('adm-new-promo-pct')?.value || '10', 10)));
-          if (!code) return;
-          const curOv = readJson(KEYS.PROMO_OV, {});
-          curOv[code] = { code, rate: pct / 100, label: `${pct}% off`, active: true };
-          writeJson(KEYS.PROMO_OV, curOv);
-          form.reset();
-          renderAdminPromos();
-        });
-      }
-    }
-
-    function renderAdminCustomers() {
-      const tbody = document.getElementById('adm-customers-body');
-      if (!tbody) return;
-      const users = getUsers().filter(u => u && u.role !== 'admin');
-      const orders = readJson(KEYS.ORDERS, []);
-
-      tbody.innerHTML = users.map(u => {
-        const userEmail = String(u.email || '').toLowerCase();
-        const myOrds = Array.isArray(orders)
-          ? orders.filter(o => String(o.customer?.email || '').toLowerCase() === userEmail)
-          : [];
-        const spent = myOrds.reduce((s, o) => s + (Number(o.total) || 0), 0);
-        return `
-          <tr>
-            <td><strong>${escHtml(u.name)}</strong><br /><small>${escHtml(u.email)}</small></td>
-            <td>${escHtml(u.phone || '—')}</td>
-            <td>${escHtml(u.city || 'Chattogram')}</td>
-            <td>${myOrds.length}</td>
-            <td><strong>${formatBdt(spent)}</strong></td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function renderAdminMessages() {
-      const inqWrap = document.getElementById('adm-inquiries-list');
-      const waitWrap = document.getElementById('adm-waitlist-list');
-      const inqs = readJson(KEYS.INQUIRIES, []);
-      const waits = readJson(KEYS.WAITLIST, []);
-
-      const mInq = document.getElementById('adm-stat-inquiries');
-      if (mInq) mInq.textContent = String((Array.isArray(inqs) ? inqs.length : 0) + (Array.isArray(waits) ? waits.length : 0));
-
-      if (inqWrap) {
-        inqWrap.innerHTML = (!Array.isArray(inqs) || !inqs.length)
-          ? '<p class="adm-empty-note">No Contact or Custom Wood messages saved yet.</p>'
-          : inqs.map((q, idx) => `
-            <article class="adm-msg-card">
-              <div class="adm-msg-card__head">
-                <strong>${escHtml(q.name)} · ${escHtml(q.topicLabel || q.topic || 'General')}</strong>
-                <span>${escHtml(q.status || 'New')}</span>
-              </div>
-              <p>${escHtml(q.message)}</p>
-              <div class="adm-msg-card__foot">
-                <small>${escHtml(q.phone || '')} · ${escHtml(q.city || 'Chattogram')}${q.wood ? ' · ' + escHtml(q.wood) : ''}</small>
-                <button type="button" class="btn-secondary btn--small adm-toggle-inq" data-idx="${idx}">${q.status === 'Replied' ? 'Mark New' : 'Mark Replied'}</button>
-              </div>
-            </article>
-          `).join('');
-
-        inqWrap.querySelectorAll('.adm-toggle-inq').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const list = readJson(KEYS.INQUIRIES, []);
-            const i = parseInt(btn.dataset.idx, 10);
-            if (list[i]) {
-              list[i].status = list[i].status === 'Replied' ? 'New' : 'Replied';
-              writeJson(KEYS.INQUIRIES, list);
-              renderAdminMessages();
-            }
-          });
-        });
-      }
-
-      if (waitWrap) {
-        waitWrap.innerHTML = (!Array.isArray(waits) || !waits.length)
-          ? '<p class="adm-empty-note">No early-access signups saved yet.</p>'
-          : waits.map(w => `
-            <div class="adm-wait-row">
-              <strong>${escHtml(w.email)}</strong>
-              <small>${formatShortDate(w.requestedAt)}</small>
-            </div>
-          `).join('');
-      }
-
-      const exportBtn = document.getElementById('adm-export-waitlist');
-      if (exportBtn && !exportBtn.dataset.bound) {
-        exportBtn.dataset.bound = '1';
-        exportBtn.addEventListener('click', () => {
-          const rows = [['Email', 'Requested At']].concat((readJson(KEYS.WAITLIST, []) || []).map(w => [w.email, w.requestedAt || '']));
-          const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
-          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'mhasmic-waitlist.csv';
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-        });
-      }
-    }
-
     function renderAdmin() {
       const user = getSession();
       const isAdmin = Boolean(user && user.role === 'admin');
@@ -1230,11 +1040,9 @@
       if (isAdmin) {
         const nameEl = document.getElementById('adm-welcome-name');
         if (nameEl) nameEl.textContent = user.name;
-        renderAdminOrders();
-        renderAdminCatalog();
-        renderAdminPromos();
-        renderAdminCustomers();
-        renderAdminMessages();
+        if (window.mhasmicAdminCms && window.mhasmicAdminCms.mount) {
+          window.mhasmicAdminCms.mount();
+        }
       }
       syncNavAccountIndicators();
     }
@@ -1244,17 +1052,21 @@
 
   window.mhasmicAuth = {
     getSession,
+    getUsers,
+    saveUsers: list => writeJson(KEYS.USERS, list),
     login,
     register,
     updateProfile,
     logout,
     syncNavAccountIndicators,
-    DEMO_ACCOUNTS
+    DEMO_ACCOUNTS,
+    KEYS
   };
 
   document.addEventListener('DOMContentLoaded', () => {
     seedDemoData();
     syncNavAccountIndicators();
+    applyStorefrontCms();
     initAccountPage();
     initAdminPage();
     window.addEventListener('storage', e => {

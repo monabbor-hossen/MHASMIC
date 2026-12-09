@@ -1,0 +1,24 @@
+# MHASMIC Atelier — Apache Security & Asset Vault Rules
+Options -Indexes
+
+# Block direct HTTP access to raw 3D models, protected binaries, scripts, and internal docs
+<FilesMatch "\.(glb|gltf|obj|fbx|stl|mhm|ps1|md|log|bak)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Block direct HTTP access to vault_source and scripts directories
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(vault_source|scripts)/ - [F,L]
+</IfModule>
+
+# Security headers for served assets
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>

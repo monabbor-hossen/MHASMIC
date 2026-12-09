@@ -40,6 +40,56 @@
     let paymentMethod = 'cod';
     let mfsProvider = 'bKash';
 
+    let shippingCfg = {
+      ctgStdCost: 0,
+      ctgExpressCost: 150,
+      nationwideCost: 0,
+      freeThreshold: 0,
+      enableCod: true,
+      enableMfs: true,
+      enableCard: true
+    };
+    try {
+      const rawShip = localStorage.getItem('mhasmic_shipping_config');
+      if (rawShip) Object.assign(shippingCfg, JSON.parse(rawShip) || {});
+    } catch (e) {}
+
+    function applyShippingAndPaymentConfig() {
+      const rateMap = {
+        'ctg-standard': Number(shippingCfg.ctgStdCost) || 0,
+        'ctg-express': Number(shippingCfg.ctgExpressCost) || 0,
+        'nationwide-courier': Number(shippingCfg.nationwideCost) || 0
+      };
+      document.querySelectorAll('input[name="delivery"]').forEach(r => {
+        if (rateMap[r.value] === undefined) return;
+        const cost = rateMap[r.value];
+        r.dataset.cost = String(cost);
+        const priceEl = r.closest('.checkout-radio-card')?.querySelector('.checkout-radio-card__price');
+        if (priceEl) {
+          priceEl.textContent = cost === 0 ? 'Free' : formatBdt(cost);
+          priceEl.classList.toggle('checkout-free', cost === 0);
+        }
+        if (r.checked) shippingCost = cost;
+      });
+
+      const methodMap = {
+        cod: shippingCfg.enableCod !== false,
+        mfs: shippingCfg.enableMfs !== false,
+        card: shippingCfg.enableCard !== false
+      };
+      let firstEnabled = null;
+      document.querySelectorAll('input[name="payment"]').forEach(r => {
+        const enabled = methodMap[r.value] !== false;
+        const tabLabel = r.closest('.checkout-pay-tab');
+        if (tabLabel) tabLabel.hidden = !enabled;
+        if (enabled && !firstEnabled) firstEnabled = r;
+      });
+      if (methodMap[paymentMethod] === false && firstEnabled) {
+        firstEnabled.checked = true;
+        firstEnabled.dispatchEvent(new Event('change'));
+      }
+    }
+
     function getCart() {
       return window.mhasimicCart;
     }
@@ -94,12 +144,16 @@
         }
       }
 
+      const effectiveShipping = (shippingCfg.freeThreshold > 0 && totals.subtotal >= Number(shippingCfg.freeThreshold))
+        ? 0
+        : shippingCost;
+
       if (shipEl) {
-        shipEl.textContent = shippingCost > 0 ? formatBdt(shippingCost) : 'Free';
-        shipEl.classList.toggle('cart-summary-free', shippingCost === 0);
+        shipEl.textContent = effectiveShipping > 0 ? formatBdt(effectiveShipping) : 'Free';
+        shipEl.classList.toggle('cart-summary-free', effectiveShipping === 0);
       }
 
-      const finalTotal = Math.max(0, totals.total + shippingCost);
+      const finalTotal = Math.max(0, totals.total + effectiveShipping);
       if (totalEl) totalEl.textContent = formatBdt(finalTotal);
     }
 
@@ -116,7 +170,8 @@
       document.querySelectorAll('.checkout-radio-card').forEach(card => {
         card.classList.toggle('is-selected', card.contains(targetRadio));
       });
-      renderCheckoutSummary();
+      applyShippingAndPaymentConfig();
+    renderCheckoutSummary();
     }
     if (zoneSelect) {
       zoneSelect.addEventListener('change', () => {
@@ -151,7 +206,8 @@
         document.querySelectorAll('.checkout-radio-card').forEach(card => {
           card.classList.toggle('is-selected', card.contains(radio));
         });
-        renderCheckoutSummary();
+        applyShippingAndPaymentConfig();
+    renderCheckoutSummary();
       });
     });
 
@@ -238,7 +294,8 @@
         promoFeedback.textContent = res.message;
         promoFeedback.dataset.tone = res.ok ? 'success' : 'error';
       }
-      renderCheckoutSummary();
+      applyShippingAndPaymentConfig();
+    renderCheckoutSummary();
     }
 
     if (promoApply) {
@@ -261,7 +318,8 @@
           promoFeedback.textContent = 'Promo code removed.';
           promoFeedback.dataset.tone = '';
         }
-        renderCheckoutSummary();
+        applyShippingAndPaymentConfig();
+    renderCheckoutSummary();
       });
     }
 
@@ -276,7 +334,8 @@
       const origRender = cartOnInit.render.bind(cartOnInit);
       cartOnInit.render = function () {
         origRender();
-        renderCheckoutSummary();
+        applyShippingAndPaymentConfig();
+    renderCheckoutSummary();
       };
     }
 
@@ -420,6 +479,7 @@
       }
     } catch (e) {}
 
+    applyShippingAndPaymentConfig();
     renderCheckoutSummary();
   }
 

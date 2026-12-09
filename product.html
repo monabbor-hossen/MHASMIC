@@ -537,7 +537,7 @@
           <!-- LEFT COLUMN: 3D Stage & Visuals -->
           <div class="product-visuals">
             <div class="product-stage" id="product-3d-stage">
-              <!-- Three.js Canvas running the GLB model -->
+              <!-- Protected Three.js Canvas Stage -->
               <canvas id="hero-canvas" aria-label="Interactive 3D View of Lumina Sahara Cellular Wave Lamp standing on wood table"></canvas>
 
               <!-- Controls overlay -->
@@ -1010,6 +1010,9 @@
       if (window.MHASMIC_CATALOG) {
         const item = window.MHASMIC_CATALOG.getById(prodId) || window.MHASMIC_CATALOG['lumina-sahara'];
         if (item) {
+          if (item.modelId && item.modelId !== 'lumina-sahara' && window.MhasmicAtelier) {
+            window.MhasmicAtelier.loadModel(item.modelId);
+          }
           document.title = `${item.name} · ${item.subtitle} | MHASMIC Atelier`;
 
           const bcEl = document.getElementById('product-breadcrumb-current');
@@ -1186,9 +1189,9 @@
           isExploded = !isExploded;
           explodeBtn.classList.toggle('is-active', isExploded);
           explodeBtn.textContent = isExploded ? 'Close View' : 'Inside View';
-          if (window.mhasimicScene) {
-            if (isExploded) window.mhasimicScene.explodeShade();
-            else window.mhasimicScene.collapseShade();
+          if (window.MhasmicAtelier) {
+            if (isExploded) window.MhasmicAtelier.explode();
+            else window.MhasmicAtelier.collapse();
           }
         });
       }
@@ -1198,11 +1201,12 @@
       let lampIsOn = true;
       if (lampToggle) {
         const triggerLampToggle = () => {
-          lampIsOn = window.mhasimicScene ? !window.mhasimicScene.isLampOn : !lampIsOn;
+          const st = window.MhasmicAtelier ? window.MhasmicAtelier.getState() : null;
+          lampIsOn = (st && st.ready) ? !st.isLampOn : !lampIsOn;
           document.body.classList.toggle('lamp-on', lampIsOn);
           document.documentElement.classList.toggle('lamp-on', lampIsOn);
-          if (window.mhasimicScene) {
-            window.mhasimicScene.toggleLampLight(lampIsOn);
+          if (window.MhasmicAtelier) {
+            window.MhasmicAtelier.toggleLamp(lampIsOn);
           }
         };
         lampToggle.addEventListener('click', triggerLampToggle);
@@ -1217,8 +1221,8 @@
       const brightnessTouchBtn = document.getElementById('product-brightness-touch');
       if (brightnessTouchBtn) {
         brightnessTouchBtn.addEventListener('click', () => {
-          if (window.mhasimicScene && window.mhasimicScene.cycleBrightness) {
-            window.mhasimicScene.cycleBrightness();
+          if (window.MhasmicAtelier) {
+            window.MhasmicAtelier.cycleBrightness();
           }
         });
       }
@@ -1226,8 +1230,8 @@
       document.querySelectorAll('.brightness-step-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const val = parseFloat(btn.dataset.brightness);
-          if (window.mhasimicScene && window.mhasimicScene.setBrightness && !isNaN(val)) {
-            window.mhasimicScene.setBrightness(val);
+          if (window.MhasmicAtelier && !isNaN(val)) {
+            window.MhasmicAtelier.setBrightness(val);
           }
         });
       });
@@ -1253,13 +1257,14 @@
             viewHintEl.textContent = viewHints[view];
           }
 
-          if (window.mhasimicScene && window.mhasimicScene.focusView) {
-            window.mhasimicScene.focusView(view);
+          if (window.MhasmicAtelier) {
+            window.MhasmicAtelier.focusView(view);
           }
 
           if (view === 'sensor') {
-            if (window.mhasimicScene && !window.mhasimicScene.isLampOn) {
-              window.mhasimicScene.toggleLampLight(true);
+            const st = window.MhasmicAtelier ? window.MhasmicAtelier.getState() : null;
+            if (window.MhasmicAtelier && st && !st.isLampOn) {
+              window.MhasmicAtelier.toggleLamp(true);
             }
             if (spectrumPanelEl) {
               spectrumPanelEl.classList.remove('is-highlighted');

@@ -1,9 +1,9 @@
 /**
  * three-scene.js — mhasmic Luxury 3D Lamp Engine
- * Interactive WebGL viewer featuring the Lumina Sahara Cellular Wave Lamp GLB.
+ * Interactive WebGL viewer featuring the Lumina Sahara Cellular Wave Lamp.
  *
  * Capabilities:
- * - GLTF/GLB loading of assets/lumina_sahara_cellular_wave_full_lamp.glb
+ * - Protected encrypted MHM2/MHMT in-memory binary loading & WebGL parsing
  * - Exploded view animation lifting the cellular wave shade from the turned wood pedestal
  * - Capacitive lamp illumination toggle (2200K amber glow + theme shift)
  * - Damped OrbitControls (rotate, pan, zoom) with auto-rotate
@@ -13,7 +13,365 @@
  * - Full 6-color illumination spectrum (Amber, Crimson, Rose, Azure, Gold, Emerald)
  */
 
-'use strict';
+(function (global, THREE) {
+  'use strict';
+
+  // Remove public Three.js global immediately so external console scripts cannot inspect or export meshes
+  if (typeof global !== 'undefined') {
+    try { delete global.THREE; } catch (e) { global.THREE = undefined; }
+  }
+
+  /* ─────────────────────────────────────────────
+     IN-MEMORY ASSET DECRYPTION & INTEGRITY ENGINE
+     (Pure JS SHA-256 + RFC 8439 ChaCha20, zero external dependencies)
+     ───────────────────────────────────────────── */
+  const SHA256_K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ]);
+
+  function rotr32(v, n) {
+    return (v >>> n) | (v << (32 - n));
+  }
+
+  function rotl32(v, n) {
+    return ((v << n) | (v >>> (32 - n))) >>> 0;
+  }
+
+  function sha256Bytes(data) {
+    const len = data.length;
+    const bitLenHi = Math.floor(len / 0x20000000);
+    const bitLenLo = (len << 3) >>> 0;
+    const paddedLen = ((len + 9 + 63) & ~63);
+    const buf = new Uint8Array(paddedLen);
+    buf.set(data, 0);
+    buf[len] = 0x80;
+    buf[paddedLen - 8] = (bitLenHi >>> 24) & 0xff;
+    buf[paddedLen - 7] = (bitLenHi >>> 16) & 0xff;
+    buf[paddedLen - 6] = (bitLenHi >>> 8) & 0xff;
+    buf[paddedLen - 5] = bitLenHi & 0xff;
+    buf[paddedLen - 4] = (bitLenLo >>> 24) & 0xff;
+    buf[paddedLen - 3] = (bitLenLo >>> 16) & 0xff;
+    buf[paddedLen - 2] = (bitLenLo >>> 8) & 0xff;
+    buf[paddedLen - 1] = bitLenLo & 0xff;
+
+    const H = new Uint32Array([
+      0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+      0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+    ]);
+    const W = new Uint32Array(64);
+
+    for (let offset = 0; offset < paddedLen; offset += 64) {
+      for (let i = 0; i < 16; i++) {
+        const j = offset + i * 4;
+        W[i] = ((buf[j] << 24) | (buf[j + 1] << 16) | (buf[j + 2] << 8) | buf[j + 3]) >>> 0;
+      }
+      for (let i = 16; i < 64; i++) {
+        const w15 = W[i - 15];
+        const w2 = W[i - 2];
+        const s0 = (rotr32(w15, 7) ^ rotr32(w15, 18) ^ (w15 >>> 3)) >>> 0;
+        const s1 = (rotr32(w2, 17) ^ rotr32(w2, 19) ^ (w2 >>> 10)) >>> 0;
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+      }
+
+      let a = H[0], b = H[1], c = H[2], d = H[3];
+      let e = H[4], f = H[5], g = H[6], h = H[7];
+
+      for (let i = 0; i < 64; i++) {
+        const S1 = (rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25)) >>> 0;
+        const ch = ((e & f) ^ ((~e) & g)) >>> 0;
+        const temp1 = (h + S1 + ch + SHA256_K[i] + W[i]) >>> 0;
+        const S0 = (rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22)) >>> 0;
+        const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+        const temp2 = (S0 + maj) >>> 0;
+
+        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+      }
+
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+      H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+      H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+
+    const digest = new Uint8Array(32);
+    for (let i = 0; i < 8; i++) {
+      digest[i * 4]     = (H[i] >>> 24) & 0xff;
+      digest[i * 4 + 1] = (H[i] >>> 16) & 0xff;
+      digest[i * 4 + 2] = (H[i] >>> 8) & 0xff;
+      digest[i * 4 + 3] = H[i] & 0xff;
+    }
+    buf.fill(0);
+    W.fill(0);
+    H.fill(0);
+    return digest;
+  }
+
+  function readUInt32LE(b, o) {
+    return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
+  }
+
+  function chacha20Transform(key, nonce, initialCounter, input) {
+    const state = new Uint32Array(16);
+    state[0] = 0x61707865;
+    state[1] = 0x3320646e;
+    state[2] = 0x79622d32;
+    state[3] = 0x6b206574;
+    for (let i = 0; i < 8; i++) state[4 + i] = readUInt32LE(key, i * 4);
+    state[13] = readUInt32LE(nonce, 0);
+    state[14] = readUInt32LE(nonce, 4);
+    state[15] = readUInt32LE(nonce, 8);
+
+    const work = new Uint32Array(16);
+    const keystream = new Uint8Array(64);
+    const len = input.length;
+    const output = new Uint8Array(len);
+    let counter = initialCounter >>> 0;
+    let pos = 0;
+
+    while (pos < len) {
+      state[12] = counter;
+      work.set(state);
+
+      for (let r = 0; r < 10; r++) {
+        // Column rounds
+        work[0]  = (work[0]  + work[4])  >>> 0; work[12] = rotl32(work[12] ^ work[0],  16);
+        work[8]  = (work[8]  + work[12]) >>> 0; work[4]  = rotl32(work[4]  ^ work[8],  12);
+        work[0]  = (work[0]  + work[4])  >>> 0; work[12] = rotl32(work[12] ^ work[0],   8);
+        work[8]  = (work[8]  + work[12]) >>> 0; work[4]  = rotl32(work[4]  ^ work[8],   7);
+
+        work[1]  = (work[1]  + work[5])  >>> 0; work[13] = rotl32(work[13] ^ work[1],  16);
+        work[9]  = (work[9]  + work[13]) >>> 0; work[5]  = rotl32(work[5]  ^ work[9],  12);
+        work[1]  = (work[1]  + work[5])  >>> 0; work[13] = rotl32(work[13] ^ work[1],   8);
+        work[9]  = (work[9]  + work[13]) >>> 0; work[5]  = rotl32(work[5]  ^ work[9],   7);
+
+        work[2]  = (work[2]  + work[6])  >>> 0; work[14] = rotl32(work[14] ^ work[2],  16);
+        work[10] = (work[10] + work[14]) >>> 0; work[6]  = rotl32(work[6]  ^ work[10], 12);
+        work[2]  = (work[2]  + work[6])  >>> 0; work[14] = rotl32(work[14] ^ work[2],   8);
+        work[10] = (work[10] + work[14]) >>> 0; work[6]  = rotl32(work[6]  ^ work[10],  7);
+
+        work[3]  = (work[3]  + work[7])  >>> 0; work[15] = rotl32(work[15] ^ work[3],  16);
+        work[11] = (work[11] + work[15]) >>> 0; work[7]  = rotl32(work[7]  ^ work[11], 12);
+        work[3]  = (work[3]  + work[7])  >>> 0; work[15] = rotl32(work[15] ^ work[3],   8);
+        work[11] = (work[11] + work[15]) >>> 0; work[7]  = rotl32(work[7]  ^ work[11],  7);
+
+        // Diagonal rounds
+        work[0]  = (work[0]  + work[5])  >>> 0; work[15] = rotl32(work[15] ^ work[0],  16);
+        work[10] = (work[10] + work[15]) >>> 0; work[5]  = rotl32(work[5]  ^ work[10], 12);
+        work[0]  = (work[0]  + work[5])  >>> 0; work[15] = rotl32(work[15] ^ work[0],   8);
+        work[10] = (work[10] + work[15]) >>> 0; work[5]  = rotl32(work[5]  ^ work[10],  7);
+
+        work[1]  = (work[1]  + work[6])  >>> 0; work[12] = rotl32(work[12] ^ work[1],  16);
+        work[11] = (work[11] + work[12]) >>> 0; work[6]  = rotl32(work[6]  ^ work[11], 12);
+        work[1]  = (work[1]  + work[6])  >>> 0; work[12] = rotl32(work[12] ^ work[1],   8);
+        work[11] = (work[11] + work[12]) >>> 0; work[6]  = rotl32(work[6]  ^ work[11],  7);
+
+        work[2]  = (work[2]  + work[7])  >>> 0; work[13] = rotl32(work[13] ^ work[2],  16);
+        work[8]  = (work[8]  + work[13]) >>> 0; work[7]  = rotl32(work[7]  ^ work[8],  12);
+        work[2]  = (work[2]  + work[7])  >>> 0; work[13] = rotl32(work[13] ^ work[2],   8);
+        work[8]  = (work[8]  + work[13]) >>> 0; work[7]  = rotl32(work[7]  ^ work[8],   7);
+
+        work[3]  = (work[3]  + work[4])  >>> 0; work[14] = rotl32(work[14] ^ work[3],  16);
+        work[9]  = (work[9]  + work[14]) >>> 0; work[4]  = rotl32(work[4]  ^ work[9],  12);
+        work[3]  = (work[3]  + work[4])  >>> 0; work[14] = rotl32(work[14] ^ work[3],   8);
+        work[9]  = (work[9]  + work[14]) >>> 0; work[4]  = rotl32(work[4]  ^ work[9],   7);
+      }
+
+      for (let i = 0; i < 16; i++) {
+        const s = (work[i] + state[i]) >>> 0;
+        keystream[i * 4]     = s & 0xff;
+        keystream[i * 4 + 1] = (s >>> 8) & 0xff;
+        keystream[i * 4 + 2] = (s >>> 16) & 0xff;
+        keystream[i * 4 + 3] = (s >>> 24) & 0xff;
+      }
+
+      const blockLen = Math.min(64, len - pos);
+      for (let j = 0; j < blockLen; j++) {
+        output[pos + j] = input[pos + j] ^ keystream[j];
+      }
+      pos += blockLen;
+      counter = (counter + 1) >>> 0;
+    }
+
+    state.fill(0);
+    work.fill(0);
+    keystream.fill(0);
+    return output;
+  }
+
+  function getVaultKeyBytes() {
+    const sA = [0x9E,0x3A,0xF1,0x14,0xC7,0x62,0x8B,0x05,0xD4,0x79,0x2E,0xA8,0x51,0xE3,0x1F,0x6C];
+    const sB = [0x47,0xB9,0x0A,0xD2,0x85,0x3E,0xF6,0x71,0x18,0xCA,0x53,0x94,0xE0,0x2D,0x67,0xAF];
+    const sC = [0xB1,0x0E,0x64,0x98,0x23,0xDC,0x4B,0x87,0xF5,0x19,0x72,0xA3,0x5E,0xC0,0x38,0xD6];
+    const raw = new Uint8Array(48);
+    for (let i = 0; i < 16; i++) {
+      raw[i]      = sA[i] ^ 0x5A;
+      raw[16 + i] = (sB[i] + 0x1D) & 0xFF;
+      raw[32 + i] = sC[i] ^ sA[15 - i];
+    }
+    const key = sha256Bytes(raw);
+    raw.fill(0);
+    return key;
+  }
+
+  function getTransportSeedHex() {
+    const a = [0x6D,0x38,0x91,0xC4,0x2F,0x7A,0x05,0xE2,0x5B,0x94,0x1E,0xD3,0x4A,0x80,0xF7,0x29];
+    const b = [0xA1,0x5C,0x0E,0x73,0xB8,0x42,0x9D,0x16,0x6F,0xC0,0x35,0x8A,0xE4,0x19,0x77,0xD1];
+    let hex = '';
+    for (let i = 0; i < 16; i++) {
+      const x = (a[i] ^ 0x3C).toString(16).padStart(2, '0');
+      const y = ((b[i] + 0x27) & 0xFF).toString(16).padStart(2, '0');
+      hex += x + y;
+    }
+    return hex;
+  }
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') {
+      return new TextEncoder().encode(str);
+    }
+    const out = new Uint8Array(str.length);
+    for (let i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xff;
+    return out;
+  }
+
+  function resolveVaultModelSlug(inputKey) {
+    const raw = String(inputKey || '').trim();
+    if (!raw || raw.includes('lumina_sahara') || raw === 'lumina-sahara' || raw === 'meridian-arc') {
+      return { id: 'lumina-sahara', fallbackFile: 'assets/vault/lumina_sahara.mhm' };
+    }
+    const clean = raw.replace(/^vault:\/\//i, '').replace(/^assets\/(?:vault\/)?/i, '').replace(/\.(glb|mhm)$/i, '').toLowerCase();
+    const safeSlug = clean.replace(/[^a-z0-9_-]/g, '');
+    if (!safeSlug) {
+      return { id: 'lumina-sahara', fallbackFile: 'assets/vault/lumina_sahara.mhm' };
+    }
+    return {
+      id: safeSlug,
+      fallbackFile: 'assets/vault/' + safeSlug.replace(/-/g, '_') + '.mhm'
+    };
+  }
+
+  function decryptMhm2ToGlbBuffer(mhmBytes) {
+    if (!(mhmBytes instanceof Uint8Array) || mhmBytes.length < 54) {
+      throw new Error('Protected vault stream truncated');
+    }
+    if (mhmBytes[0] !== 0x4D || mhmBytes[1] !== 0x48 || mhmBytes[2] !== 0x4D || mhmBytes[3] !== 0x32 || mhmBytes[4] !== 2) {
+      throw new Error('Invalid vault container header');
+    }
+
+    const nonce = mhmBytes.slice(6, 18);
+    const origSize = readUInt32LE(mhmBytes, 18);
+    const expectedDigest = mhmBytes.slice(22, 54);
+    const cipherSlice = mhmBytes.subarray(54);
+
+    if (cipherSlice.length !== origSize) {
+      throw new Error('Vault length check failed');
+    }
+
+    const vaultKey = getVaultKeyBytes();
+    const plain = chacha20Transform(vaultKey, nonce, 1, cipherSlice);
+    vaultKey.fill(0);
+    nonce.fill(0);
+    mhmBytes.fill(0);
+
+    const actualDigest = sha256Bytes(plain);
+    let diff = 0;
+    for (let i = 0; i < 32; i++) diff |= actualDigest[i] ^ expectedDigest[i];
+    actualDigest.fill(0);
+    expectedDigest.fill(0);
+    if (diff !== 0) {
+      plain.fill(0);
+      throw new Error('Vault integrity check failed');
+    }
+
+    if (plain.length < 12 || plain[0] !== 0x67 || plain[1] !== 0x6C || plain[2] !== 0x54 || plain[3] !== 0x46) {
+      plain.fill(0);
+      throw new Error('Decoded payload verification failed');
+    }
+
+    return plain.buffer;
+  }
+
+  function unwrapMhmtFrame(frameBytes, token, salt) {
+    if (!(frameBytes instanceof Uint8Array) || frameBytes.length < 70) {
+      throw new Error('Transport frame truncated');
+    }
+    if (frameBytes[0] !== 0x4D || frameBytes[1] !== 0x48 || frameBytes[2] !== 0x4D || frameBytes[3] !== 0x54) {
+      throw new Error('Invalid transport frame header');
+    }
+    const tNonce = frameBytes.subarray(4, 16);
+    const cipher = frameBytes.subarray(16);
+    const keyInput = utf8Bytes(token + ':' + salt + ':' + getTransportSeedHex());
+    const tKey = sha256Bytes(keyInput);
+    keyInput.fill(0);
+    const mhmBytes = chacha20Transform(tKey, tNonce, 1, cipher);
+    tKey.fill(0);
+    frameBytes.fill(0);
+    return mhmBytes;
+  }
+
+  async function fetchProtectedModelBuffer(modelKey) {
+    const spec = resolveVaultModelSlug(modelKey);
+
+    try {
+      const hsRes = await fetch('api/model.php?action=handshake', {
+        method: 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Mhasmic-Client': '1'
+        },
+        body: JSON.stringify({ id: spec.id })
+      });
+
+      const hsType = (hsRes.headers.get('content-type') || '').toLowerCase();
+      if (hsRes.ok && hsType.includes('application/json')) {
+        const hsData = await hsRes.json();
+        if (hsData && hsData.ok && hsData.token && hsData.salt) {
+          const stRes = await fetch('api/model.php?action=stream', {
+            method: 'POST',
+            credentials: 'same-origin',
+            cache: 'no-store',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Mhasmic-Client': '1'
+            },
+            body: JSON.stringify({
+              id: spec.id,
+              token: hsData.token,
+              salt: hsData.salt
+            })
+          });
+          if (!stRes.ok) {
+            throw new Error('Stream rejected (' + stRes.status + ')');
+          }
+          const frameBuf = await stRes.arrayBuffer();
+          const mhmBytes = unwrapMhmtFrame(new Uint8Array(frameBuf), hsData.token, hsData.salt);
+          return decryptMhm2ToGlbBuffer(mhmBytes);
+        }
+      }
+    } catch (gatewayErr) {
+      // Fall through to encrypted static MHM2 fallback when PHP gateway is unavailable
+    }
+
+    const fbRes = await fetch(spec.fallbackFile, {
+      credentials: 'same-origin',
+      cache: 'no-store'
+    });
+    if (!fbRes.ok) {
+      throw new Error('Encrypted sculpture unavailable (' + fbRes.status + ')');
+    }
+    const mhmBuf = await fbRes.arrayBuffer();
+    return decryptMhm2ToGlbBuffer(new Uint8Array(mhmBuf));
+  }
 
 class MhasmicScene {
   constructor(canvasId = 'hero-canvas', options = {}) {
@@ -252,6 +610,11 @@ class MhasmicScene {
       console.warn(`[mhasmic] Canvas #${this.canvasId} not found in DOM`);
       return;
     }
+    this.canvas.style.userSelect = 'none';
+    this.canvas.style.webkitUserSelect = 'none';
+    this.canvas.setAttribute('draggable', 'false');
+    this.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    this.canvas.addEventListener('dragstart', (e) => e.preventDefault());
   }
 
   /* ── Renderer ── */
@@ -356,8 +719,8 @@ class MhasmicScene {
   }
 
   /* ─────────────────────────────────────────────
-     LOAD 3D GLB LAMP MODEL
-     Supports dynamic model loading for multiple lamp designs
+     LOAD PROTECTED 3D SCULPTURE
+     Streams encrypted binary payload and parses in memory
      ───────────────────────────────────────────── */
   loadLampModel(customPath) {
     if (this.lampGroup) {
@@ -366,8 +729,7 @@ class MhasmicScene {
     this.lampGroup = new THREE.Group();
     this.scene.add(this.lampGroup);
 
-    const defaultPath = 'assets/lumina_sahara_cellular_wave_full_lamp.glb';
-    const modelPath = customPath || (this.canvas && this.canvas.dataset.model) || defaultPath;
+    const modelKey = customPath || (this.canvas && this.canvas.dataset.model) || 'lumina-sahara';
 
     // Check if custom zoom distance is calibrated on canvas
     if (this.canvas && this.canvas.dataset.zoom) {
@@ -379,167 +741,178 @@ class MhasmicScene {
     }
 
     if (typeof THREE.GLTFLoader !== 'undefined') {
-      const loader = new THREE.GLTFLoader();
+      fetchProtectedModelBuffer(modelKey)
+        .then((glbBuffer) => {
+          const loader = new THREE.GLTFLoader();
+          const wipeBuffer = () => {
+            try { new Uint8Array(glbBuffer).fill(0); } catch (e) {}
+          };
 
-      loader.load(
-        modelPath,
-        (gltf) => {
-          const model = gltf.scene;
-          this.isGLBLoaded = true;
+          loader.parse(
+            glbBuffer,
+            '',
+            (gltf) => {
+              wipeBuffer();
+              const model = gltf.scene;
+              this.isGLBLoaded = true;
 
-          // Search and isolate architectural nodes
-          this.shadeGroup = null;
-          this.baseGroup = null;
+              // Search and isolate architectural nodes
+              this.shadeGroup = null;
+              this.baseGroup = null;
 
-          model.traverse((child) => {
-            if (child.isMesh) {
-              child.castShadow = true;
-              child.receiveShadow = true;
+              model.traverse((child) => {
+                if (child.userData) child.userData = {};
+                if (child.isMesh) {
+                  child.castShadow = true;
+                  child.receiveShadow = true;
 
-              // Polish materials for luxury lighting
-              if (child.material) {
-                child.material.roughness = Math.max(child.material.roughness, 0.25);
-                child.material.envMapIntensity = 1.0;
-                child.material.needsUpdate = true;
-              }
-            }
-
-            // Node matching
-            if (child.name === 'Lamp_Shade_Lower_Or_Full') {
-              this.shadeGroup = child;
-              this.shadeOriginalY = child.position.y;
-            } else if (child.name === 'Lamp_Pedestal_Stand_And_Bulb') {
-              this.baseGroup = child;
-            }
-          });
-
-          // Fallback if shade node not named explicitly
-          if (!this.shadeGroup && model.children.length > 0) {
-            this.shadeGroup = model.children[0];
-            this.shadeOriginalY = this.shadeGroup.position.y;
-          }
-
-          // Isolate shade meshes and apply realistic translucent cellular wave material
-          this.shadeMeshes = [];
-          const activeColor = this.lampColors[this.currentColorKey] || this.lampColors.amber;
-          const shadeTex = this._getShadeGlowTexture(this.currentColorKey);
-
-          if (this.shadeGroup) {
-            this.shadeGroup.traverse((child) => {
-              if (child.isMesh && child.geometry) {
-                // Generate cylindrical UV mapping for physical vertical light gradient
-                if (!child.geometry.attributes.uv) {
-                  const pos = child.geometry.attributes.position;
-                  let minY = Infinity, maxY = -Infinity;
-                  for (let i = 0; i < pos.count; i++) {
-                    const y = pos.getY(i);
-                    if (y < minY) minY = y;
-                    if (y > maxY) maxY = y;
+                  // Polish materials for luxury lighting
+                  if (child.material) {
+                    child.material.roughness = Math.max(child.material.roughness, 0.25);
+                    child.material.envMapIntensity = 1.0;
+                    child.material.needsUpdate = true;
                   }
-                  const rangeY = (maxY - minY) || 1;
-                  const uvs = new Float32Array(pos.count * 2);
-                  for (let i = 0; i < pos.count; i++) {
-                    const x = pos.getX(i);
-                    const y = pos.getY(i);
-                    const z = pos.getZ(i);
-                    const u = Math.atan2(z, x) / (2 * Math.PI) + 0.5;
-                    const v = (y - minY) / rangeY;
-                    uvs[i * 2] = u;
-                    uvs[i * 2 + 1] = v;
-                  }
-                  child.geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
                 }
 
-                // Hyper-realistic translucent cellular wave material (bright luminous glow + sharp 3D pattern)
-                const litTint = new THREE.Color(0xEFE1D0).lerp(new THREE.Color(activeColor.baseColorHex), 0.28);
-                child.material = new THREE.MeshStandardMaterial({
-                  color: this.isLampOn ? litTint : new THREE.Color(0xF4EFE6),
-                  roughness: this.isLampOn ? 0.50 : 0.65,
-                  metalness: 0.02,
-                  emissive: new THREE.Color(0xFFFFFF),
-                  emissiveMap: shadeTex,
-                  emissiveIntensity: this.isLampOn ? 1.02 : 0,
-                  side: THREE.DoubleSide
+                // Node matching
+                if (child.name === 'Lamp_Shade_Lower_Or_Full') {
+                  this.shadeGroup = child;
+                  this.shadeOriginalY = child.position.y;
+                } else if (child.name === 'Lamp_Pedestal_Stand_And_Bulb') {
+                  this.baseGroup = child;
+                }
+              });
+
+              // Fallback if shade node not named explicitly
+              if (!this.shadeGroup && model.children.length > 0) {
+                this.shadeGroup = model.children[0];
+                this.shadeOriginalY = this.shadeGroup.position.y;
+              }
+
+              // Isolate shade meshes and apply realistic translucent cellular wave material
+              this.shadeMeshes = [];
+              const activeColor = this.lampColors[this.currentColorKey] || this.lampColors.amber;
+              const shadeTex = this._getShadeGlowTexture(this.currentColorKey);
+
+              if (this.shadeGroup) {
+                this.shadeGroup.traverse((child) => {
+                  if (child.isMesh && child.geometry) {
+                    // Generate cylindrical UV mapping for physical vertical light gradient
+                    if (!child.geometry.attributes.uv) {
+                      const pos = child.geometry.attributes.position;
+                      let minY = Infinity, maxY = -Infinity;
+                      for (let i = 0; i < pos.count; i++) {
+                        const y = pos.getY(i);
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                      }
+                      const rangeY = (maxY - minY) || 1;
+                      const uvs = new Float32Array(pos.count * 2);
+                      for (let i = 0; i < pos.count; i++) {
+                        const x = pos.getX(i);
+                        const y = pos.getY(i);
+                        const z = pos.getZ(i);
+                        const u = Math.atan2(z, x) / (2 * Math.PI) + 0.5;
+                        const v = (y - minY) / rangeY;
+                        uvs[i * 2] = u;
+                        uvs[i * 2 + 1] = v;
+                      }
+                      child.geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+                    }
+
+                    // Hyper-realistic translucent cellular wave material (bright luminous glow + sharp 3D pattern)
+                    const litTint = new THREE.Color(0xEFE1D0).lerp(new THREE.Color(activeColor.baseColorHex), 0.28);
+                    child.material = new THREE.MeshStandardMaterial({
+                      color: this.isLampOn ? litTint : new THREE.Color(0xF4EFE6),
+                      roughness: this.isLampOn ? 0.50 : 0.65,
+                      metalness: 0.02,
+                      emissive: new THREE.Color(0xFFFFFF),
+                      emissiveMap: shadeTex,
+                      emissiveIntensity: this.isLampOn ? 1.02 : 0,
+                      side: THREE.DoubleSide
+                    });
+                    child.material.needsUpdate = true;
+                    this.shadeMeshes.push(child);
+                  }
                 });
-                child.material.needsUpdate = true;
-                this.shadeMeshes.push(child);
               }
-            });
-          }
 
-          // Search base group for bulb node and polish brass/wood materials
-          this.bulbMeshes = [];
-          if (this.baseGroup) {
-            this.baseGroup.traverse((child) => {
-              if (child.isMesh && child.material) {
-                const c = child.material.color;
-                const isBulb = child.name.toLowerCase().includes('bulb') ||
-                  (c && c.r > 0.95 && c.g > 0.60 && c.g < 0.72 && c.b > 0.30 && c.b < 0.40);
-                if (isBulb) {
-                  child.material = child.material.clone();
-                  child.material.emissive = new THREE.Color(activeColor.hex);
-                  child.material.emissiveIntensity = this.isLampOn ? 2.0 : 0;
-                  this.bulbMeshes.push(child);
-                } else if (c && c.r > 0.8 && c.g > 0.65 && c.b < 0.3) {
-                  // Polished artisan brass collar & fittings
-                  child.material = child.material.clone();
-                  child.material.metalness = 0.92;
-                  child.material.roughness = 0.20;
-                  child.material.envMapIntensity = 1.2;
-                } else if (c && c.r < 0.2 && c.g < 0.1) {
-                  // Dark turned American walnut wood stem
-                  child.material = child.material.clone();
-                  child.material.metalness = 0.04;
-                  child.material.roughness = 0.60;
-                }
+              // Search base group for bulb node and polish brass/wood materials
+              this.bulbMeshes = [];
+              if (this.baseGroup) {
+                this.baseGroup.traverse((child) => {
+                  if (child.isMesh && child.material) {
+                    const c = child.material.color;
+                    const isBulb = child.name.toLowerCase().includes('bulb') ||
+                      (c && c.r > 0.95 && c.g > 0.60 && c.g < 0.72 && c.b > 0.30 && c.b < 0.40);
+                    if (isBulb) {
+                      child.material = child.material.clone();
+                      child.material.emissive = new THREE.Color(activeColor.hex);
+                      child.material.emissiveIntensity = this.isLampOn ? 2.0 : 0;
+                      this.bulbMeshes.push(child);
+                    } else if (c && c.r > 0.8 && c.g > 0.65 && c.b < 0.3) {
+                      // Polished artisan brass collar & fittings
+                      child.material = child.material.clone();
+                      child.material.metalness = 0.92;
+                      child.material.roughness = 0.20;
+                      child.material.envMapIntensity = 1.2;
+                    } else if (c && c.r < 0.2 && c.g < 0.1) {
+                      // Dark turned American walnut wood stem
+                      child.material = child.material.clone();
+                      child.material.metalness = 0.04;
+                      child.material.roughness = 0.60;
+                    }
+                  }
+                });
               }
-            });
-          }
 
-          // 1. Pre-scale model to target ~1.75 units world height (large sculptural presence inside canvas)
-          const rawBbox = new THREE.Box3().setFromObject(model);
-          const rawSize = rawBbox.getSize(new THREE.Vector3());
-          const maxDim = Math.max(rawSize.x, rawSize.y, rawSize.z) || 1;
-          this.modelScaleFactor = 1.75 / maxDim;
-          model.scale.setScalar(this.modelScaleFactor);
+              // 1. Pre-scale model to target ~1.75 units world height (large sculptural presence inside canvas)
+              const rawBbox = new THREE.Box3().setFromObject(model);
+              const rawSize = rawBbox.getSize(new THREE.Vector3());
+              const maxDim = Math.max(rawSize.x, rawSize.y, rawSize.z) || 1;
+              this.modelScaleFactor = 1.75 / maxDim;
+              model.scale.setScalar(this.modelScaleFactor);
 
-          // 2. Center model so its center sits at (0, 0, 0)
-          const scaledBbox = new THREE.Box3().setFromObject(model);
-          const scaledCenter = scaledBbox.getCenter(new THREE.Vector3());
-          model.position.x = -scaledCenter.x;
-          model.position.y = -scaledCenter.y;
-          model.position.z = -scaledCenter.z;
+              // 2. Center model so its center sits at (0, 0, 0)
+              const scaledBbox = new THREE.Box3().setFromObject(model);
+              const scaledCenter = scaledBbox.getCenter(new THREE.Vector3());
+              model.position.x = -scaledCenter.x;
+              model.position.y = -scaledCenter.y;
+              model.position.z = -scaledCenter.z;
 
-          this.lampGroup.add(model);
+              this.lampGroup.add(model);
 
-          // Compute final bounding box for light placement and table building
-          const finalBbox = new THREE.Box3().setFromObject(this.lampGroup);
+              // Compute final bounding box for light placement and table building
+              const finalBbox = new THREE.Box3().setFromObject(this.lampGroup);
 
-          // Position inner lamp lights inside center of shade (avoids overexposing base)
-          if (this.lampLight) {
-            this.lampLight.position.set(0, finalBbox.min.y + 0.55, 0);
-          }
-          if (this.tableLight) {
-            this.tableLight.position.set(0, finalBbox.min.y + 0.04, 0);
-          }
+              // Position inner lamp lights inside center of shade (avoids overexposing base)
+              if (this.lampLight) {
+                this.lampLight.position.set(0, finalBbox.min.y + 0.55, 0);
+              }
+              if (this.tableLight) {
+                this.tableLight.position.set(0, finalBbox.min.y + 0.04, 0);
+              }
 
-          // Build solid artisan furniture table under lamp foot
-          this._buildTable(finalBbox.min.y);
+              // Build solid artisan furniture table under lamp foot
+              this._buildTable(finalBbox.min.y);
 
-          // Apply calibrated studio framing (default zoom 3.7 desktop, scaled for narrower viewports)
-          this._updateDesktopFraming(true);
+              // Apply calibrated studio framing (default zoom 3.7 desktop, scaled for narrower viewports)
+              this._updateDesktopFraming(true);
 
-          console.log('[mhasmic] Lumina Sahara Cellular Wave GLB loaded and centered on table.');
-          window.dispatchEvent(new CustomEvent('mhasmic:modelLoaded', { detail: { name: 'Lumina Sahara' } }));
-        },
-        (xhr) => {
-          // Loading progress
-        },
-        (error) => {
-          console.warn('[mhasmic] Error loading GLB, falling back to procedural sculpt:', error);
+              console.log('[mhasmic] Protected 3D sculpture initialized.');
+              window.dispatchEvent(new CustomEvent('mhasmic:modelLoaded', { detail: { name: 'Lumina Sahara' } }));
+            },
+            (error) => {
+              wipeBuffer();
+              console.warn('[mhasmic] Error parsing protected sculpture, using procedural sculpt:', error);
+              this._buildFallbackProceduralLamp();
+            }
+          );
+        })
+        .catch((error) => {
+          console.warn('[mhasmic] Protected stream unavailable, falling back to procedural sculpt:', error);
           this._buildFallbackProceduralLamp();
-        }
-      );
+        });
     } else {
       this._buildFallbackProceduralLamp();
     }
@@ -1444,45 +1817,127 @@ class MhasmicScene {
 }
 
 /* ─────────────────────────────────────────────
-   GLOBAL BOOTSTRAP
+   SEALED GLOBAL BOOTSTRAP (ZERO SCENE/MESH EXPOSURE)
    ───────────────────────────────────────────── */
-document.addEventListener('DOMContentLoaded', () => {
-  const heroCanvas = document.getElementById('hero-canvas');
-  if (heroCanvas) {
-    window.mhasmicScene = new MhasmicScene('hero-canvas');
-    window.mhasimicScene = window.mhasmicScene;
-    window.mhasmicScene.init();
+  let heroScene = null;
+  let craftScene = null;
 
-    // Wire global aliases
-    window.mhasmicToggleLamp = (isOn) => window.mhasmicScene.toggleLampLight(isOn);
-    window.mhasmicExplode = () => window.mhasmicScene.explodeShade();
-    window.mhasmicCollapse = () => window.mhasmicScene.collapseShade();
-    window.mhasmicToggleExplode = () => window.mhasmicScene.toggleExplode();
-    window.mhasmicResetView = () => window.mhasmicScene.resetView();
-    window.mhasmicSetColor = (colorKey) => window.mhasmicScene.setLampColor(colorKey);
-    window.mhasmicCycleColor = () => window.mhasmicScene.cycleNextColor();
+  const safeFacade = Object.freeze({
+    toggleLamp(forceState) {
+      if (heroScene) heroScene.toggleLampLight(forceState);
+    },
+    setColor(colorKey) {
+      if (heroScene) heroScene.setLampColor(colorKey);
+    },
+    cycleColor() {
+      if (heroScene) heroScene.cycleNextColor();
+    },
+    setBrightness(level) {
+      if (heroScene) heroScene.setBrightness(level);
+    },
+    cycleBrightness() {
+      if (heroScene) heroScene.cycleBrightness();
+    },
+    explode() {
+      if (heroScene) heroScene.explodeShade();
+    },
+    collapse() {
+      if (heroScene) heroScene.collapseShade();
+    },
+    toggleExplode() {
+      if (heroScene) heroScene.toggleExplode();
+    },
+    toggleAutoRotate() {
+      if (heroScene) heroScene.toggleAutoRotate();
+    },
+    resetView() {
+      if (heroScene) heroScene.resetView();
+    },
+    focusView(preset) {
+      if (heroScene) heroScene.focusView(preset);
+    },
+    setBackdrop(theme) {
+      if (heroScene) heroScene.setBackdropColor(theme);
+    },
+    loadModel(modelId) {
+      if (heroScene && typeof modelId === 'string') heroScene.loadLampModel(modelId);
+    },
+    getState() {
+      if (!heroScene) {
+        return Object.freeze({
+          ready: false,
+          isLampOn: true,
+          currentColorKey: 'amber',
+          brightness: 1.0,
+          isExploded: false,
+          colorName: 'Sunset Amber',
+          colorCss: '#FF6B1A'
+        });
+      }
+      const c = heroScene.lampColors[heroScene.currentColorKey] || heroScene.lampColors.amber;
+      return Object.freeze({
+        ready: true,
+        isLampOn: Boolean(heroScene.isLampOn),
+        currentColorKey: String(heroScene.currentColorKey),
+        brightness: Number(heroScene.brightness),
+        isExploded: Boolean(heroScene.isExploded),
+        colorName: String(c.name),
+        colorCss: String(c.css)
+      });
+    }
+  });
+
+  if (typeof global !== 'undefined') {
+    try {
+      Object.defineProperty(global, 'MhasmicAtelier', {
+        value: safeFacade,
+        writable: false,
+        configurable: false,
+        enumerable: true
+      });
+    } catch (e) {
+      global.MhasmicAtelier = safeFacade;
+    }
+
+    // Safe action-only global aliases (no scene, mesh, or Three.js references returned)
+    global.mhasmicToggleLamp = (isOn) => { if (heroScene) heroScene.toggleLampLight(isOn); };
+    global.mhasmicExplode = () => { if (heroScene) heroScene.explodeShade(); };
+    global.mhasmicCollapse = () => { if (heroScene) heroScene.collapseShade(); };
+    global.mhasmicToggleExplode = () => { if (heroScene) heroScene.toggleExplode(); };
+    global.mhasmicResetView = () => { if (heroScene) heroScene.resetView(); };
+    global.mhasmicSetColor = (colorKey) => { if (heroScene) heroScene.setLampColor(colorKey); };
+    global.mhasmicCycleColor = () => { if (heroScene) heroScene.cycleNextColor(); };
   }
 
-  const craftCanvas = document.getElementById('craft-lamp-canvas');
-  if (craftCanvas) {
-    window.craftShowcaseScene = new MhasmicScene('craft-lamp-canvas', { secondary: true });
-    window.craftShowcaseScene.init();
+  document.addEventListener('DOMContentLoaded', () => {
+    const heroCanvas = document.getElementById('hero-canvas');
+    if (heroCanvas) {
+      heroScene = new MhasmicScene('hero-canvas');
+      heroScene.init();
+    }
 
-    window.addEventListener('mhasmic:lampToggled', (e) => {
-      if (window.craftShowcaseScene && e.detail) {
-        if (e.detail.color) window.craftShowcaseScene.currentColorKey = e.detail.color;
-        window.craftShowcaseScene.toggleLampLight(e.detail.isOn);
-      }
-    });
-    window.addEventListener('mhasmic:colorChanged', (e) => {
-      if (window.craftShowcaseScene && e.detail) {
-        window.craftShowcaseScene.setLampColor(e.detail.color);
-      }
-    });
-    window.addEventListener('mhasmic:brightnessChanged', (e) => {
-      if (window.craftShowcaseScene && e.detail) {
-        window.craftShowcaseScene.setBrightness(e.detail.brightness);
-      }
-    });
-  }
-});
+    const craftCanvas = document.getElementById('craft-lamp-canvas');
+    if (craftCanvas) {
+      craftScene = new MhasmicScene('craft-lamp-canvas', { secondary: true });
+      craftScene.init();
+
+      window.addEventListener('mhasmic:lampToggled', (e) => {
+        if (craftScene && e.detail) {
+          if (e.detail.color) craftScene.currentColorKey = e.detail.color;
+          craftScene.toggleLampLight(e.detail.isOn);
+        }
+      });
+      window.addEventListener('mhasmic:colorChanged', (e) => {
+        if (craftScene && e.detail) {
+          craftScene.setLampColor(e.detail.color);
+        }
+      });
+      window.addEventListener('mhasmic:brightnessChanged', (e) => {
+        if (craftScene && e.detail) {
+          craftScene.setBrightness(e.detail.brightness);
+        }
+      });
+    }
+  });
+
+})(typeof window !== 'undefined' ? window : this, typeof THREE !== 'undefined' ? THREE : undefined);

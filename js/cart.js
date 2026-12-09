@@ -4,9 +4,9 @@
  */
 
 const MHASMIC_PROMOS = {
-  MHASMIC10: { code: 'MHASMIC10', rate: 0.10, label: '10% off', active: true },
-  EID10: { code: 'EID10', rate: 0.10, label: '10% off', active: true },
-  WELCOME5: { code: 'WELCOME5', rate: 0.05, label: '5% off', active: true }
+  MHASMIC10: { code: 'MHASMIC10', type: 'pct', rate: 0.10, minSubtotal: 0, label: '10% off', active: true },
+  EID10: { code: 'EID10', type: 'pct', rate: 0.10, minSubtotal: 0, label: '10% off', active: true },
+  WELCOME5: { code: 'WELCOME5', type: 'pct', rate: 0.05, minSubtotal: 0, label: '5% off', active: true }
 };
 
 function getMhasmicPromos() {
@@ -18,15 +18,23 @@ function getMhasmicPromos() {
       const ov = JSON.parse(raw);
       if (ov && typeof ov === 'object') {
         Object.keys(ov).forEach(code => {
+          const key = code.toUpperCase();
           const item = ov[code];
-          if (item && typeof item.rate === 'number') {
-            merged[code.toUpperCase()] = {
-              code: code.toUpperCase(),
-              rate: item.rate,
-              label: item.label || `${Math.round(item.rate * 100)}% off`,
-              active: item.active !== false
-            };
+          if (!item) return;
+          if (item.deleted) {
+            delete merged[key];
+            return;
           }
+          const isFlat = item.type === 'flat';
+          const rateVal = Number(item.rate) || 0;
+          merged[key] = {
+            code: key,
+            type: isFlat ? 'flat' : 'pct',
+            rate: rateVal,
+            minSubtotal: Math.max(0, Number(item.minSubtotal) || 0),
+            label: item.label || (isFlat ? `৳ ${rateVal.toLocaleString('en-US')} off` : `${Math.round(rateVal * 100)}% off`),
+            active: item.active !== false
+          };
         });
       }
     }
@@ -69,8 +77,12 @@ class MhasimicCart {
     const qty = this.items.reduce((sum, i) => sum + (Number(i.quantity) || 1), 0);
     const subtotal = this.items.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.quantity) || 1), 0);
     const candidate = this.promoCode ? promos[this.promoCode] : null;
-    const promo = candidate && candidate.active !== false ? candidate : null;
-    const discount = promo ? Math.round(subtotal * promo.rate) : 0;
+    const eligible = candidate && candidate.active !== false && subtotal >= (candidate.minSubtotal || 0);
+    const promo = eligible ? candidate : null;
+    let discount = 0;
+    if (promo) {
+      discount = promo.type === 'flat' ? Math.min(subtotal, Math.round(promo.rate)) : Math.round(subtotal * promo.rate);
+    }
     const total = Math.max(0, subtotal - discount);
     return { qty, subtotal, discount, total, promo };
   }
@@ -81,6 +93,10 @@ class MhasimicCart {
     const promo = clean ? promos[clean] : null;
     if (!promo || promo.active === false) {
       return { ok: false, message: 'Code not active or recognized. Try MHASMIC10, EID10, or WELCOME5.' };
+    }
+    const subtotal = this.items.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.quantity) || 1), 0);
+    if (promo.minSubtotal > 0 && subtotal < promo.minSubtotal) {
+      return { ok: false, message: `Minimum bag subtotal of ৳ ${promo.minSubtotal.toLocaleString('en-US')} required for ${clean}.` };
     }
     this.promoCode = clean;
     this._savePromo();

@@ -538,16 +538,23 @@
 
     resolveCode(rawCode, meta = {}) {
       const normalized = String(rawCode || '').trim().toUpperCase();
-      let record = VAULT_RECORDS[normalized];
+      let customRecords = {};
+      try {
+        const rawV = localStorage.getItem('mhasmic_vault_records');
+        if (rawV) customRecords = JSON.parse(rawV) || {};
+      } catch (e) {}
+      const mergedRegistry = { ...VAULT_RECORDS, ...customRecords };
+
+      let record = mergedRegistry[normalized];
       let isExactRegistryMatch = Boolean(record);
 
       if (!record) {
         // Fuzzy match by model keyword
-        if (normalized.includes('UMBRA')) record = VAULT_RECORDS['UMBRA-007'];
-        else if (normalized.includes('VELA')) record = VAULT_RECORDS['VELA-003'];
-        else if (normalized.includes('LUMA')) record = VAULT_RECORDS['LUMA-019'];
-        else if (normalized.includes('SOLUM')) record = VAULT_RECORDS['SOLUM-088'];
-        else if (normalized.includes('SAHARA') || normalized.includes('MHA')) record = VAULT_RECORDS['MHA-SAHARA-014'];
+        if (normalized.includes('UMBRA')) record = mergedRegistry['UMBRA-007'];
+        else if (normalized.includes('VELA')) record = mergedRegistry['VELA-003'];
+        else if (normalized.includes('LUMA')) record = mergedRegistry['LUMA-019'];
+        else if (normalized.includes('SOLUM')) record = mergedRegistry['SOLUM-088'];
+        else if (normalized.includes('SAHARA') || normalized.includes('MHA')) record = mergedRegistry['MHA-SAHARA-014'];
       }
 
       const catalog = window.MHASMIC_CATALOG;
@@ -659,9 +666,17 @@
         const ticket = 'ATELIER-' + Math.floor(100000 + Math.random() * 900000);
         const serviceType = typeEl ? typeEl.value : 'Care Appointment';
         const serial = serialEl ? serialEl.value.trim().toUpperCase() : 'EDITION';
+        const emailVal = emailEl ? emailEl.value.trim() : '';
+
+        try {
+          const reqs = JSON.parse(localStorage.getItem('mhasmic_vault_requests') || '[]');
+          const next = Array.isArray(reqs) ? reqs : [];
+          next.unshift({ ticket, serviceType, serial, email: emailVal, status: 'Open', createdAt: new Date().toISOString() });
+          localStorage.setItem('mhasmic_vault_requests', JSON.stringify(next.slice(0, 40)));
+        } catch (err) {}
 
         if (feedbackEl) {
-          feedbackEl.textContent = `Request sent (${ticket}) for ${serial} — ${serviceType}. We will reply to ${emailEl ? emailEl.value.trim() : 'your email'}.`;
+          feedbackEl.textContent = `Request sent (${ticket}) for ${serial} — ${serviceType}. We will reply to ${emailVal || 'your email'}.`;
           feedbackEl.classList.add('is-visible');
         }
         this.conciergeForm.reset();

@@ -1,4 +1,4 @@
-( function () {
+( function ( THREE ) {
 
 	class GLTFLoader extends THREE.Loader {
 
@@ -3626,4 +3626,4 @@
 
 	THREE.GLTFLoader = GLTFLoader;
 
-} )();
+} )( window.THREE );

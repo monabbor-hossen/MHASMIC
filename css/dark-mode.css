@@ -1066,6 +1066,19 @@ body {
   color: #F59E95;
 }
 
+.lamp-on .wp-nav-btn {
+  color: var(--ivory, #FBF9F6);
+}
+
+.lamp-on .wp-nav-btn.is-active,
+.lamp-on .wp-accordion-box summary {
+  color: #F4A366;
+}
+
+.lamp-on .wp-switch-label {
+  color: var(--ivory, #FBF9F6);
+}
+
 /* ─── Footer (already dark, subtle tweak) ────────────────── */
 .lamp-on .footer {
   background: #1F1917;

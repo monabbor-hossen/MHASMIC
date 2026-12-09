@@ -252,9 +252,11 @@
       } catch (err) {}
     };
 
+    const atelier = window.MhasmicAtelier || null;
+    const initialState = atelier ? atelier.getState() : null;
     let lampGlobalState = true;
-    if (window.mhasmicScene) {
-      lampGlobalState = window.mhasmicScene.isLampOn;
+    if (initialState && initialState.ready) {
+      lampGlobalState = initialState.isLampOn;
     } else {
       try {
         const savedLamp = localStorage.getItem('mhasmic_lamp_on');
@@ -268,11 +270,12 @@
     lampToggles.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        lampGlobalState = window.mhasmicScene
-          ? !window.mhasmicScene.isLampOn
+        const curState = atelier ? atelier.getState() : null;
+        lampGlobalState = (curState && curState.ready)
+          ? !curState.isLampOn
           : !document.body.classList.contains('lamp-on');
-        if (window.mhasmicScene) {
-          window.mhasmicScene.toggleLampLight(lampGlobalState);
+        if (atelier && curState && curState.ready) {
+          atelier.toggleLamp(lampGlobalState);
         } else {
           applyStaticLampState(lampGlobalState);
         }
@@ -284,8 +287,8 @@
     if (explodeToggleBtn) {
       explodeToggleBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        if (window.mhasmicScene) {
-          window.mhasmicScene.toggleExplode();
+        if (atelier) {
+          atelier.toggleExplode();
         }
       });
     }
@@ -295,8 +298,8 @@
     if (rotateToggleBtn) {
       rotateToggleBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        if (window.mhasmicScene) {
-          window.mhasmicScene.toggleAutoRotate();
+        if (atelier) {
+          atelier.toggleAutoRotate();
         }
       });
     }
@@ -306,8 +309,8 @@
     if (resetViewBtn) {
       resetViewBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        if (window.mhasmicScene) {
-          window.mhasmicScene.resetView();
+        if (atelier) {
+          atelier.resetView();
         }
       });
     }
@@ -318,8 +321,8 @@
       dot.addEventListener('click', (e) => {
         e.preventDefault();
         const colorKey = dot.dataset.lampColor;
-        if (colorKey && window.mhasmicScene && window.mhasmicScene.setLampColor) {
-          window.mhasmicScene.setLampColor(colorKey);
+        if (colorKey && atelier) {
+          atelier.setColor(colorKey);
         }
       });
     });
@@ -329,8 +332,8 @@
     if (kelvinBtn) {
       kelvinBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        if (window.mhasmicScene && window.mhasmicScene.cycleNextColor) {
-          window.mhasmicScene.cycleNextColor();
+        if (atelier) {
+          atelier.cycleColor();
         }
       });
     }
@@ -341,8 +344,8 @@
       dot.addEventListener('click', (e) => {
         e.preventDefault();
         const theme = dot.dataset.bg || 'gallery';
-        if (window.mhasmicScene && window.mhasmicScene.setBackdropColor) {
-          window.mhasmicScene.setBackdropColor(theme);
+        if (atelier) {
+          atelier.setBackdrop(theme);
         }
       });
     });
@@ -352,8 +355,8 @@
     if (craftExplodeBtn) {
       craftExplodeBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        if (window.mhasmicScene) {
-          window.mhasmicScene.explodeShade();
+        if (atelier) {
+          atelier.explode();
           const span = craftExplodeBtn.querySelector('span');
           if (span) span.textContent = 'Inside View Open ↑';
 
@@ -372,11 +375,10 @@
     const craftSwitchVal = document.getElementById('craft-switch-val');
 
     const syncCraftConsole = () => {
-      const scene = window.mhasmicScene;
-      const isOn = scene ? scene.isLampOn : document.body.classList.contains('lamp-on');
-      const brightness = scene ? (scene.brightness || 1.0) : 1.0;
-      const colorCfg = scene && scene.lampColors ? (scene.lampColors[scene.currentColorKey] || scene.lampColors.amber) : null;
-      const glowHex = colorCfg ? (colorCfg.css || '#FF6B1A') : '#FF6B1A';
+      const state = atelier ? atelier.getState() : null;
+      const isOn = (state && state.ready) ? state.isLampOn : document.body.classList.contains('lamp-on');
+      const brightness = (state && state.ready) ? (state.brightness || 1.0) : 1.0;
+      const glowHex = (state && state.ready && state.colorCss) ? state.colorCss : '#FF6B1A';
 
       if (craftConsole) {
         craftConsole.classList.toggle('is-off', !isOn);
@@ -400,20 +402,20 @@
 
     if (craftSwitchBtn) {
       craftSwitchBtn.addEventListener('click', () => {
-        if (window.mhasmicScene) window.mhasmicScene.toggleLampLight();
+        if (atelier) atelier.toggleLamp();
         else if (lampToggleBtn) lampToggleBtn.click();
         syncCraftConsole();
       });
     }
     if (craftColorBtn) {
       craftColorBtn.addEventListener('click', () => {
-        if (window.mhasmicScene) window.mhasmicScene.cycleNextColor();
+        if (atelier) atelier.cycleColor();
         syncCraftConsole();
       });
     }
     if (craftBrightnessBtn) {
       craftBrightnessBtn.addEventListener('click', () => {
-        if (window.mhasmicScene) window.mhasmicScene.cycleBrightness();
+        if (atelier) atelier.cycleBrightness();
         syncCraftConsole();
       });
     }

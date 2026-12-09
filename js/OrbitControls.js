@@ -1,4 +1,4 @@
-( function () {
+( function ( THREE ) {
 
 	// Unlike TrackballControls, it maintains the "up" direction object.up (+Y by default).
 	//
@@ -1049,4 +1049,4 @@
 	THREE.MapControls = MapControls;
 	THREE.OrbitControls = OrbitControls;
 
-} )();
+} )( window.THREE );

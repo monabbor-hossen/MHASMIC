@@ -195,183 +195,519 @@
         </div>
 
         <!-- =========================================================
-             2. ADMIN WORKSPACE DASHBOARD
+             2. WORDPRESS-STYLE STUDIO ADMIN BACKEND
         ========================================================== -->
         <div id="admin-dashboard" hidden>
-          <header class="acc-member-banner checkout-card">
+          <!-- Top WP Utility Header -->
+          <header class="acc-member-banner checkout-card wp-topbar">
             <div class="acc-member-banner__info">
-              <span class="acc-role-badge">Chattogram Studio Admin</span>
-              <h2 class="acc-member-name" id="adm-welcome-name">Workshop Console</h2>
-              <p class="acc-member-meta">Status changes save directly to local browser records so customers see updates on Track Order.</p>
+              <span class="acc-role-badge">mhasmic Studio · Admin Backend</span>
+              <h2 class="acc-member-name" id="adm-welcome-name">Workshop Control Center</h2>
+              <p class="acc-member-meta">Manage products, homepage CMS copy, orders, coupons, shipping fees, and store backups live.</p>
             </div>
             <div class="acc-member-banner__actions">
+              <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-secondary btn--small">Visit Site ↗</a>
+              <button type="button" class="btn-secondary btn--small" id="adm-topbar-backup">Export JSON</button>
               <a href="account.html" class="btn-secondary btn--small">Member View</a>
               <button type="button" class="btn-secondary btn--small" id="admin-logout-btn">Sign Out</button>
             </div>
           </header>
 
-          <!-- Live Stats -->
-          <div class="adm-stats-grid">
-            <div class="checkout-card acc-stat-card">
-              <strong id="adm-stat-revenue">৳ 0</strong>
-              <span>Active Revenue</span>
-            </div>
-            <div class="checkout-card acc-stat-card">
-              <strong id="adm-stat-orders">0</strong>
-              <span>Saved Orders</span>
-            </div>
-            <div class="checkout-card acc-stat-card">
-              <strong id="adm-stat-lowstock">0</strong>
-              <span>Low Stock Batches</span>
-            </div>
-            <div class="checkout-card acc-stat-card">
-              <strong id="adm-stat-inquiries">0</strong>
-              <span>Inbox &amp; Waitlist</span>
-            </div>
-          </div>
+          <!-- 2-Column WordPress Shell: Left Menu Rail + Right Workspace -->
+          <div class="wp-shell">
+            <aside class="wp-sidebar checkout-card" aria-label="Admin sidebar navigation">
+              <span class="orders-section-label">Site Management</span>
+              <nav class="wp-nav-list" role="tablist" aria-label="WordPress-style Admin Menu">
+                <button type="button" class="wp-nav-btn is-active" data-adm-tab="adm-panel-overview" aria-pressed="true">01 · Dashboard</button>
+                <button type="button" class="wp-nav-btn" data-adm-tab="adm-panel-orders" aria-pressed="false">02 · Orders &amp; Dispatch</button>
+                <button type="button" class="wp-nav-btn" data-adm-tab="adm-panel-editions" aria-pressed="false">03 · Products CMS</button>
+                <button type="button" class="wp-nav-btn" data-adm-tab="adm-panel-cms" aria-pressed="false">04 · Pages &amp; Copy</button>
+                <button type="button" class="wp-nav-btn" data-adm-tab="adm-panel-appearance" aria-pressed="false">05 · Appearance &amp; CSS</button>
+                <button type="button" class="wp-nav-btn" data-adm-tab="adm-panel-promos" aria-pressed="false">06 · Coupons</button>
+                <button type="button" class="wp-nav-btn" data-adm-tab="adm-panel-shipping" aria-pressed="false">07 · Shipping &amp; Pay</button>
+                <button type="button" class="wp-nav-btn" data-adm-tab="adm-panel-vault" aria-pressed="false">08 · Verify Vault QR</button>
+                <button type="button" class="wp-nav-btn" data-adm-tab="adm-panel-users" aria-pressed="false">09 · Users &amp; Roles</button>
+                <button type="button" class="wp-nav-btn" data-adm-tab="adm-panel-inbox" aria-pressed="false">10 · Inbox &amp; Waitlist</button>
+                <button type="button" class="wp-nav-btn" data-adm-tab="adm-panel-settings" aria-pressed="false">11 · Settings &amp; Backup</button>
+              </nav>
+            </aside>
 
-          <!-- Dashboard Section Tabs -->
-          <div class="acc-portal-tabs" role="tablist" aria-label="Admin sections">
-            <button type="button" class="contact-topic-btn is-active" data-adm-tab="adm-panel-orders" aria-pressed="true">Orders &amp; Dispatch</button>
-            <button type="button" class="contact-topic-btn" data-adm-tab="adm-panel-editions" aria-pressed="false">Products &amp; Stock</button>
-            <button type="button" class="contact-topic-btn" data-adm-tab="adm-panel-promos" aria-pressed="false">Promo Codes</button>
-            <button type="button" class="contact-topic-btn" data-adm-tab="adm-panel-customers" aria-pressed="false">Customers</button>
-            <button type="button" class="contact-topic-btn" data-adm-tab="adm-panel-inbox" aria-pressed="false">Inquiries &amp; Waitlist</button>
-          </div>
+            <div class="wp-main">
 
-          <!-- Tab 1: Orders & Dispatch -->
-          <div id="adm-panel-orders" class="checkout-card adm-panel">
-            <div class="checkout-card__head">
-              <span class="checkout-card__num">01</span>
-              <h3 class="checkout-card__title">Orders, Payments &amp; Courier CN</h3>
-            </div>
+              <!-- 01 · DASHBOARD OVERVIEW -->
+              <div id="adm-panel-overview" class="adm-panel">
+                <div class="adm-stats-grid">
+                  <div class="checkout-card acc-stat-card">
+                    <strong id="adm-stat-revenue">৳ 0</strong>
+                    <span>Active Revenue</span>
+                  </div>
+                  <div class="checkout-card acc-stat-card">
+                    <strong id="adm-stat-orders">0</strong>
+                    <span>Saved Orders</span>
+                  </div>
+                  <div class="checkout-card acc-stat-card">
+                    <strong id="adm-stat-lowstock">0</strong>
+                    <span>Low Stock Alerts</span>
+                  </div>
+                  <div class="checkout-card acc-stat-card">
+                    <strong id="adm-stat-inquiries">0</strong>
+                    <span>Inbox &amp; Requests</span>
+                  </div>
+                </div>
 
-            <div class="adm-filter-bar">
-              <input type="search" id="adm-order-search" class="checkout-input" placeholder="Search Order ID, customer name, or mobile…" autocomplete="off" />
-              <select id="adm-order-status-filter" class="checkout-input checkout-select" aria-label="Filter orders by status">
-                <option value="all">All Statuses</option>
-                <option value="Order Confirmed">Order Confirmed</option>
-                <option value="Wood Inspection & Finishing">Wood Inspection &amp; Finishing</option>
-                <option value="Packed in Wood Box">Packed in Wood Box</option>
-                <option value="Dispatched via Courier">Dispatched via Courier</option>
-                <option value="Out for Delivery">Out for Delivery</option>
-                <option value="Delivered">Delivered</option>
-                <option value="Cancelled">Cancelled</option>
-              </select>
-            </div>
+                <div class="wp-overview-grid">
+                  <div class="checkout-card">
+                    <div class="checkout-card__head" style="justify-content:space-between; width:100%;">
+                      <div style="display:flex; align-items:center; gap:0.65rem;">
+                        <span class="checkout-card__num">★</span>
+                        <h3 class="checkout-card__title">Recent Store Activity</h3>
+                      </div>
+                      <button type="button" class="auth-inline-link" data-adm-jump="adm-panel-orders">Manage Orders →</button>
+                    </div>
+                    <div id="adm-recent-orders" class="adm-wait-list"></div>
+                    <div class="contact-submit-row" style="margin-top: 1rem;">
+                      <button type="button" class="btn-primary btn--small" data-adm-jump="adm-panel-editions">+ New Lamp Edition</button>
+                      <button type="button" class="btn-secondary btn--small" data-adm-jump="adm-panel-cms">Edit Homepage Copy</button>
+                    </div>
+                  </div>
 
-            <div class="adm-table-wrap">
-              <table class="adm-table">
-                <thead>
-                  <tr>
-                    <th>Order &amp; Items</th>
-                    <th>Customer</th>
-                    <th>Payment &amp; Verify</th>
-                    <th>Status &amp; Tracking CN</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="adm-orders-body"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Tab 2: Products & Stock Control -->
-          <div id="adm-panel-editions" class="checkout-card adm-panel" hidden>
-            <div class="checkout-card__head">
-              <span class="checkout-card__num">02</span>
-              <h3 class="checkout-card__title">Live Price &amp; Edition Stock Control</h3>
-            </div>
-            <p class="legal-copy" style="margin-bottom: 1rem;">
-              Updates saved here apply immediately to Product pages, Bag stock limits, and Checkout.
-            </p>
-            <div class="adm-table-wrap">
-              <table class="adm-table">
-                <thead>
-                  <tr>
-                    <th>Lamp &amp; Wood</th>
-                    <th>Price (৳ BDT)</th>
-                    <th>Remaining Qty</th>
-                    <th>Status</th>
-                    <th>Update</th>
-                  </tr>
-                </thead>
-                <tbody id="adm-catalog-body"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Tab 3: Promo Codes -->
-          <div id="adm-panel-promos" class="checkout-card adm-panel" hidden>
-            <div class="checkout-card__head">
-              <span class="checkout-card__num">03</span>
-              <h3 class="checkout-card__title">Discount &amp; Studio Promo Codes</h3>
-            </div>
-
-            <form id="adm-promo-form" class="adm-promo-form">
-              <input type="text" id="adm-new-promo-code" class="checkout-input" placeholder="Code (e.g. CTG15)" required maxlength="16" />
-              <input type="number" id="adm-new-promo-pct" class="checkout-input" placeholder="% Off (e.g. 15)" min="1" max="50" required />
-              <button type="submit" class="btn-primary btn--small">Add Promo</button>
-            </form>
-
-            <div class="adm-table-wrap">
-              <table class="adm-table">
-                <thead>
-                  <tr>
-                    <th>Code</th>
-                    <th>Discount</th>
-                    <th>State</th>
-                    <th>Control</th>
-                  </tr>
-                </thead>
-                <tbody id="adm-promos-body"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Tab 4: Customer Directory -->
-          <div id="adm-panel-customers" class="checkout-card adm-panel" hidden>
-            <div class="checkout-card__head">
-              <span class="checkout-card__num">04</span>
-              <h3 class="checkout-card__title">Registered Member Accounts</h3>
-            </div>
-            <div class="adm-table-wrap">
-              <table class="adm-table">
-                <thead>
-                  <tr>
-                    <th>Member</th>
-                    <th>Mobile</th>
-                    <th>District</th>
-                    <th>Orders</th>
-                    <th>Total Spent</th>
-                  </tr>
-                </thead>
-                <tbody id="adm-customers-body"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Tab 5: Inbox & Waitlist -->
-          <div id="adm-panel-inbox" class="checkout-card adm-panel" hidden>
-            <div class="checkout-card__head" style="justify-content: space-between; width: 100%;">
-              <div style="display:flex; align-items:center; gap:0.65rem;">
-                <span class="checkout-card__num">05</span>
-                <h3 class="checkout-card__title">Custom Inquiries &amp; Early Access List</h3>
+                  <div class="checkout-card">
+                    <div class="checkout-card__head">
+                      <span class="checkout-card__num">✎</span>
+                      <h3 class="checkout-card__title">Quick Studio Drafts</h3>
+                    </div>
+                    <form id="adm-notes-form" class="wp-quick-note-form">
+                      <input type="text" id="adm-notes-text" class="checkout-input" placeholder="Pin workshop task (e.g. Call Pathao pickup for Banani order)…" autocomplete="off" />
+                      <button type="submit" class="btn-primary btn--small">Pin Note</button>
+                    </form>
+                    <div id="adm-notes-list" class="adm-wait-list" style="margin-top:0.85rem;"></div>
+                  </div>
+                </div>
               </div>
-              <button type="button" class="btn-secondary btn--small" id="adm-export-waitlist">Export Waitlist CSV</button>
-            </div>
 
-            <div class="adm-inbox-split">
-              <div>
-                <span class="orders-section-label">Contact &amp; Custom Timber Requests</span>
-                <div id="adm-inquiries-list" class="adm-msg-list"></div>
+              <!-- 02 · ORDERS & WOOCOMMERCE DISPATCH -->
+              <div id="adm-panel-orders" class="checkout-card adm-panel" hidden>
+                <div class="checkout-card__head">
+                  <span class="checkout-card__num">02</span>
+                  <h3 class="checkout-card__title">Orders, Payments &amp; Courier Tracking</h3>
+                </div>
+
+                <details class="wp-accordion-box">
+                  <summary>+ Create Manual Phone / Studio Order</summary>
+                  <form id="adm-manual-order-form" class="wp-manual-order-grid">
+                    <input type="text" id="adm-man-name" class="checkout-input" placeholder="Customer Full Name" required />
+                    <input type="tel" id="adm-man-phone" class="checkout-input" placeholder="BD Mobile (017XX...)" required />
+                    <select id="adm-man-city" class="checkout-input checkout-select">
+                      <option value="Chattogram">Chattogram</option>
+                      <option value="Dhaka">Dhaka</option>
+                      <option value="Sylhet">Sylhet</option>
+                    </select>
+                    <select id="adm-man-product" class="checkout-input checkout-select"></select>
+                    <input type="number" id="adm-man-qty" class="checkout-input" value="1" min="1" max="10" />
+                    <button type="submit" class="btn-primary btn--small">Save Phone Order</button>
+                  </form>
+                  <p class="checkout-promo-feedback" id="adm-manual-order-status" hidden></p>
+                </details>
+
+                <div class="adm-filter-bar">
+                  <input type="search" id="adm-order-search" class="checkout-input" placeholder="Search Order ID, customer name, or mobile…" autocomplete="off" />
+                  <select id="adm-order-status-filter" class="checkout-input checkout-select" aria-label="Filter orders by status">
+                    <option value="all">All Statuses</option>
+                    <option value="Order Confirmed">Order Confirmed</option>
+                    <option value="Wood Inspection & Finishing">Wood Inspection &amp; Finishing</option>
+                    <option value="Packed in Wood Box">Packed in Wood Box</option>
+                    <option value="Dispatched via Courier">Dispatched via Courier</option>
+                    <option value="Out for Delivery">Out for Delivery</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                </div>
+
+                <div class="adm-table-wrap">
+                  <table class="adm-table">
+                    <thead>
+                      <tr>
+                        <th>Order &amp; Items</th>
+                        <th>Customer</th>
+                        <th>Payment &amp; Verify</th>
+                        <th>Status &amp; Tracking CN</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adm-orders-body"></tbody>
+                  </table>
+                </div>
               </div>
-              <div>
-                <span class="orders-section-label">Early Access Emails</span>
-                <div id="adm-waitlist-list" class="adm-wait-list"></div>
+
+              <!-- 03 · PRODUCTS CMS -->
+              <div id="adm-panel-editions" class="checkout-card adm-panel" hidden>
+                <div class="checkout-card__head">
+                  <span class="checkout-card__num">03</span>
+                  <h3 class="checkout-card__title">Products CMS · Add, Edit Price &amp; Stock</h3>
+                </div>
+
+                <details class="wp-accordion-box" open>
+                  <summary>+ Publish New Lamp Edition to Collection</summary>
+                  <form id="adm-add-product-form" class="checkout-fields-grid" style="margin-top:0.85rem;">
+                    <div class="checkout-field">
+                      <label for="adm-np-name" class="checkout-label">Lamp Name *</label>
+                      <input type="text" id="adm-np-name" class="checkout-input" placeholder="e.g. Kornofuli No.6" required />
+                    </div>
+                    <div class="checkout-field">
+                      <label for="adm-np-subtitle" class="checkout-label">Shade Style</label>
+                      <input type="text" id="adm-np-subtitle" class="checkout-input" placeholder="e.g. Ribbed Matte Dome" />
+                    </div>
+                    <div class="checkout-field">
+                      <label for="adm-np-wood" class="checkout-label">Timber Base</label>
+                      <input type="text" id="adm-np-wood" class="checkout-input" placeholder="e.g. Hand-Turned Burmese Teak" />
+                    </div>
+                    <div class="checkout-field">
+                      <label for="adm-np-edition" class="checkout-label">Batch Badge</label>
+                      <input type="text" id="adm-np-edition" class="checkout-input" placeholder="e.g. Batch 06/50 · Chattogram" />
+                    </div>
+                    <div class="checkout-field">
+                      <label for="adm-np-price" class="checkout-label">Price (৳ BDT) *</label>
+                      <input type="number" id="adm-np-price" class="checkout-input" value="15500" min="1000" required />
+                    </div>
+                    <div class="checkout-field">
+                      <label for="adm-np-stock" class="checkout-label">Initial Stock Qty</label>
+                      <input type="number" id="adm-np-stock" class="checkout-input" value="25" min="0" />
+                    </div>
+                    <div class="checkout-field checkout-field--full">
+                      <label for="adm-np-desc" class="checkout-label">Short Description</label>
+                      <input type="text" id="adm-np-desc" class="checkout-input" placeholder="Warm 2200K lighting handcrafted in solid hardwood…" />
+                    </div>
+                    <div class="checkout-field checkout-field--full">
+                      <button type="submit" class="btn-primary btn--small">Publish New Lamp Live</button>
+                    </div>
+                  </form>
+                  <p class="checkout-promo-feedback" id="adm-add-prod-status" hidden></p>
+                </details>
+
+                <div class="adm-table-wrap">
+                  <table class="adm-table">
+                    <thead>
+                      <tr>
+                        <th>Lamp Title</th>
+                        <th>Price (৳ BDT)</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adm-catalog-body"></tbody>
+                  </table>
+                </div>
               </div>
-            </div>
-          </div>
+
+              <!-- 04 · PAGES & COPY CMS -->
+              <div id="adm-panel-cms" class="checkout-card adm-panel" hidden>
+                <div class="checkout-card__head">
+                  <span class="checkout-card__num">04</span>
+                  <h3 class="checkout-card__title">Pages, Announcement Bar &amp; Copy Customizer</h3>
+                </div>
+                <form id="adm-cms-form">
+                  <div class="checkout-fields-grid">
+                    <div class="checkout-field checkout-field--full">
+                      <label class="wp-switch-label">
+                        <input type="checkbox" id="cms-ann-enabled" />
+                        <strong>Show Top Storefront Announcement Bar</strong>
+                      </label>
+                    </div>
+                    <div class="checkout-field checkout-field--full">
+                      <label for="cms-ann-text" class="checkout-label">Announcement Ribbon Message</label>
+                      <input type="text" id="cms-ann-text" class="checkout-input" />
+                    </div>
+                    <div class="checkout-field checkout-field--full">
+                      <label for="cms-hero-title" class="checkout-label">Homepage Hero Headline Override (leave blank for default)</label>
+                      <input type="text" id="cms-hero-title" class="checkout-input" placeholder="Sculpted Solid Wood Lighting." />
+                    </div>
+                    <div class="checkout-field checkout-field--full">
+                      <label for="cms-hero-sub" class="checkout-label">Homepage Hero Subheadline Override</label>
+                      <input type="text" id="cms-hero-sub" class="checkout-input" placeholder="Turned by hand in Chattogram…" />
+                    </div>
+                    <div class="checkout-field">
+                      <label for="cms-hero-cta" class="checkout-label">Hero Primary Button Label</label>
+                      <input type="text" id="cms-hero-cta" class="checkout-input" placeholder="Explore Collection" />
+                    </div>
+                    <div class="checkout-field">
+                      <label for="cms-footer-email" class="checkout-label">Studio Contact Email</label>
+                      <input type="email" id="cms-footer-email" class="checkout-input" />
+                    </div>
+                    <div class="checkout-field checkout-field--full">
+                      <label for="cms-about-lead" class="checkout-label">About Page Intro Text Override</label>
+                      <textarea id="cms-about-lead" rows="2" class="checkout-input"></textarea>
+                    </div>
+                    <div class="checkout-field">
+                      <label for="cms-footer-loc" class="checkout-label">Footer Workshop Location</label>
+                      <input type="text" id="cms-footer-loc" class="checkout-input" />
+                    </div>
+                    <div class="checkout-field">
+                      <label for="cms-footer-copy" class="checkout-label">Footer Copyright Text</label>
+                      <input type="text" id="cms-footer-copy" class="checkout-input" />
+                    </div>
+                  </div>
+                  <p class="checkout-promo-feedback" id="adm-cms-status" hidden></p>
+                  <div class="contact-submit-row">
+                    <button type="submit" class="btn-primary">Publish Copy Updates</button>
+                    <button type="button" class="btn-secondary btn--small" id="adm-cms-reset">Reset Default Copy</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- 05 · APPEARANCE & ADDITIONAL CSS -->
+              <div id="adm-panel-appearance" class="checkout-card adm-panel" hidden>
+                <div class="checkout-card__head">
+                  <span class="checkout-card__num">05</span>
+                  <h3 class="checkout-card__title">Appearance, Accent Color &amp; Additional CSS</h3>
+                </div>
+                <form id="adm-appearance-form">
+                  <div class="checkout-fields-grid">
+                    <div class="checkout-field checkout-field--full">
+                      <label for="thm-accent-color" class="checkout-label">Primary Amber Glow Color</label>
+                      <div class="wp-color-row">
+                        <input type="color" id="thm-accent-color" class="wp-color-picker" value="#D97532" />
+                        <button type="button" class="btn-secondary btn--small" data-accent-preset="#D97532">Warm Amber (#D97532)</button>
+                        <button type="button" class="btn-secondary btn--small" data-accent-preset="#B8902A">Candle Gold (#B8902A)</button>
+                        <button type="button" class="btn-secondary btn--small" data-accent-preset="#B85A1B">Deep Copper (#B85A1B)</button>
+                      </div>
+                    </div>
+                    <div class="checkout-field checkout-field--full">
+                      <label class="wp-switch-label">
+                        <input type="checkbox" id="thm-show-waitlist" checked />
+                        <strong>Display Early Access Waitlist Section on Storefront Pages</strong>
+                      </label>
+                    </div>
+                    <div class="checkout-field checkout-field--full">
+                      <label for="thm-custom-css" class="checkout-label">Additional Storefront CSS (injected cleanly on public pages)</label>
+                      <textarea id="thm-custom-css" rows="5" class="checkout-input wp-code-area"
+                        placeholder="/* Example: .hero__headline { letter-spacing: 0.02em; } */"></textarea>
+                    </div>
+                  </div>
+                  <p class="checkout-promo-feedback" id="adm-appearance-status" hidden></p>
+                  <div class="contact-submit-row">
+                    <button type="submit" class="btn-primary">Save Appearance</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- 06 · COUPONS -->
+              <div id="adm-panel-promos" class="checkout-card adm-panel" hidden>
+                <div class="checkout-card__head">
+                  <span class="checkout-card__num">06</span>
+                  <h3 class="checkout-card__title">Coupons &amp; Discounts (% or Flat ৳)</h3>
+                </div>
+
+                <form id="adm-promo-form" class="wp-manual-order-grid" style="margin-bottom:1.25rem;">
+                  <input type="text" id="adm-new-promo-code" class="checkout-input" placeholder="Code (e.g. CTG500)" required maxlength="16" />
+                  <select id="adm-new-promo-type" class="checkout-input checkout-select">
+                    <option value="pct">Percentage (%)</option>
+                    <option value="flat">Fixed Amount (৳)</option>
+                  </select>
+                  <input type="number" id="adm-new-promo-amt" class="checkout-input" placeholder="Value (10 or 500)" min="1" required />
+                  <input type="number" id="adm-new-promo-min" class="checkout-input" placeholder="Min Spend ৳ (0 = any)" min="0" />
+                  <button type="submit" class="btn-primary btn--small">Add Coupon</button>
+                </form>
+
+                <div class="adm-table-wrap">
+                  <table class="adm-table">
+                    <thead>
+                      <tr>
+                        <th>Code</th>
+                        <th>Discount &amp; Rule</th>
+                        <th>State</th>
+                        <th>Control</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adm-promos-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- 07 · SHIPPING & PAYMENTS -->
+              <div id="adm-panel-shipping" class="checkout-card adm-panel" hidden>
+                <div class="checkout-card__head">
+                  <span class="checkout-card__num">07</span>
+                  <h3 class="checkout-card__title">Bangladesh Delivery Zones &amp; Payment Toggles</h3>
+                </div>
+                <form id="adm-shipping-form">
+                  <div class="checkout-fields-grid">
+                    <div class="checkout-field">
+                      <label for="shp-ctg-std" class="checkout-label">Chattogram Standard Fee (৳)</label>
+                      <input type="number" id="shp-ctg-std" class="checkout-input" min="0" />
+                    </div>
+                    <div class="checkout-field">
+                      <label for="shp-ctg-exp" class="checkout-label">Chattogram Same-Day Express (৳)</label>
+                      <input type="number" id="shp-ctg-exp" class="checkout-input" min="0" />
+                    </div>
+                    <div class="checkout-field">
+                      <label for="shp-nation" class="checkout-label">Dhaka &amp; 64 Districts Fee (৳)</label>
+                      <input type="number" id="shp-nation" class="checkout-input" min="0" />
+                    </div>
+                    <div class="checkout-field">
+                      <label for="shp-free-thresh" class="checkout-label">Free Shipping Over Subtotal (৳, 0 = off)</label>
+                      <input type="number" id="shp-free-thresh" class="checkout-input" min="0" />
+                    </div>
+                    <div class="checkout-field checkout-field--full">
+                      <span class="checkout-label" style="display:block; margin-bottom:0.5rem;">Enabled Checkout Payment Methods</span>
+                      <div class="wp-checks-row">
+                        <label class="wp-switch-label"><input type="checkbox" id="shp-en-cod" checked /> Cash on Delivery</label>
+                        <label class="wp-switch-label"><input type="checkbox" id="shp-en-mfs" checked /> bKash / Nagad / Rocket</label>
+                        <label class="wp-switch-label"><input type="checkbox" id="shp-en-card" checked /> Visa / Mastercard</label>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="checkout-promo-feedback" id="adm-shipping-status" hidden></p>
+                  <div class="contact-submit-row">
+                    <button type="submit" class="btn-primary">Save Checkout Rules</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- 08 · VERIFY VAULT QR REGISTRY -->
+              <div id="adm-panel-vault" class="checkout-card adm-panel" hidden>
+                <div class="checkout-card__head">
+                  <span class="checkout-card__num">08</span>
+                  <h3 class="checkout-card__title">Lamp Serial &amp; QR Verification Registry</h3>
+                </div>
+                <form id="adm-vault-form" class="wp-manual-order-grid" style="margin-bottom:1.15rem;">
+                  <input type="text" id="vlt-code" class="checkout-input" placeholder="Serial Code (e.g. MHA-2026-099)" required />
+                  <select id="vlt-catalog-id" class="checkout-input checkout-select"></select>
+                  <input type="text" id="vlt-edition" class="checkout-input" placeholder="Batch Label (e.g. Batch 20/100)" />
+                  <input type="text" id="vlt-timber" class="checkout-input" placeholder="Timber Lot (e.g. Walnut #CTG-20)" />
+                  <select id="vlt-status" class="checkout-input checkout-select">
+                    <option value="Verified Authentic Lamp">Verified Authentic Lamp</option>
+                    <option value="Being Built in Workshop">Being Built in Workshop</option>
+                    <option value="Out for Delivery">Out for Delivery</option>
+                  </select>
+                  <button type="submit" class="btn-primary btn--small">Register Serial</button>
+                </form>
+                <p class="checkout-promo-feedback" id="adm-vault-status" hidden></p>
+
+                <div class="adm-table-wrap" style="margin-bottom:1.5rem;">
+                  <table class="adm-table">
+                    <thead>
+                      <tr>
+                        <th>Serial Code</th>
+                        <th>Batch &amp; Wood Lot</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adm-vault-body"></tbody>
+                  </table>
+                </div>
+
+                <span class="orders-section-label">Vault Service &amp; Care Tickets</span>
+                <div id="adm-vault-reqs-list" class="adm-wait-list" style="margin-top:0.65rem;"></div>
+              </div>
+
+              <!-- 09 · USERS & ROLES -->
+              <div id="adm-panel-users" class="checkout-card adm-panel" hidden>
+                <div class="checkout-card__head">
+                  <span class="checkout-card__num">09</span>
+                  <h3 class="checkout-card__title">Users, Members &amp; Role Permissions</h3>
+                </div>
+                <form id="adm-add-user-form" class="wp-manual-order-grid" style="margin-bottom:1.15rem;">
+                  <input type="text" id="usr-new-name" class="checkout-input" placeholder="Full Name" required />
+                  <input type="email" id="usr-new-email" class="checkout-input" placeholder="Email Address" required />
+                  <input type="tel" id="usr-new-phone" class="checkout-input" placeholder="Mobile (017XX...)" />
+                  <select id="usr-new-role" class="checkout-input checkout-select">
+                    <option value="customer">Customer</option>
+                    <option value="editor">Studio Editor</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                  <input type="text" id="usr-new-pass" class="checkout-input" placeholder="Temp Password" value="Mhasmic@2026" />
+                  <button type="submit" class="btn-primary btn--small">Add User</button>
+                </form>
+                <p class="checkout-promo-feedback" id="adm-user-status" hidden></p>
+
+                <div class="adm-table-wrap">
+                  <table class="adm-table">
+                    <thead>
+                      <tr>
+                        <th>User</th>
+                        <th>Contact</th>
+                        <th>Role</th>
+                        <th>Orders / Spend</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adm-customers-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- 10 · INBOX & WAITLIST -->
+              <div id="adm-panel-inbox" class="checkout-card adm-panel" hidden>
+                <div class="checkout-card__head" style="justify-content: space-between; width: 100%;">
+                  <div style="display:flex; align-items:center; gap:0.65rem;">
+                    <span class="checkout-card__num">10</span>
+                    <h3 class="checkout-card__title">Inquiries &amp; Early Access Signups</h3>
+                  </div>
+                  <button type="button" class="btn-secondary btn--small" id="adm-export-waitlist">Export CSV</button>
+                </div>
+
+                <div class="adm-inbox-split">
+                  <div>
+                    <span class="orders-section-label">Contact &amp; Custom Timber Requests</span>
+                    <div id="adm-inquiries-list" class="adm-msg-list"></div>
+                  </div>
+                  <div>
+                    <span class="orders-section-label">Early Access List</span>
+                    <form id="adm-add-wait-form" class="wp-quick-note-form" style="margin:0.65rem 0;">
+                      <input type="email" id="adm-add-wait-email" class="checkout-input" placeholder="Add email manually…" required />
+                      <button type="submit" class="btn-primary btn--small">Add</button>
+                    </form>
+                    <div id="adm-waitlist-list" class="adm-wait-list"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 11 · SETTINGS, MAINTENANCE & BACKUP -->
+              <div id="adm-panel-settings" class="checkout-card adm-panel" hidden>
+                <div class="checkout-card__head">
+                  <span class="checkout-card__num">11</span>
+                  <h3 class="checkout-card__title">SEO Settings, Maintenance Mode &amp; Backups</h3>
+                </div>
+                <form id="adm-settings-form" style="margin-bottom:1.5rem;">
+                  <div class="checkout-fields-grid">
+                    <div class="checkout-field checkout-field--full">
+                      <label for="set-site-title" class="checkout-label">Storefront SEO Title Suffix</label>
+                      <input type="text" id="set-site-title" class="checkout-input" />
+                    </div>
+                    <div class="checkout-field checkout-field--full">
+                      <label class="wp-switch-label">
+                        <input type="checkbox" id="set-maint-mode" />
+                        <strong>Enable Maintenance Mode (Public sees notice; Admins preview normally)</strong>
+                      </label>
+                    </div>
+                    <div class="checkout-field checkout-field--full">
+                      <label for="set-maint-msg" class="checkout-label">Maintenance Screen Message</label>
+                      <textarea id="set-maint-msg" rows="2" class="checkout-input" placeholder="We are finishing new Chattogram timber runs and will reopen shortly."></textarea>
+                    </div>
+                  </div>
+                  <p class="checkout-promo-feedback" id="adm-settings-status" hidden></p>
+                  <div class="contact-submit-row">
+                    <button type="submit" class="btn-primary">Save Site Settings</button>
+                  </div>
+                </form>
+
+                <div class="contact-quick-links">
+                  <span class="orders-section-label">Database JSON Export / Import / Reset</span>
+                  <div class="wp-backup-row">
+                    <button type="button" class="btn-secondary btn--small" id="adm-export-backup">Download Full Store Backup (.json)</button>
+                    <label class="btn-secondary btn--small" style="cursor:pointer;">
+                      Import Backup JSON
+                      <input type="file" id="adm-import-backup" accept="application/json,.json" hidden />
+                    </label>
+                    <button type="button" class="btn-secondary btn--small" id="adm-factory-reset">Reset Store to Demo Defaults</button>
+                  </div>
+                </div>
+              </div>
+
+            </div><!-- /.wp-main -->
+          </div><!-- /.wp-shell -->
         </div>
 
       </div>
@@ -482,6 +818,7 @@
   <script src="js/utils.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/auth.js"></script>
+  <script src="js/admin-cms.js"></script>
   <script src="js/portal.js"></script>
   <script src="js/animations.js"></script>
   <script src="js/app.js"></script>

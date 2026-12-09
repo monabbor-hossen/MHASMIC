@@ -7,8 +7,8 @@
  * ---------------------------------
  * 1. Add a new object entry to `MHASMIC_CATALOG` below with a unique `id`.
  * 2. Define the architectural specifications (name, silhouette, wood, shade, kelvin, price, edition).
- * 3. (Optional) Place your 3D GLB file in `assets/` and set `modelPath: 'assets/your_model.glb'`.
- *    If no custom GLB is available yet, omit or set to the flagship model to enable 3D preview.
+ * 3. (Optional) Place your 3D GLB file in `vault_source/`, run `scripts/protect_models.ps1`, and set `modelId: 'your-id'`.
+ *    If no custom sculpture vault exists yet, omit or set to `'lumina-sahara'` to enable 3D preview.
  * 4. The new lamp will automatically appear across:
  *    - The Collection Catalog (`collection.html`)
  *    - Dynamic Product Detail pages (`product.html?id=your-id`)
@@ -42,7 +42,7 @@
       dimensions: 'H: 340mm × W: 215mm × D: 215mm',
       weight: '2.4 kg',
       leadTime: 'Includes wooden shipping box & signed certificate',
-      modelPath: 'assets/lumina_sahara_cellular_wave_full_lamp.glb',
+      modelId: 'lumina-sahara',
       cameraZoom: 3.7,
       description: 'Precision-crafted and artisan-made in a limited batch of 100 numbered lamps. This sculpted piece pairs seamless geometry with a translucent matte finish for soft, glare-free 2200K warm light. Built on a hand-turned American walnut base with a physical power switch plus touch controls for color and brightness.',
       spec1Title: 'Seamless Shade Fit',
@@ -76,7 +76,7 @@
       dimensions: 'H: 320mm × W: 200mm × D: 200mm',
       weight: '2.2 kg',
       leadTime: 'Made to order (ships in 2–3 weeks)',
-      modelPath: 'assets/lumina_sahara_cellular_wave_full_lamp.glb',
+      modelId: 'lumina-sahara',
       cameraZoom: 3.7,
       description: 'A smooth tulip canopy that casts calm, indirect light across desks or bedside tables. Precision-crafted with seamless geometry and a translucent matte finish over solid American walnut.',
       spec1Title: 'Tulip Shape',
@@ -110,7 +110,7 @@
       dimensions: 'H: 360mm × W: 260mm × D: 260mm',
       weight: '2.6 kg',
       leadTime: 'Numbered & ready to ship',
-      modelPath: 'assets/lumina_sahara_cellular_wave_full_lamp.glb',
+      modelId: 'lumina-sahara',
       cameraZoom: 3.7,
       description: 'Wide umbrella shade that spreads gentle reading light down onto a solid white oak wood base. Built with seamless geometry and a translucent matte finish for smooth room lighting.',
       spec1Title: 'Wide Light Spread',
@@ -144,7 +144,7 @@
       dimensions: 'H: 310mm × W: 195mm × D: 195mm',
       weight: '2.7 kg',
       leadTime: 'Sold Out · Join the waitlist below for updates',
-      modelPath: 'assets/lumina_sahara_cellular_wave_full_lamp.glb',
+      modelId: 'lumina-sahara',
       cameraZoom: 3.7,
       description: 'Dark smoked ebony wood base paired with a rounded dome shade. All 100 numbered lamps have been claimed. Join the waitlist below to hear about future designs.',
       spec1Title: 'Smoked Wood Finish',
@@ -178,7 +178,7 @@
       dimensions: 'H: 350mm × W: 220mm × D: 220mm',
       weight: '2.3 kg',
       leadTime: 'Made to order (ships in 3–4 weeks)',
-      modelPath: 'assets/lumina_sahara_cellular_wave_full_lamp.glb',
+      modelId: 'lumina-sahara',
       cameraZoom: 3.7,
       description: 'Precision-crafted bell shade on light Canadian maple wood. Spreads clean, focused light downward with seamless geometry and a translucent matte finish.',
       spec1Title: 'Clean Bell Shape',
@@ -212,7 +212,7 @@
       dimensions: 'H: 390mm × W: 270mm × D: 240mm',
       weight: '2.9 kg',
       leadTime: 'Coming Soon · Join waitlist for early access',
-      modelPath: 'assets/lumina_sahara_cellular_wave_full_lamp.glb',
+      modelId: 'lumina-sahara',
       cameraZoom: 3.7,
       description: 'An upcoming design featuring a balanced angled shade hovering over solid heat-aged ash wood with adjustable warm light.',
       spec1Title: 'Balanced Angled Shade',
@@ -228,38 +228,95 @@
   // Provide alias lookup for 'meridian-arc' -> 'lumina-sahara'
   MHASMIC_CATALOG['meridian-arc'] = MHASMIC_CATALOG['lumina-sahara'];
 
-  // Apply live price / stock / status overrides managed from Studio Admin
+  // Apply live custom lamps, deleted flags, and overrides managed from Studio Admin
+  const BASE_CATALOG_SNAPSHOT = {};
+  Object.keys(MHASMIC_CATALOG).forEach(k => {
+    if (typeof MHASMIC_CATALOG[k] === 'object' && MHASMIC_CATALOG[k] && MHASMIC_CATALOG[k].id) {
+      BASE_CATALOG_SNAPSHOT[k] = { ...MHASMIC_CATALOG[k] };
+    }
+  });
+
   MHASMIC_CATALOG.applyOverrides = function() {
     try {
-      const raw = localStorage.getItem('mhasmic_catalog_overrides');
-      if (!raw) return;
-      const overrides = JSON.parse(raw);
-      if (!overrides || typeof overrides !== 'object') return;
-      Object.keys(overrides).forEach(id => {
-        const entry = MHASMIC_CATALOG[id];
-        const ov = overrides[id];
-        if (!entry || !ov || typeof entry !== 'object') return;
-        if (typeof ov.price === 'number' && ov.price > 0) entry.price = ov.price;
-        if (typeof ov.remaining === 'number' && ov.remaining >= 0) {
-          entry.remaining = ov.remaining;
-          entry.remainingText = ov.remaining === 0
-            ? 'Sold Out · 100/100 Claimed'
-            : (ov.remaining <= 15 ? `Only ${ov.remaining} Left` : `${ov.remaining} of ${entry.totalEditions || 100} Left`);
+      // Restore base snapshot first so deletions/edits stay clean across reloads
+      Object.keys(MHASMIC_CATALOG).forEach(k => {
+        if (typeof MHASMIC_CATALOG[k] === 'object' && MHASMIC_CATALOG[k] && MHASMIC_CATALOG[k].id && k !== 'meridian-arc') {
+          if (BASE_CATALOG_SNAPSHOT[k]) {
+            Object.assign(MHASMIC_CATALOG[k], BASE_CATALOG_SNAPSHOT[k]);
+            delete MHASMIC_CATALOG[k]._deleted;
+            delete MHASMIC_CATALOG[k].isCustom;
+          } else {
+            delete MHASMIC_CATALOG[k];
+          }
         }
-        if (ov.status) entry.status = ov.status;
       });
+
+      const customRaw = localStorage.getItem('mhasmic_custom_products');
+      const customList = customRaw ? JSON.parse(customRaw) : [];
+      if (Array.isArray(customList)) {
+        customList.forEach(item => {
+          if (item && item.id) {
+            MHASMIC_CATALOG[item.id] = {
+              totalEditions: 50,
+              currency: 'BDT',
+              shadeMaterial: 'Matte Textured Shade',
+              control: 'Power Switch · Color & Dim Touch',
+              power: '2m Woven Cord · USB-C',
+              modelId: 'lumina-sahara',
+              cameraZoom: 3.7,
+              leadTime: 'Studio Crafted · Chattogram Dispatch',
+              ...item,
+              isCustom: true
+            };
+          }
+        });
+      }
+
+      const delRaw = localStorage.getItem('mhasmic_deleted_products');
+      const delIds = delRaw ? JSON.parse(delRaw) : [];
+      if (Array.isArray(delIds)) {
+        delIds.forEach(id => {
+          if (MHASMIC_CATALOG[id]) MHASMIC_CATALOG[id]._deleted = true;
+        });
+      }
+
+      const raw = localStorage.getItem('mhasmic_catalog_overrides');
+      const overrides = raw ? JSON.parse(raw) : null;
+      if (overrides && typeof overrides === 'object') {
+        Object.keys(overrides).forEach(id => {
+          const entry = MHASMIC_CATALOG[id];
+          const ov = overrides[id];
+          if (!entry || !ov || typeof entry !== 'object') return;
+          if (ov.name) entry.name = ov.name;
+          if (ov.subtitle) entry.subtitle = ov.subtitle;
+          if (ov.edition) entry.edition = ov.edition;
+          if (ov.wood) entry.wood = ov.wood;
+          if (ov.kelvin) entry.kelvin = ov.kelvin;
+          if (ov.description) entry.description = ov.description;
+          if (typeof ov.price === 'number' && ov.price > 0) entry.price = ov.price;
+          if (typeof ov.remaining === 'number' && ov.remaining >= 0) {
+            entry.remaining = ov.remaining;
+            entry.remainingText = ov.remaining === 0
+              ? 'Sold Out · 100/100 Claimed'
+              : (ov.remaining <= 15 ? `Only ${ov.remaining} Left` : `${ov.remaining} of ${entry.totalEditions || 100} Left`);
+          }
+          if (ov.status) entry.status = ov.status;
+        });
+      }
+      MHASMIC_CATALOG['meridian-arc'] = MHASMIC_CATALOG['lumina-sahara'];
     } catch (e) {}
   };
   MHASMIC_CATALOG.applyOverrides();
 
   // Catalog Helper APIs
-  MHASMIC_CATALOG.getAll = function() {
+  MHASMIC_CATALOG.getAll = function(includeDeleted) {
     // Return unique items (exclude meridian-arc duplicate alias)
     const seen = new Set();
     const items = [];
     for (const key in MHASMIC_CATALOG) {
-      if (typeof MHASMIC_CATALOG[key] === 'object' && MHASMIC_CATALOG[key].id) {
+      if (typeof MHASMIC_CATALOG[key] === 'object' && MHASMIC_CATALOG[key] && MHASMIC_CATALOG[key].id) {
         const item = MHASMIC_CATALOG[key];
+        if (!includeDeleted && item._deleted) continue;
         if (!seen.has(item.id)) {
           seen.add(item.id);
           items.push(item);
