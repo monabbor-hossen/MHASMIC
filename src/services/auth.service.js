@@ -866,7 +866,11 @@
 
     // 1. Custom Accent & Custom CSS
     if (theme && theme.accentColor) {
-      document.documentElement.style.setProperty('--amber', theme.accentColor);
+      if (window.MhasmicUtils && typeof window.MhasmicUtils.applyAccentColor === 'function') {
+        window.MhasmicUtils.applyAccentColor(theme.accentColor);
+      } else {
+        document.documentElement.style.setProperty('--amber', theme.accentColor);
+      }
     }
     if (theme && typeof theme.customCss === 'string' && theme.customCss.trim()) {
       let styleEl = document.getElementById('mhasmic-admin-custom-css');

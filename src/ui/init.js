@@ -443,7 +443,7 @@
           const errNote = document.createElement('p');
           errNote.className = 'waitlist-error';
           errNote.setAttribute('role', 'alert');
-          errNote.style.cssText = 'color: #e06c53; font-size: 13px; letter-spacing: 0.5px; margin-top: 12px; font-family: var(--font-body);';
+          errNote.style.cssText = 'color: var(--status-error); font-size: var(--fs-13); letter-spacing: 0.5px; margin-top: 12px; font-family: var(--font-body);';
           errNote.textContent = 'Please enter a valid email address.';
           form.parentElement.appendChild(errNote);
           if (input) input.focus();
@@ -481,7 +481,7 @@
             if (!note) {
               note = document.createElement('p');
               note.className = 'waitlist-confirmation';
-              note.style.cssText = 'color: var(--amber, #D97532); font-size: 13px; letter-spacing: 1px; margin-top: 16px; font-family: var(--font-body);';
+              note.style.cssText = 'color: var(--amber); font-size: var(--fs-13); letter-spacing: 1px; margin-top: 16px; font-family: var(--font-body);';
               form.parentElement.appendChild(note);
             }
             note.textContent = 'You are on the list. We will email you before the next release.';

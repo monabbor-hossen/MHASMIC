@@ -521,7 +521,11 @@
             customCss: cssInput ? cssInput.value : ''
           };
           writeJson(STORAGE.THEME_CMS, nextTheme);
-          document.documentElement.style.setProperty('--amber', nextTheme.accentColor);
+          if (window.MhasmicUtils && typeof window.MhasmicUtils.applyAccentColor === 'function') {
+            window.MhasmicUtils.applyAccentColor(nextTheme.accentColor);
+          } else {
+            document.documentElement.style.setProperty('--amber', nextTheme.accentColor);
+          }
           flashStatus('adm-appearance-status', '✓ Theme Accent & Custom CSS saved!');
         });
       }

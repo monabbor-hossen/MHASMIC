@@ -3,14 +3,7 @@
    Keyframes, Transitions & Animation Utilities
    ============================================================= */
 
-/* ─── Transition Presets (Custom Properties) ──────────────── */
-:root {
-  --transition-slow:   0.8s ease;      /* was 0.6s */
-  --transition-medium: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-fast:   0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
-}
+/* ─── Transition Presets (Defined in base.css :root) ─────── */
 
 html {
   scroll-behavior: smooth;
@@ -112,13 +105,13 @@ html {
 .skeleton {
   background: linear-gradient(
     90deg,
-    #F0ECE7 0px,
-    #E8E2DB 40px,
-    #F0ECE7 80px
+    var(--stone-surface) 0px,
+    var(--surface-cream-border) 40px,
+    var(--stone-surface) 80px
   );
   background-size: 600px 100%;
   animation: shimmer 1.6s infinite linear;
-  border-radius: 2px;
+  border-radius: var(--radius-md);
 }
 
 /* ─── Site Loader (Dismissal controlled cleanly via app.js) ─── */
@@ -152,7 +145,7 @@ html {
   left: 0;
   width: 0;
   height: 1px;
-  background: var(--amber, #D97532);
+  background: var(--amber);
   transition: width var(--transition-medium);
 }
 
@@ -249,7 +242,7 @@ main#main-content > section:first-child {
   .wishlist-card:hover,
   .order-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 18px 42px rgba(44, 33, 24, 0.09);
+    box-shadow: 0 18px 42px rgba(var(--espresso-rgb), 0.09);
   }
 }
 

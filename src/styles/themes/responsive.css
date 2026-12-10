@@ -153,7 +153,7 @@ svg {
   }
 
   .nav__link {
-    font-size: 11px;
+    font-size: var(--fs-11);
     letter-spacing: 0.1em;
   }
 
@@ -165,13 +165,13 @@ svg {
   #lamp-toggle-btn.lamp-toggle {
     height: 34px !important;
     padding: 0 12px !important;
-    font-size: 10.5px !important;
+    font-size: var(--fs-2xs-plus) !important;
   }
 
   .nav__cta {
     height: 34px !important;
     padding: 8px 14px !important;
-    font-size: 10.5px !important;
+    font-size: var(--fs-2xs-plus) !important;
   }
 
   .hero__container {
@@ -201,7 +201,7 @@ svg {
 @media (max-width: 1120px) {
   .nav__cta {
     padding: 7px 11px !important;
-    font-size: 10px !important;
+    font-size: var(--fs-2xs) !important;
     letter-spacing: 0.9px !important;
   }
 
@@ -216,13 +216,13 @@ svg {
     left: 12px !important;
     right: 12px !important;
     text-align: center;
-    background: rgba(251, 249, 246, 0.88);
+    background: rgba(var(--ivory-soft-rgb), 0.88);
     backdrop-filter: blur(6px);
     padding: 4px 10px;
   }
 
   .lamp-on .collection-grid .product-card__status {
-    background: rgba(30, 23, 21, 0.82);
+    background: rgba(var(--espresso-glass-rgb), 0.82);
   }
 }
 
@@ -489,12 +489,12 @@ svg {
   }
 
   .hero__tagline {
-    font-size: 1.08rem !important;
+    font-size: var(--fs-108) !important;
   }
 
   .hero__subtext,
   .hero-subtext {
-    font-size: 14px !important;
+    font-size: var(--text-sm) !important;
     line-height: 1.65 !important;
     margin-inline: auto !important;
   }
@@ -517,7 +517,7 @@ svg {
   .hero__link-explore {
     width: 100%;
     justify-content: center;
-    border: 1px solid rgba(194, 155, 122, 0.35);
+    border: 1px solid rgba(var(--caramel-warm-rgb), 0.35);
     padding: 13px 16px;
   }
 
@@ -540,26 +540,26 @@ svg {
     width: min(370px, 84vw) !important;
     height: min(370px, 84vw) !important;
     box-shadow:
-      0 12px 36px rgba(58, 46, 42, 0.08),
-      0 0 0 1px rgba(194, 155, 122, 0.25),
-      inset 0 20px 35px rgba(58, 46, 42, 0.24),
-      inset -15px -20px 30px rgba(58, 46, 42, 0.18),
-      inset 15px 0 25px rgba(58, 46, 42, 0.15) !important;
+      0 12px 36px rgba(var(--espresso-surface-rgb), 0.08),
+      0 0 0 1px rgba(var(--caramel-warm-rgb), 0.25),
+      inset 0 20px 35px rgba(var(--espresso-surface-rgb), 0.24),
+      inset -15px -20px 30px rgba(var(--espresso-surface-rgb), 0.18),
+      inset 15px 0 25px rgba(var(--espresso-surface-rgb), 0.15) !important;
   }
 
   .lamp-on .hero-circular-backdrop {
     box-shadow:
-      0 0 80px rgba(255, 107, 26, 0.35),
-      0 15px 45px rgba(0, 0, 0, 0.65),
-      0 0 0 1px rgba(255, 107, 26, 0.35),
-      inset 0 25px 40px rgba(0, 0, 0, 0.75),
-      inset -20px -35px 120px rgba(255, 107, 26, 0.45) !important;
+      0 0 80px rgba(var(--amber-flame-rgb), 0.35),
+      0 15px 45px rgba(var(--black-rgb), 0.65),
+      0 0 0 1px rgba(var(--amber-flame-rgb), 0.35),
+      inset 0 25px 40px rgba(var(--black-rgb), 0.75),
+      inset -20px -35px 120px rgba(var(--amber-flame-rgb), 0.45) !important;
   }
 
   .stage-3d-badge {
     top: 6px;
     right: 8px;
-    font-size: 9px;
+    font-size: var(--fs-micro);
     padding: 5px 10px;
   }
 
@@ -669,7 +669,7 @@ svg {
   }
 
   .craft-media-card__caption {
-    font-size: 9px !important;
+    font-size: var(--fs-micro) !important;
     letter-spacing: 0.11em !important;
   }
 
@@ -715,7 +715,7 @@ svg {
 
   .craft-node__label,
   .craft-node__value {
-    font-size: 9.5px !important;
+    font-size: var(--fs-micro-plus) !important;
     white-space: normal !important;
     line-height: 1.25;
   }
@@ -774,13 +774,13 @@ svg {
     left: 12px !important;
     right: 12px !important;
     text-align: center;
-    background: rgba(251, 249, 246, 0.86);
+    background: rgba(var(--ivory-soft-rgb), 0.86);
     backdrop-filter: blur(6px);
     padding: 4px 10px;
   }
 
   .lamp-on .collection-grid .product-card__status {
-    background: rgba(30, 23, 21, 0.84);
+    background: rgba(var(--espresso-glass-rgb), 0.84);
   }
 
   .collection-card__footer {
@@ -881,7 +881,7 @@ svg {
 
   .philosophy__text,
   .philosophy-body {
-    font-size: 14.5px !important;
+    font-size: var(--fs-14-5) !important;
     line-height: 1.75 !important;
   }
 
@@ -898,7 +898,7 @@ svg {
   .waitlist-form input[type="email"] {
     width: 100% !important;
     text-align: center !important;
-    font-size: 16px !important;
+    font-size: var(--text-base) !important;
     border: 1px solid var(--caramel) !important;
     padding: 1em 1.2em !important;
   }
@@ -1141,7 +1141,7 @@ svg {
   }
 
   .nav__logo-text {
-    font-size: 1rem !important;
+    font-size: var(--text-base) !important;
     letter-spacing: 0.06em !important;
   }
 
@@ -1150,7 +1150,7 @@ svg {
   #lamp-toggle-btn.lamp-toggle {
     height: 30px !important;
     padding: 0 9px !important;
-    font-size: 9.5px !important;
+    font-size: var(--fs-micro-plus) !important;
     gap: 5px !important;
     letter-spacing: 0.8px !important;
   }
@@ -1208,7 +1208,7 @@ svg {
   .stage-controls-dock .canvas-tool-btn,
   .hero-stage-card .canvas-tool-btn {
     padding: 4px 8px !important;
-    font-size: 9.5px !important;
+    font-size: var(--fs-micro-plus) !important;
     letter-spacing: 0.5px !important;
   }
 
@@ -1256,12 +1256,12 @@ svg {
   }
 
   .featured-card__desc {
-    font-size: 14px !important;
+    font-size: var(--text-sm) !important;
     line-height: 1.65 !important;
   }
 
   .featured-card__badge .scarcity-badge {
-    font-size: 9.5px !important;
+    font-size: var(--fs-micro-plus) !important;
     padding: 0.45em 0.9em !important;
     letter-spacing: 0.12em !important;
   }
@@ -1291,7 +1291,7 @@ svg {
   }
 
   .collection-grid .product-card__badge .scarcity-badge {
-    font-size: 9px !important;
+    font-size: var(--fs-micro) !important;
     padding: 4px 8px !important;
     letter-spacing: 1px !important;
   }
@@ -1302,13 +1302,13 @@ svg {
     left: 10px !important;
     right: 10px !important;
     text-align: center;
-    background: rgba(251, 249, 246, 0.85);
+    background: rgba(var(--ivory-soft-rgb), 0.85);
     backdrop-filter: blur(6px);
     padding: 4px 8px;
   }
 
   .lamp-on .collection-grid .product-card__status {
-    background: rgba(30, 23, 21, 0.8);
+    background: rgba(var(--espresso-glass-rgb), 0.8);
   }
 
   .collection-card__footer {
@@ -1347,7 +1347,7 @@ svg {
   .btn-primary.btn--small,
   .btn-secondary.btn--small {
     padding: 10px 14px !important;
-    font-size: 11px !important;
+    font-size: var(--fs-11) !important;
     letter-spacing: 0.1em !important;
   }
 
@@ -1399,11 +1399,11 @@ svg {
   }
 
   .stage-thumb__title {
-    font-size: 9.5px !important;
+    font-size: var(--fs-micro-plus) !important;
   }
 
   .stage-thumb__meta {
-    font-size: 9px !important;
+    font-size: var(--fs-micro) !important;
   }
 
   .touch-illuminate-widget {
@@ -1415,7 +1415,7 @@ svg {
   .product-details .btn-primary,
   .product-details .btn-secondary {
     padding: 14px 16px !important;
-    font-size: 11px !important;
+    font-size: var(--fs-11) !important;
     letter-spacing: 1.3px !important;
   }
 
@@ -1435,14 +1435,14 @@ svg {
   }
 
   .stage-overlay-hint {
-    font-size: 9.5px !important;
+    font-size: var(--fs-micro-plus) !important;
     padding: 5px 10px !important;
     letter-spacing: 0.9px !important;
   }
 
   .explode-view-btn {
     padding: 7px 12px !important;
-    font-size: 10px !important;
+    font-size: var(--fs-2xs) !important;
     letter-spacing: 1.1px !important;
   }
 
@@ -1532,17 +1532,17 @@ svg {
   }
 
   .portal-modal__title {
-    font-size: 22px !important;
+    font-size: var(--fs-22) !important;
   }
 
   .portal-modal__subtext {
-    font-size: 12.5px !important;
+    font-size: var(--fs-12-5) !important;
     margin-bottom: 20px !important;
   }
 
   .portal-form__input {
     padding: 12px !important;
-    font-size: 16px !important;
+    font-size: var(--text-base) !important;
   }
 }
 
@@ -1558,11 +1558,11 @@ svg {
   .lamp-toggle,
   #lamp-toggle-btn.lamp-toggle {
     padding: 0 8px !important;
-    font-size: 9px !important;
+    font-size: var(--fs-micro) !important;
   }
 
   .hero__headline {
-    font-size: 1.85rem !important;
+    font-size: var(--fs-185) !important;
   }
 
   .hero__stage,
@@ -1580,7 +1580,7 @@ svg {
     padding: 5px 8px !important;
     gap: 4px !important;
     flex-wrap: wrap !important;
-    border-radius: 18px !important;
+    border-radius: var(--radius-18) !important;
   }
 
   .lamp-color-dot {
@@ -1595,7 +1595,7 @@ svg {
 
   .brightness-step-btn {
     padding: 7px 4px !important;
-    font-size: 10px !important;
+    font-size: var(--fs-2xs) !important;
   }
 
   .product-stage {
@@ -1665,7 +1665,7 @@ svg {
 
   .mobile-nav__link {
     padding: 7px 0 !important;
-    font-size: 1.2rem !important;
+    font-size: var(--fs-120) !important;
   }
 
   .mobile-nav__cta {

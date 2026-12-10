@@ -146,6 +146,26 @@
 
     on(eventName, handler) {
       window.addEventListener('mhasmic:' + eventName, handler);
+    },
+
+    /**
+     * Apply dynamic brand accent hex + synchronized RGB channel on :root
+     */
+    applyAccentColor(hex) {
+      if (!hex || typeof hex !== 'string') return;
+      const clean = hex.trim();
+      const root = document.documentElement;
+      root.style.setProperty('--amber', clean);
+      const full = clean.replace(/^#/, '');
+      const normalized = full.length === 3
+        ? full.split('').map(c => c + c).join('')
+        : full;
+      if (/^[0-9a-fA-F]{6}$/.test(normalized)) {
+        const r = parseInt(normalized.slice(0, 2), 16);
+        const g = parseInt(normalized.slice(2, 4), 16);
+        const b = parseInt(normalized.slice(4, 6), 16);
+        root.style.setProperty('--amber-rgb', `${r}, ${g}, ${b}`);
+      }
     }
   };
 

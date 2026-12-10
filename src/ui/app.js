@@ -176,7 +176,7 @@
       'left:0',
       'height:2px',
       'width:0%',
-      'background:var(--amber,#D97532)',
+      'background:var(--amber)',
       'z-index:9999',
       'transition:width 0.1s linear',
       'pointer-events:none',
@@ -318,12 +318,12 @@
     msg.textContent = text;
     msg.style.cssText = [
       'margin-top:12px',
-      'font-size:13px',
+      'font-size:var(--fs-13)',
       'letter-spacing:1px',
-      'font-family:var(--font-body,Montserrat,sans-serif)',
+      'font-family:var(--font-body)',
       type === 'success'
-        ? 'color:var(--amber,#D97532)'
-        : 'color:#c0392b',
+        ? 'color:var(--amber)'
+        : 'color:var(--status-error)',
     ].join(';');
     form.appendChild(msg);
   }
