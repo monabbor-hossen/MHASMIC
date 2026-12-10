@@ -781,7 +781,8 @@ small {
 }
 
 /*  Visibility  */
-.sr-only {
+.sr-only,
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -791,10 +792,6 @@ small {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-.visually-hidden {
-  @extend .sr-only;
 }
 
 /*  Fade-in animation base states  */

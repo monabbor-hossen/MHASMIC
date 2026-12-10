@@ -1,7 +1,7 @@
 /**
  * mhasmic — Clean Architecture Route & Asset Resolver
  * Normalizes page routes and asset paths regardless of directory nesting
- * (root `./`, `admin/` `../`, `pages/*/` `../../`).
+ * (root `./`, `admin/` `../`, `pages/<group>/` `../../`).
  */
 (function (window, document) {
   'use strict';
