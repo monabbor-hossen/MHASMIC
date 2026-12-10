@@ -1860,18 +1860,20 @@ section {
 
 .product-card__actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
-  gap: 12px;
+  gap: 10px;
+  max-width: 100%;
   margin-top: auto;
   padding-top: 14px;
 }
 
 .product-card__actions .btn-secondary {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
-  padding: 12px 22px !important;
+  padding: 10px 16px !important;
   white-space: nowrap;
 }
 
@@ -1882,7 +1884,7 @@ section {
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
-  padding: 12px 20px !important;
+  padding: 10px 18px !important;
   white-space: nowrap;
 }
 

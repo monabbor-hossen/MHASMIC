@@ -453,8 +453,25 @@ body {
   color: var(--taupe-border) !important;
 }
 
-.lamp-on .product-card span[style*="var(--espresso)"] {
+.lamp-on .product-card span[style*="var(--espresso)"],
+.lamp-on .related-edition-card__price,
+.lamp-on .related-edition-card__title,
+.lamp-on .related-edition-card__title a {
   color: var(--ivory) !important;
+}
+
+.lamp-on .related-edition-card__desc {
+  color: var(--color-text-body-light) !important;
+}
+
+.lamp-on .related-edition-card__badge {
+  background: var(--espresso-raised-dark) !important;
+  color: var(--ivory) !important;
+  border: 1px solid rgba(var(--caramel-rgb), 0.28);
+}
+
+.lamp-on .related-edition-card__stock {
+  color: var(--amber-soft) !important;
 }
 
 .lamp-on .product-card {
@@ -967,13 +984,12 @@ body {
   color: var(--amber-soft);
 }
 
-/* ─── 404, Wood Finish Picker & Collection Tools ─────────── */
+/* ─── 404 & Collection Tools ──────────────────────────────── */
 .lamp-on .section-404 {
   background: radial-gradient(ellipse at 50% 18%, rgba(var(--amber-bright-rgb), 0.16) 0%, var(--espresso-deep) 72%) !important;
 }
 
-.lamp-on .notfound-title,
-.lamp-on .product-wood-picker__current {
+.lamp-on .notfound-title {
   color: var(--ivory);
 }
 
@@ -984,23 +1000,6 @@ body {
 }
 
 .lamp-on .notfound-shortcuts a {
-  color: var(--amber-soft);
-}
-
-.lamp-on .product-wood-picker {
-  background: rgba(var(--amber-bright-rgb), 0.08);
-  border-color: rgba(var(--caramel-warm-rgb), 0.28);
-}
-
-.lamp-on .wood-chip {
-  background: rgba(var(--espresso-card-rgb), 0.85);
-  border-color: rgba(var(--caramel-warm-rgb), 0.3);
-  color: var(--ivory);
-}
-
-.lamp-on .wood-chip.is-active {
-  background: rgba(var(--amber-bright-rgb), 0.22);
-  border-color: var(--amber);
   color: var(--amber-soft);
 }
 

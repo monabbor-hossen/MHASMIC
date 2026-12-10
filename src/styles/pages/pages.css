@@ -5374,75 +5374,6 @@
   cursor: not-allowed;
 }
 
-/* Product page wood finish selector */
-.product-wood-picker {
-  margin: 1.25rem 0 1.4rem;
-  padding: 1.1rem 1.2rem;
-  border-radius: var(--radius-surface);
-  background: rgba(var(--caramel-warm-rgb), 0.08);
-  border: 1px solid rgba(var(--caramel-warm-rgb), 0.28);
-}
-
-.product-wood-picker__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.75rem;
-}
-
-.product-wood-picker__label {
-  font-size: var(--fs-compact);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--caramel);
-}
-
-.product-wood-picker__current {
-  font-size: var(--fs-input);
-  font-weight: var(--fw-semibold);
-  color: var(--espresso);
-}
-
-.product-wood-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem;
-}
-
-.wood-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.58rem 0.78rem;
-  border-radius: var(--radius-input);
-  border: 1.5px solid rgba(var(--caramel-warm-rgb), 0.32);
-  background: rgba(var(--pure-white-rgb), 0.72);
-  color: var(--espresso);
-  font-family: var(--font-body);
-  font-size: var(--fs-chip);
-  font-weight: var(--fw-medium);
-  text-align: left;
-  cursor: pointer;
-  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
-}
-
-.wood-chip__dot {
-  width: 16px;
-  height: 16px;
-  border-radius: var(--radius-circle);
-  flex-shrink: 0;
-  border: 1px solid rgba(var(--black-rgb), 0.2);
-}
-
-.wood-chip.is-active {
-  border-color: var(--amber);
-  background: rgba(var(--amber-bright-rgb), 0.12);
-  font-weight: var(--fw-semibold);
-}
-
 /* Collection Search & Sort Bar */
 .collection-tools-bar {
   padding: 0 0 1.75rem;
@@ -5504,10 +5435,6 @@
 @media (max-width: 560px) {
   .notfound-actions>* {
     width: 100%;
-  }
-
-  .product-wood-options {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .collection-tools-bar {
@@ -6398,5 +6325,134 @@
   #adm-panel-users .checkout-input,
   #adm-panel-vault .checkout-input {
     font-size: var(--text-base);
+  }
+}
+
+/* ==========================================================================
+   RELATED EDITIONS GRID (product.html) — Uniform Card Rhythm & Contained Actions
+   ========================================================================== */
+#related-editions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.related-edition-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 26px;
+  gap: 0;
+  border: 1px solid rgba(var(--caramel-rgb), 0.24);
+  border-radius: var(--radius-md);
+  background: var(--ivory);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.related-edition-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 2.75rem;
+  margin-bottom: 14px;
+}
+
+.related-edition-card__badge {
+  background: var(--espresso);
+  color: var(--ivory);
+  padding: 4px 9px;
+  font-size: var(--fs-2xs);
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius-md);
+}
+
+.related-edition-card__stock {
+  font-size: var(--fs-11);
+  font-weight: var(--fw-semibold);
+  color: var(--amber);
+  line-height: 1.35;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.related-edition-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  color: var(--espresso);
+  margin: 0 0 10px;
+}
+
+.related-edition-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.related-edition-card__desc {
+  font-size: var(--fs-13);
+  color: var(--color-muted);
+  line-height: 1.65;
+  margin: 0 0 20px;
+  flex: 1;
+}
+
+.related-edition-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1px solid rgba(var(--caramel-rgb), 0.22);
+  padding-top: 16px;
+  margin-top: auto;
+}
+
+.related-edition-card__price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.related-edition-card__price {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--fw-medium);
+  color: var(--espresso);
+}
+
+.related-edition-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  padding-top: 0;
+  margin-top: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.related-edition-card__actions > a,
+.related-edition-card__actions > button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 10px !important;
+  font-size: var(--fs-11) !important;
+  letter-spacing: 0.12em !important;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.related-edition-card__actions .related-edition-card__waitlist {
+  flex: 1.6 1 auto;
+}
+
+@media (max-width: 1120px) {
+  .related-edition-card__actions > a,
+  .related-edition-card__actions > button {
+    flex: 1 1 auto;
   }
 }
